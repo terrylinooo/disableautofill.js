@@ -2,6 +2,8 @@
 
 ![Automatisches Ausfüllen und Autovervollständigung deaktivieren](https://i.imgur.com/MvWi2Sr.png)
 
+[![codecov](https://codecov.io/gh/terrylinooo/disableautofill.js/branch/master/graph/badge.svg)](https://codecov.io/gh/terrylinooo/disableautofill.js) [![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=terrylinooo_disableautofill.js&metric=alert_status)](https://sonarcloud.io/summary/overall?id=terrylinooo_disableautofill.js)
+
 [English](../README.md) | [繁體中文](README.zh-tw.md) | [简体中文](README.zh-cn.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [Français](README.fr.md) | Deutsch | [Español](README.es.md) | [Português](README.pt.md) | [Italiano](README.it.md) | [Русский](README.ru.md) | [Türkçe](README.tr.md) | [العربية](README.ar.md) | [Tiếng Việt](README.vi.md) | [Bahasa Indonesia](README.id.md)
 
 Die einfachste Lösung, um das automatische Ausfüllen und die Autovervollständigung von Google Chrome zu deaktivieren.
@@ -402,7 +404,6 @@ Führen Sie nach Änderungen an den Abhängigkeiten in `package.json` zuerst `do
 
 disableautofill.js wird von [Terry Lin](https://terryl.in) entwickelt. Vielen Dank an CoLocal für das Sponsoring der Entwicklung dieses Skripts. Es ist unter der **MIT-Lizenz** veröffentlicht, die eine freie und offene Nutzung erlaubt.
 
-Mehr vom Autor:
+Der Autor entwickelt auch PCDIY, eine Sammlung [kostenloser Online-Tools](https://pcdiy.com), die im Browser laufen. Damit können Sie Videos komprimieren, HEIC in JPG umwandeln, Bildhintergründe entfernen, JSON formatieren und Python-Code ausführen. Die Dateien werden auf Ihrem eigenen Gerät verarbeitet, ohne Upload und ohne Registrierung.
 
-- [Blog](https://terryl.in/de/blog)
-- [PCDIY: kostenlose Online-Tools](https://pcdiy.com)
+Außerdem gibt es einen [Blog](https://terryl.in/de/blog).

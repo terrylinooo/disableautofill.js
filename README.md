@@ -2,6 +2,8 @@
 
 ![Disable auto-fill, auto-complete functions](https://i.imgur.com/MvWi2Sr.png)
 
+[![codecov](https://codecov.io/gh/terrylinooo/disableautofill.js/branch/master/graph/badge.svg)](https://codecov.io/gh/terrylinooo/disableautofill.js) [![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=terrylinooo_disableautofill.js&metric=alert_status)](https://sonarcloud.io/summary/overall?id=terrylinooo_disableautofill.js)
+
 English | [繁體中文](readmes/README.zh-tw.md) | [简体中文](readmes/README.zh-cn.md) | [日本語](readmes/README.ja.md) | [한국어](readmes/README.ko.md) | [Français](readmes/README.fr.md) | [Deutsch](readmes/README.de.md) | [Español](readmes/README.es.md) | [Português](readmes/README.pt.md) | [Italiano](readmes/README.it.md) | [Русский](readmes/README.ru.md) | [Türkçe](readmes/README.tr.md) | [العربية](readmes/README.ar.md) | [Tiếng Việt](readmes/README.vi.md) | [Bahasa Indonesia](readmes/README.id.md)
 
 The easiest solution for disabling Google Chrome auto-fill, auto-complete functions.
@@ -402,7 +404,6 @@ After changing the dependencies in `package.json`, run `docker compose down -v` 
 
 disableautofill.js is developed by [Terry Lin](https://terryl.in). Thanks to CoLocal for sponsoring the development of this script. It is released under the **MIT license**, allowing for free and open use.
 
-More from the author:
+The author also builds PCDIY, a collection of [free online tools](https://pcdiy.com/en) that run in the browser. You can compress video, convert HEIC to JPG, remove image backgrounds, format JSON and run Python code. Files are processed on your own device, with no uploads and no sign-up.
 
-- [Blog](https://terryl.in/en/blog)
-- [PCDIY: free online tools](https://pcdiy.com/en)
+There is also a [blog](https://terryl.in/en/blog).

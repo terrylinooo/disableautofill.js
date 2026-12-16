@@ -2,6 +2,8 @@
 
 ![停用自動填入與自動完成功能](https://i.imgur.com/MvWi2Sr.png)
 
+[![codecov](https://codecov.io/gh/terrylinooo/disableautofill.js/branch/master/graph/badge.svg)](https://codecov.io/gh/terrylinooo/disableautofill.js) [![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=terrylinooo_disableautofill.js&metric=alert_status)](https://sonarcloud.io/summary/overall?id=terrylinooo_disableautofill.js)
+
 [English](../README.md) | 繁體中文 | [简体中文](README.zh-cn.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | [Español](README.es.md) | [Português](README.pt.md) | [Italiano](README.it.md) | [Русский](README.ru.md) | [Türkçe](README.tr.md) | [العربية](README.ar.md) | [Tiếng Việt](README.vi.md) | [Bahasa Indonesia](README.id.md)
 
 停用 Google Chrome 自動填入與自動完成功能最簡單的方法。
@@ -402,7 +404,6 @@ docker compose up -d --build
 
 disableautofill.js 由 [Terry Lin](https://terryl.in) 開發。感謝 CoLocal 贊助這個腳本的開發。本專案以 **MIT 授權條款**釋出，可自由且開放地使用。
 
-作者的其他作品：
+作者另外開發了 PCDIY，這是一套在瀏覽器裡就能使用的[免費線上工具](https://pcdiy.com/zh-tw)，可以壓縮影片、將 HEIC 轉成 JPG、圖片去背、格式化 JSON，也能線上執行 Python。檔案都在你自己的裝置上處理，不用上傳，也免註冊。
 
-- [部落格](https://terryl.in/zh-tw/blog)
-- [PCDIY：免費線上工具](https://pcdiy.com/zh-tw)
+也歡迎閱讀作者的[部落格](https://terryl.in/zh-tw/blog)。

@@ -2,6 +2,8 @@
 
 ![Désactiver le remplissage automatique et la saisie semi-automatique](https://i.imgur.com/MvWi2Sr.png)
 
+[![codecov](https://codecov.io/gh/terrylinooo/disableautofill.js/branch/master/graph/badge.svg)](https://codecov.io/gh/terrylinooo/disableautofill.js) [![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=terrylinooo_disableautofill.js&metric=alert_status)](https://sonarcloud.io/summary/overall?id=terrylinooo_disableautofill.js)
+
 [English](../README.md) | [繁體中文](README.zh-tw.md) | [简体中文](README.zh-cn.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | Français | [Deutsch](README.de.md) | [Español](README.es.md) | [Português](README.pt.md) | [Italiano](README.it.md) | [Русский](README.ru.md) | [Türkçe](README.tr.md) | [العربية](README.ar.md) | [Tiếng Việt](README.vi.md) | [Bahasa Indonesia](README.id.md)
 
 La solution la plus simple pour désactiver le remplissage automatique et la saisie semi-automatique de Google Chrome.
@@ -402,7 +404,6 @@ Après avoir modifié les dépendances dans `package.json`, exécutez `docker co
 
 disableautofill.js est développé par [Terry Lin](https://terryl.in). Merci à CoLocal d'avoir sponsorisé le développement de ce script. Il est publié sous **licence MIT**, qui en permet une utilisation libre et ouverte.
 
-Du même auteur :
+L'auteur développe aussi PCDIY, une collection d'[outils en ligne gratuits](https://pcdiy.com) qui fonctionnent dans le navigateur. Vous pouvez compresser une vidéo, convertir des fichiers HEIC en JPG, supprimer l'arrière-plan d'une image, formater du JSON et exécuter du code Python. Les fichiers sont traités sur votre appareil, sans envoi ni inscription.
 
-- [Blog](https://terryl.in/fr/blog)
-- [PCDIY : outils en ligne gratuits](https://pcdiy.com)
+Vous pouvez également lire son [blog](https://terryl.in/fr/blog).

@@ -2,6 +2,8 @@
 
 ![Desactivar el relleno automático y el autocompletado](https://i.imgur.com/MvWi2Sr.png)
 
+[![codecov](https://codecov.io/gh/terrylinooo/disableautofill.js/branch/master/graph/badge.svg)](https://codecov.io/gh/terrylinooo/disableautofill.js) [![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=terrylinooo_disableautofill.js&metric=alert_status)](https://sonarcloud.io/summary/overall?id=terrylinooo_disableautofill.js)
+
 [English](../README.md) | [繁體中文](README.zh-tw.md) | [简体中文](README.zh-cn.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | Español | [Português](README.pt.md) | [Italiano](README.it.md) | [Русский](README.ru.md) | [Türkçe](README.tr.md) | [العربية](README.ar.md) | [Tiếng Việt](README.vi.md) | [Bahasa Indonesia](README.id.md)
 
 La solución más sencilla para desactivar el relleno automático y el autocompletado de Google Chrome.
@@ -402,7 +404,6 @@ Después de cambiar las dependencias en `package.json`, ejecute `docker compose 
 
 disableautofill.js está desarrollado por [Terry Lin](https://terryl.in). Gracias a CoLocal por patrocinar el desarrollo de este script. Se publica bajo la **licencia MIT**, que permite su uso libre y abierto.
 
-Más del autor:
+El autor también desarrolla PCDIY, una colección de [herramientas en línea gratuitas](https://pcdiy.com) que funcionan en el navegador. Puede comprimir vídeos, convertir HEIC a JPG, quitar el fondo de una imagen, formatear JSON y ejecutar código Python. Los archivos se procesan en su propio dispositivo, sin subirlos y sin registro.
 
-- [Blog](https://terryl.in/es/blog)
-- [PCDIY: herramientas en línea gratuitas](https://pcdiy.com)
+También puede leer su [blog](https://terryl.in/es/blog).

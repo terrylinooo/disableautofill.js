@@ -2,6 +2,8 @@
 
 ![Disattivare la compilazione e il completamento automatici](https://i.imgur.com/MvWi2Sr.png)
 
+[![codecov](https://codecov.io/gh/terrylinooo/disableautofill.js/branch/master/graph/badge.svg)](https://codecov.io/gh/terrylinooo/disableautofill.js) [![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=terrylinooo_disableautofill.js&metric=alert_status)](https://sonarcloud.io/summary/overall?id=terrylinooo_disableautofill.js)
+
 [English](../README.md) | [繁體中文](README.zh-tw.md) | [简体中文](README.zh-cn.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | [Español](README.es.md) | [Português](README.pt.md) | Italiano | [Русский](README.ru.md) | [Türkçe](README.tr.md) | [العربية](README.ar.md) | [Tiếng Việt](README.vi.md) | [Bahasa Indonesia](README.id.md)
 
 La soluzione più semplice per disattivare la compilazione e il completamento automatici di Google Chrome.
@@ -402,7 +404,6 @@ Dopo aver modificato le dipendenze in `package.json`, esegui `docker compose dow
 
 disableautofill.js è sviluppato da [Terry Lin](https://terryl.in). Grazie a CoLocal per aver sponsorizzato lo sviluppo di questo script. È rilasciato con **licenza MIT**, che ne consente l'uso libero e aperto.
 
-Altro dall'autore:
+L'autore sviluppa anche PCDIY, una raccolta di [strumenti online gratuiti](https://pcdiy.com) che funzionano nel browser. Puoi comprimere video, convertire HEIC in JPG, rimuovere lo sfondo dalle immagini, formattare JSON ed eseguire codice Python. I file vengono elaborati sul tuo dispositivo, senza caricamenti e senza registrazione.
 
-- [Blog](https://terryl.in/it/blog)
-- [PCDIY: strumenti online gratuiti](https://pcdiy.com)
+C'è anche un [blog](https://terryl.in/it/blog).
