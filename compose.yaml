@@ -1,0 +1,13 @@
+services:
+  app:
+    build: .
+    init: true
+    ports:
+      - "127.0.0.1:9527:9527"
+    volumes:
+      - .:/app
+      # Keep the container's dependencies separate from the host's node_modules.
+      - node_modules:/app/node_modules
+
+volumes:
+  node_modules:

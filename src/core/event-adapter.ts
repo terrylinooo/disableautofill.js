@@ -22,17 +22,18 @@ export default class EventAdapter {
 
   /**
    * Adds an event listener to the target element.
+   * It captures, so that it runs before the listeners of the page.
    */
   on(event: string, handler: EventHandler): void {
     this.events[event] = handler;
-    this.target.addEventListener(event, this.events[event]);
+    this.target.addEventListener(event, this.events[event], true);
   }
 
   /**
    * Removes an event listener from the target element.
    */
   off(event: string): void {
-    this.target.removeEventListener(event, this.events[event]);
+    this.target.removeEventListener(event, this.events[event], true);
   }
 
   /**
