@@ -2,6 +2,8 @@
 
 ![Menonaktifkan fitur isi otomatis dan pelengkapan otomatis](https://i.imgur.com/MvWi2Sr.png)
 
+[![codecov](https://codecov.io/gh/terrylinooo/disableautofill.js/branch/master/graph/badge.svg)](https://codecov.io/gh/terrylinooo/disableautofill.js) [![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=terrylinooo_disableautofill.js&metric=alert_status)](https://sonarcloud.io/summary/overall?id=terrylinooo_disableautofill.js)
+
 [English](../README.md) | [繁體中文](README.zh-tw.md) | [简体中文](README.zh-cn.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | [Español](README.es.md) | [Português](README.pt.md) | [Italiano](README.it.md) | [Русский](README.ru.md) | [Türkçe](README.tr.md) | [العربية](README.ar.md) | [Tiếng Việt](README.vi.md) | Bahasa Indonesia
 
 Solusi termudah untuk menonaktifkan fitur isi otomatis dan pelengkapan otomatis Google Chrome.
@@ -402,7 +404,6 @@ Setelah mengubah dependensi di `package.json`, jalankan `docker compose down -v`
 
 disableautofill.js dikembangkan oleh [Terry Lin](https://terryl.in). Terima kasih kepada CoLocal yang telah mensponsori pengembangan skrip ini. Skrip ini dirilis di bawah **lisensi MIT**, sehingga dapat digunakan secara gratis dan terbuka.
 
-Karya lain dari penulis:
+Penulis juga mengembangkan PCDIY, kumpulan [alat online gratis](https://pcdiy.com) yang berjalan di browser. Anda dapat mengompres video, mengonversi HEIC ke JPG, menghapus latar belakang gambar, memformat JSON, dan menjalankan kode Python. File diproses di perangkat Anda sendiri, tanpa diunggah dan tanpa mendaftar.
 
-- [Blog](https://terryl.in/id/blog)
-- [PCDIY: alat online gratis](https://pcdiy.com)
+Anda juga dapat membaca [blog](https://terryl.in/id/blog) penulis.

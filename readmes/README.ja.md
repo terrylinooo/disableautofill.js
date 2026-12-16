@@ -2,6 +2,8 @@
 
 ![自動入力とオートコンプリート機能を無効化](https://i.imgur.com/MvWi2Sr.png)
 
+[![codecov](https://codecov.io/gh/terrylinooo/disableautofill.js/branch/master/graph/badge.svg)](https://codecov.io/gh/terrylinooo/disableautofill.js) [![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=terrylinooo_disableautofill.js&metric=alert_status)](https://sonarcloud.io/summary/overall?id=terrylinooo_disableautofill.js)
+
 [English](../README.md) | [繁體中文](README.zh-tw.md) | [简体中文](README.zh-cn.md) | 日本語 | [한국어](README.ko.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | [Español](README.es.md) | [Português](README.pt.md) | [Italiano](README.it.md) | [Русский](README.ru.md) | [Türkçe](README.tr.md) | [العربية](README.ar.md) | [Tiếng Việt](README.vi.md) | [Bahasa Indonesia](README.id.md)
 
 Google Chrome の自動入力とオートコンプリート機能を無効にする、最も簡単な方法です。
@@ -402,7 +404,6 @@ docker compose up -d --build
 
 disableautofill.js は [Terry Lin](https://terryl.in) が開発しています。このスクリプトの開発を支援してくださった CoLocal に感謝します。**MIT ライセンス**で公開されており、自由かつオープンに利用できます。
 
-作者のその他のコンテンツ:
+作者は、ブラウザだけで使える[無料オンラインツール](https://pcdiy.com/ja)集 PCDIY も開発しています。動画の圧縮、HEIC から JPG への変換、画像の背景透過、JSON の整形、Python のオンライン実行などができます。ファイルは手元の端末で処理されるため、アップロードも登録も不要です。
 
-- [ブログ](https://terryl.in/ja/blog)
-- [PCDIY: 無料オンラインツール](https://pcdiy.com/ja)
+[ブログ](https://terryl.in/ja/blog)もあわせてご覧ください。

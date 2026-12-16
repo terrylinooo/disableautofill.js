@@ -2,6 +2,8 @@
 
 ![Otomatik doldurma ve otomatik tamamlama özelliklerini devre dışı bırakın](https://i.imgur.com/MvWi2Sr.png)
 
+[![codecov](https://codecov.io/gh/terrylinooo/disableautofill.js/branch/master/graph/badge.svg)](https://codecov.io/gh/terrylinooo/disableautofill.js) [![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=terrylinooo_disableautofill.js&metric=alert_status)](https://sonarcloud.io/summary/overall?id=terrylinooo_disableautofill.js)
+
 [English](../README.md) | [繁體中文](README.zh-tw.md) | [简体中文](README.zh-cn.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | [Español](README.es.md) | [Português](README.pt.md) | [Italiano](README.it.md) | [Русский](README.ru.md) | Türkçe | [العربية](README.ar.md) | [Tiếng Việt](README.vi.md) | [Bahasa Indonesia](README.id.md)
 
 Google Chrome'un otomatik doldurma ve otomatik tamamlama özelliklerini devre dışı bırakmanın en kolay yolu.
@@ -402,7 +404,6 @@ Hot reload destekli geliştirme sunucusuna `http://localhost:9527/` adresinden e
 
 disableautofill.js, [Terry Lin](https://terryl.in) tarafından geliştirilmektedir. Bu betiğin geliştirilmesine sponsor olan CoLocal'a teşekkürler. **MIT lisansı** ile yayımlanmıştır; ücretsiz ve açık biçimde kullanılabilir.
 
-Geliştiriciden diğer içerikler:
+Geliştirici ayrıca tarayıcıda çalışan [ücretsiz çevrimiçi araçlar](https://pcdiy.com) koleksiyonu PCDIY'yi geliştiriyor. Video sıkıştırabilir, HEIC dosyalarını JPG'ye dönüştürebilir, görsellerin arka planını kaldırabilir, JSON biçimlendirebilir ve Python kodu çalıştırabilirsiniz. Dosyalar kendi cihazınızda işlenir; yükleme veya kayıt gerekmez.
 
-- [Blog](https://terryl.in/tr/blog)
-- [PCDIY: ücretsiz çevrimiçi araçlar](https://pcdiy.com)
+Geliştiricinin [blogunu](https://terryl.in/tr/blog) da okuyabilirsiniz.

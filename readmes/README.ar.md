@@ -2,6 +2,8 @@
 
 ![تعطيل ميزتي الملء التلقائي والإكمال التلقائي](https://i.imgur.com/MvWi2Sr.png)
 
+[![codecov](https://codecov.io/gh/terrylinooo/disableautofill.js/branch/master/graph/badge.svg)](https://codecov.io/gh/terrylinooo/disableautofill.js) [![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=terrylinooo_disableautofill.js&metric=alert_status)](https://sonarcloud.io/summary/overall?id=terrylinooo_disableautofill.js)
+
 [English](../README.md) | [繁體中文](README.zh-tw.md) | [简体中文](README.zh-cn.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | [Español](README.es.md) | [Português](README.pt.md) | [Italiano](README.it.md) | [Русский](README.ru.md) | [Türkçe](README.tr.md) | العربية | [Tiếng Việt](README.vi.md) | [Bahasa Indonesia](README.id.md)
 
 الحل الأسهل لتعطيل ميزتي الملء التلقائي والإكمال التلقائي في Google Chrome.
@@ -402,7 +404,6 @@ docker compose up -d --build
 
 يطوّر [Terry Lin](https://terryl.in) مكتبة disableautofill.js. شكرًا لـ CoLocal على رعاية تطوير هذا السكربت. وهو منشور بموجب **رخصة MIT**، التي تتيح استخدامه مجانًا وبحرية.
 
-المزيد من المؤلف:
+يطوّر المؤلف أيضًا PCDIY، وهي مجموعة [أدوات مجانية على الإنترنت](https://pcdiy.com) تعمل داخل المتصفح. يمكنك ضغط الفيديو، وتحويل HEIC إلى JPG، وإزالة خلفية الصور، وتنسيق JSON، وتشغيل شيفرة Python. تُعالَج الملفات على جهازك، دون رفعها ودون تسجيل.
 
-- [المدونة](https://terryl.in/ar/blog)
-- [أدوات مجانية على الإنترنت من PCDIY](https://pcdiy.com)
+يمكنك أيضًا قراءة [المدونة](https://terryl.in/ar/blog).

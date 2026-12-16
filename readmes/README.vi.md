@@ -2,6 +2,8 @@
 
 ![Tắt tính năng tự động điền và tự động hoàn thành](https://i.imgur.com/MvWi2Sr.png)
 
+[![codecov](https://codecov.io/gh/terrylinooo/disableautofill.js/branch/master/graph/badge.svg)](https://codecov.io/gh/terrylinooo/disableautofill.js) [![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=terrylinooo_disableautofill.js&metric=alert_status)](https://sonarcloud.io/summary/overall?id=terrylinooo_disableautofill.js)
+
 [English](../README.md) | [繁體中文](README.zh-tw.md) | [简体中文](README.zh-cn.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | [Español](README.es.md) | [Português](README.pt.md) | [Italiano](README.it.md) | [Русский](README.ru.md) | [Türkçe](README.tr.md) | [العربية](README.ar.md) | Tiếng Việt | [Bahasa Indonesia](README.id.md)
 
 Giải pháp đơn giản nhất để tắt tính năng tự động điền và tự động hoàn thành của Google Chrome.
@@ -402,7 +404,6 @@ Sau khi thay đổi các dependency trong `package.json`, hãy chạy `docker co
 
 disableautofill.js do [Terry Lin](https://terryl.in) phát triển. Cảm ơn CoLocal đã tài trợ cho việc phát triển script này. Script được phát hành theo **giấy phép MIT**, cho phép sử dụng tự do và miễn phí.
 
-Các nội dung khác của tác giả:
+Tác giả còn phát triển PCDIY, bộ [công cụ trực tuyến miễn phí](https://pcdiy.com) chạy ngay trong trình duyệt. Bạn có thể nén video, chuyển HEIC sang JPG, xóa nền ảnh, định dạng JSON và chạy mã Python. Tệp được xử lý ngay trên thiết bị của bạn, không cần tải lên và không cần đăng ký.
 
-- [Blog](https://terryl.in/vi/blog)
-- [PCDIY: công cụ trực tuyến miễn phí](https://pcdiy.com)
+Bạn cũng có thể đọc [blog](https://terryl.in/vi/blog) của tác giả.

@@ -2,6 +2,8 @@
 
 ![Отключение автозаполнения и автодополнения](https://i.imgur.com/MvWi2Sr.png)
 
+[![codecov](https://codecov.io/gh/terrylinooo/disableautofill.js/branch/master/graph/badge.svg)](https://codecov.io/gh/terrylinooo/disableautofill.js) [![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=terrylinooo_disableautofill.js&metric=alert_status)](https://sonarcloud.io/summary/overall?id=terrylinooo_disableautofill.js)
+
 [English](../README.md) | [繁體中文](README.zh-tw.md) | [简体中文](README.zh-cn.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | [Español](README.es.md) | [Português](README.pt.md) | [Italiano](README.it.md) | Русский | [Türkçe](README.tr.md) | [العربية](README.ar.md) | [Tiếng Việt](README.vi.md) | [Bahasa Indonesia](README.id.md)
 
 Самый простой способ отключить автозаполнение и автодополнение в Google Chrome.
@@ -402,7 +404,6 @@ docker compose up -d --build
 
 disableautofill.js разрабатывает [Terry Lin](https://terryl.in). Спасибо CoLocal за спонсорскую поддержку разработки этого скрипта. Он распространяется по **лицензии MIT**, допускающей свободное и открытое использование.
 
-Ещё от автора:
+Автор также разрабатывает PCDIY, набор [бесплатных онлайн-инструментов](https://pcdiy.com), которые работают в браузере. С их помощью можно сжать видео, конвертировать HEIC в JPG, удалить фон изображения, отформатировать JSON и запустить код на Python. Файлы обрабатываются на вашем устройстве, без загрузки на сервер и без регистрации.
 
-- [Блог](https://terryl.in/ru/blog)
-- [PCDIY: бесплатные онлайн-инструменты](https://pcdiy.com)
+Есть также [блог](https://terryl.in/ru/blog).

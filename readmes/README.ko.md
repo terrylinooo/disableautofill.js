@@ -2,6 +2,8 @@
 
 ![자동 입력 및 자동 완성 기능 비활성화](https://i.imgur.com/MvWi2Sr.png)
 
+[![codecov](https://codecov.io/gh/terrylinooo/disableautofill.js/branch/master/graph/badge.svg)](https://codecov.io/gh/terrylinooo/disableautofill.js) [![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=terrylinooo_disableautofill.js&metric=alert_status)](https://sonarcloud.io/summary/overall?id=terrylinooo_disableautofill.js)
+
 [English](../README.md) | [繁體中文](README.zh-tw.md) | [简体中文](README.zh-cn.md) | [日本語](README.ja.md) | 한국어 | [Français](README.fr.md) | [Deutsch](README.de.md) | [Español](README.es.md) | [Português](README.pt.md) | [Italiano](README.it.md) | [Русский](README.ru.md) | [Türkçe](README.tr.md) | [العربية](README.ar.md) | [Tiếng Việt](README.vi.md) | [Bahasa Indonesia](README.id.md)
 
 Google Chrome의 자동 입력과 자동 완성 기능을 비활성화하는 가장 쉬운 방법입니다.
@@ -402,7 +404,6 @@ docker compose up -d --build
 
 disableautofill.js는 [Terry Lin](https://terryl.in)이 개발했습니다. 이 스크립트의 개발을 후원해 주신 CoLocal에 감사드립니다. **MIT 라이선스**로 배포되며, 자유롭고 개방적으로 사용할 수 있습니다.
 
-제작자의 다른 콘텐츠:
+제작자는 브라우저에서 바로 쓰는 [무료 온라인 도구](https://pcdiy.com/ko) 모음 PCDIY도 개발하고 있습니다. 동영상 압축, HEIC를 JPG로 변환, 이미지 배경 제거, JSON 정리, Python 온라인 실행 등을 할 수 있습니다. 파일은 사용자의 기기에서 처리되므로 업로드나 회원 가입이 필요 없습니다.
 
-- [블로그](https://terryl.in/ko/blog)
-- [PCDIY: 무료 온라인 도구](https://pcdiy.com/ko)
+제작자의 [블로그](https://terryl.in/ko/blog)도 둘러보세요.
