@@ -11,7 +11,7 @@ export default function loginForm() {
       </div>
       <div class="login-form__row">
         <label for="password">Password</label>
-        <button type="sumbit">Submit</button>
+        <button type="submit">Submit</button>
       </div>
     </form>
   `;

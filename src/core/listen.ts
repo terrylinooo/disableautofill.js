@@ -1,86 +1,65 @@
-import { handle } from './handle';
+import EventAdapter from './event-adapter';
 import Main from './main';
 
 /**
- * Sets up event listeners for password fields in a form.
- * The objective is to hide the original password string with symbol characters.
+ * Sets up event listeners for the form, so that the password fields are submitted
+ * with their real names.
  *
  * @param {Object} main The main instance managing the form.
+ * @param {Object} event The event adapter of the form.
  */
-export const listen = (main: Main): void => {
-  const { form, event, state, setting } = main;
-  const { fields, asterisk, callback } = setting;
+export const listen = (main: Main, event: EventAdapter): void => {
+  let resetEvent: Event | null = null;
 
-  /* v8 ignore next 4 */
-  if (event === null) {
-    console.error('EventAdapter is not initialized.');
-    return;
-  }
-
-  const submit = (form: HTMLFormElement): void => {
-    if ((window as Window & { disableautofill_unit_test?: boolean }).disableautofill_unit_test) {
-      console.log('test ok, submitted.');
-      return;
-      /* v8 ignore next 2 */
+  // The browser resets the form after the event.
+  const finishReset = () => {
+    if (resetEvent && !resetEvent.defaultPrevented) {
+      main.fields.forEach((field) => field.resetValue());
     }
-    form.submit();
+    resetEvent = null;
   };
 
-  const keyupPasswordField = (e: Event | KeyboardEvent) => {
-    const fieldDom = e.target as HTMLInputElement | null;
-    if (fieldDom && fieldDom.getAttribute('data-orig-type') === 'password') {
-      handle({
-        fieldDom,
-        event: e,
-        asterisk,
-        action: 'randomize',
-        state,
-      });
-    }
-  };
-
-  const handlePasswordField = (e: Event, action: 'restore' | 'randomize') => {
-    fields.forEach((field: string) => {
-      const fieldDom = document.querySelector(field) as HTMLInputElement | null;
-      if (fieldDom && fieldDom.getAttribute('data-orig-type') === 'password') {
-        handle({
-          fieldDom,
-          event: e,
-          asterisk,
-          action: action,
-          state,
-        });
-      }
-    });
-  };
-
-  const restorePasswordFieldNames = (e: Event) => {
-    handlePasswordField(e, 'restore');
-  };
-
-  const randomizePasswordFieldNames = (e: Event) => {
-    handlePasswordField(e, 'randomize');
+  const resetForm = (e: Event) => {
+    resetEvent = e;
+    setTimeout(finishReset);
   };
 
   const submitForm = (e: Event) => {
-    e.preventDefault();
+    const { callback } = main.setting;
+    let isAllowed = false;
 
-    const restorePassword = new Promise<void>((resolve) => {
-      restorePasswordFieldNames(e);
-      resolve();
+    finishReset();
+    main.fields.forEach((field) => {
+      field.flush();
+      field.restoreName();
     });
+    // The browser and the other submit listeners read the form before this runs.
+    setTimeout(() => main.fields.forEach((field) => field.randomizeName()));
 
-    restorePassword.then(() => {
-      if (typeof callback === 'function' && callback(form) === false) {
-        randomizePasswordFieldNames(e);
-        return;
+    // An error in the callback stops the submission as well.
+    try {
+      isAllowed = callback?.(main.form) !== false;
+    } finally {
+      if (!isAllowed) {
+        e.preventDefault();
       }
-      submit(form);
-      randomizePasswordFieldNames(e);
+    }
+  };
+
+  // For data that is collected without or long after a submit event.
+  const restoreFormDataNames = (e: Event) => {
+    const { formData } = e as FormDataEvent;
+    const entries = Array.from(formData.entries());
+
+    // Start over to preserve the order.
+    entries.forEach(([name]) => formData.delete(name));
+    entries.forEach(([name, value]) => {
+      const field = main.fields.find(({ input }) => input.name === name);
+      formData.append(field?.originalName ?? name, value as string);
     });
   };
 
-  event.on('keyup', keyupPasswordField);
   event.on('submit', submitForm);
-  event.on('restorePasswordName', restorePasswordFieldNames);
+  event.on('formdata', restoreFormDataNames);
+  event.on('reset', resetForm);
 };

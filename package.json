@@ -1,10 +1,29 @@
 {
   "name": "disableautofill",
-  "version": "4.0.0",
+  "version": "5.0.0",
   "description": "The easiest solution for disabling Google Chrome auto-fill, auto-complete functions.",
-  "main": "dist/disableautofill.js",
+  "main": "dist/disableautofill.cjs",
   "module": "dist/disableautofill.es.js",
-  "typings": "dist/disableautofill.d.ts",
+  "unpkg": "dist/disableautofill.js",
+  "jsdelivr": "dist/disableautofill.js",
+  "typings": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/disableautofill.es.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/disableautofill.cjs"
+      }
+    },
+    "./dist/*": "./dist/*",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
   "type": "module",
   "scripts": {
     "dev": "vite",

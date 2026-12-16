@@ -1,73 +1,73 @@
 /* eslint-disable no-console */
 import config from './config';
 import { listen } from './listen';
-import State from './state';
 import EventAdapter from './event-adapter';
+import PasswordField from './password-field';
 import { Config } from '../types';
 
 export default class Main {
   setting: Config;
   form: HTMLFormElement;
-  clonedForm: HTMLFormElement | null;
-  event: EventAdapter | null;
-  state: State;
+  event: EventAdapter | null = null;
+  fields: PasswordField[] = [];
+  #autocomplete: string | null = null;
 
-  constructor(form: string | HTMLFormElement, options: Partial<Config>) {
-    if (form instanceof HTMLFormElement) {
-      this.form = form;
-    } else {
-      this.form = document.querySelector(form) as HTMLFormElement;
-    }
+  constructor(form: string | HTMLFormElement, options: Partial<Config> = {}) {
+    this.form = typeof form === 'string' ? (document.querySelector(form) as HTMLFormElement) : form;
     this.setting = { ...config, ...options };
-    this.clonedForm = this.form?.cloneNode(true) as HTMLFormElement;
-    this.event = null;
-    this.state = new State();
 
-    if (!this.form || this.form.tagName !== 'FORM') {
-      console.error('Invalid Form DOM.');
-      return;
+    if (options.asterisk !== undefined) {
+      console.warn('Disableautofill: the "asterisk" option is deprecated and has no effect.');
     }
     this.init();
   }
 
+  /**
+   * Calling this again picks up the password fields that were added in the meantime.
+   */
   init(): void {
-    this.event = new EventAdapter(this.form);
-    this.#applyAttributes();
-    listen(this);
+    if (!this.form || this.form.tagName !== 'FORM') {
+      console.error('Invalid Form DOM.');
+      return;
+    }
+
+    if (!this.event) {
+      this.event = new EventAdapter(this.form);
+      listen(this, this.event);
+      this.#autocomplete = this.form.getAttribute('autocomplete');
+      this.form.setAttribute('autocomplete', 'off');
+    }
+    this.#replaceFields();
   }
 
   destroy(): void {
-    this.#resetForm();
-    if (this.event) {
-      this.event.emit('restorePasswordName');
-      this.event.destroy();
-    }
-  }
-
-  /**
-   * This method is only for internal use.
-   */
-  getState(): State {
-    return this.state;
-  }
-
-  #applyAttributes(): void {
-    this.setting.fields.forEach((field) => {
-      const fieldDom = document.querySelector(field) as HTMLInputElement | null;
-      if (fieldDom && fieldDom.type === 'password') {
-        fieldDom.setAttribute('data-orig-type', fieldDom.type);
-        fieldDom.setAttribute('type', 'text');
-      }
-    });
-    this.form.setAttribute('autocomplete', 'off');
-  }
-
-  #resetForm(): void {
-    /* v8 ignore next 3 */
-    if (this.form.parentNode === null || this.clonedForm === null) {
+    if (!this.event) {
       return;
     }
-    this.form.parentNode.replaceChild(this.clonedForm, this.form);
-    this.form = this.clonedForm;
+
+    this.event.destroy();
+    this.event = null;
+    this.fields.forEach((field) => field.destroy());
+    this.fields = [];
+
+    if (this.#autocomplete === null) {
+      this.form.removeAttribute('autocomplete');
+    } else {
+      this.form.setAttribute('autocomplete', this.#autocomplete);
+    }
+  }
+
+  #replaceFields(): void {
+    if (!PasswordField.isSupported() || this.setting.fields.length === 0) {
+      return;
+    }
+
+    // Not only the descendants, an input can also belong to the form by its form attribute.
+    const root = this.form.getRootNode() as ParentNode;
+    root.querySelectorAll<HTMLInputElement>(this.setting.fields.join()).forEach((element) => {
+      if (element.form === this.form && element.type === 'password') {
+        this.fields.push(new PasswordField(element));
+      }
+    });
   }
 }

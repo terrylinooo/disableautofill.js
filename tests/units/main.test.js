@@ -1,53 +1,146 @@
 /* eslint-disable no-new */
-/* eslint-disable no-console */
 import Main from '../../src/core/main';
 import loginForm from '../fixtures/login-form';
-import { describe, test, expect, beforeEach, vi } from 'vitest';
+import submit from '../fixtures/submit';
+import { describe, test, expect, beforeEach, afterEach, vi } from 'vitest';
 
 describe('Main class', () => {
+  let form;
+
+  const field = (selector = '#password') => document.querySelector(selector);
+
   beforeEach(() => {
     document.body.innerHTML = loginForm();
+    form = document.querySelector('#login-form');
   });
 
-  test('should initialize with default settings', () => {
-    const main = new Main('#login-form', {});
-    expect(main.form).not.toBeNull();
+  afterEach(() => {
+    vi.restoreAllMocks();
+    vi.unstubAllGlobals();
   });
 
-  test('should initialize with Form element', () => {
-    const form = document.querySelector('#login-form');
-    const main = new Main(form, {});
-    expect(main.form).not.toBeNull();
+  test('accepts a selector or an element, with or without options', () => {
+    expect(new Main('#login-form').form).toBe(form);
+    expect(new Main(form, {}).form).toBe(form);
   });
 
-  test('should handle invalid form selector', () => {
-    const originalConsoleError = console.error;
-    console.error = vi.fn();
+  test('reports an invalid form, and can be destroyed nevertheless', () => {
+    const error = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const main = new Main('.invalid-form', {});
 
-    new Main('.invalid-form', {});
-    expect(console.error).toHaveBeenCalledWith('Invalid Form DOM.');
-
-    console.error = originalConsoleError;
+    expect(error).toHaveBeenCalledWith('Invalid Form DOM.');
+    expect(() => main.destroy()).not.toThrow();
   });
 
-  test('should properly destroy the instance', () => {
-    const main = new Main('#login-form', {});
-    const eventSpy = vi.spyOn(main.event, 'emit');
-    const eventDestroySpy = vi.spyOn(main.event, 'destroy');
+  test('ignores the asterisk option with a warning', async () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    new Main(form, { fields: ['#password'], asterisk: '*' });
+
+    expect(warn).toHaveBeenCalledTimes(1);
+    expect(field().value).toBe('12345678');
+  });
+
+  test.each([
+    ['in Firefox', { vendor: '' }, true],
+    ['in WebKit', { vendor: 'Apple Computer, Inc.' }, true],
+    ['without support for the mask', { vendor: 'Google Inc.' }, false],
+  ])('keeps the native password field %s', async (_, navigator, isSupported) => {
+    vi.stubGlobal('navigator', navigator);
+    vi.spyOn(CSS, 'supports').mockReturnValue(isSupported);
+    let isValid = false;
+    const callback = vi.fn(() => isValid);
+    const original = field();
+    const main = new Main(form, { fields: ['#password'], callback });
+
+    expect(field()).toBe(original);
+    expect([original.type, original.name]).toEqual(['password', 'password']);
+    expect(await submit(form)).toBeUndefined();
+
+    isValid = true;
+    main.destroy();
+    main.init();
+    expect(await submit(form)).toContainEqual(['password', '12345678']);
+    expect(callback).toHaveBeenCalledTimes(2);
 
     main.destroy();
-
-    expect(eventSpy).toHaveBeenCalledWith('restorePasswordName');
-    expect(eventDestroySpy).toHaveBeenCalled();
+    expect(field()).toBe(original);
+    await submit(form);
+    expect(callback).toHaveBeenCalledTimes(2);
   });
 
-  test('should reset form when calling #resetForm', () => {
-    const main = new Main('#login-form', {});
-    const originalForm = main.form;
-    const parentNode = main.form.parentNode;
+  test('only replaces the password fields of its own form', () => {
+    document.body.insertAdjacentHTML(
+      'beforeend',
+      `<form><input type="password" class="pass" id="other"></form>
+       <input type="password" class="pass" id="associated" form="login-form">`,
+    );
+    new Main(form, { fields: ['#missing', '#username', '.pass', '.pass'] });
 
+    expect(field('#other').type).toBe('password');
+    expect(field('#associated').type).toBe('text');
+    expect(field('#username').value).toBe('terry_lin');
+    expect(field().type).toBe('password');
+  });
+
+  test('keeps several instances apart', async () => {
+    document.body.insertAdjacentHTML(
+      'beforeend',
+      '<form id="b"><input type="password" name="pin" value="1"><button></button></form>',
+    );
+    const main = new Main(form, { fields: ['input'] });
+    new Main('#b', { fields: ['input'] });
     main.destroy();
 
-    expect(parentNode.querySelector('#login-form')).not.toBe(originalForm);
+    expect(field().type).toBe('password');
+    expect(field('#b input').type).toBe('text');
+    expect(await submit(field('#b'))).toEqual([['pin', '1']]);
+  });
+
+  test('init() picks up new fields without replacing a field twice', async () => {
+    const callback = vi.fn(() => true);
+    const main = new Main(form, { fields: ['input'], callback });
+    const replacement = field();
+    form.insertAdjacentHTML('beforeend', '<input type="password" name="confirm" value="x">');
+    main.init();
+
+    expect(field()).toBe(replacement);
+    expect(field('input:last-child').type).toBe('text');
+    expect(await submit(form)).toEqual([
+      ['username', 'terry_lin'],
+      ['password', '12345678'],
+      ['confirm', 'x'],
+    ]);
+    expect(callback).toHaveBeenCalledTimes(1);
+  });
+
+  test('destroy() restores the original field with the current value', async () => {
+    form.setAttribute('autocomplete', 'on');
+    const callback = vi.fn(() => false);
+    const original = field();
+    const main = new Main(form, { fields: ['#password'], callback });
+    expect(form.getAttribute('autocomplete')).toBe('off');
+
+    field().value = 'changed';
+    main.destroy();
+    main.destroy();
+
+    expect(field()).toBe(original);
+    expect(original.type).toBe('password');
+    expect(original.getAttribute('value')).toBe('12345678');
+    expect(form.getAttribute('autocomplete')).toBe('on');
+    expect(await submit(form)).toContainEqual(['password', 'changed']);
+    expect(callback).not.toHaveBeenCalled();
+  });
+
+  test('works again after destroy() and init()', async () => {
+    const main = new Main(form, { fields: ['#password'] });
+    field().value = 'changed';
+    main.destroy();
+    expect(main.fields).toHaveLength(0);
+    expect(form.hasAttribute('autocomplete')).toBe(false);
+    main.init();
+
+    expect(field().type).toBe('text');
+    expect(await submit(form)).toContainEqual(['password', 'changed']);
   });
 });

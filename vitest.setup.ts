@@ -1,5 +1,5 @@
 import '@testing-library/jest-dom';
 
-globalThis.window = Object.assign(globalThis.window || {}, {
-  disableautofill_unit_test: true,
-});
+// Pretend to be Chrome. jsdom doesn't have the CSS namespace.
+Object.defineProperty(navigator, 'vendor', { configurable: true, get: () => 'Google Inc.' });
+Object.assign(globalThis, { CSS: { supports: () => true } });
