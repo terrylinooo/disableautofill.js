@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="ja" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>disableautofill.js ドキュメント：オプション、メソッド、使用例</title>
+  <meta name="description" content="disableautofill.js のインストール方法、オプション、メソッド、制限と、HTML、React、Vue での使用例を説明します。">
+  <meta name="theme-color" content="#ffd02b">
+  <link rel="canonical" href="https://terrylinooo.github.io/disableautofill.js/ja/reference/">
+  <link rel="alternate" hreflang="en" href="https://terrylinooo.github.io/disableautofill.js/reference/">
+  <link rel="alternate" hreflang="zh-Hant-TW" href="https://terrylinooo.github.io/disableautofill.js/zh-tw/reference/">
+  <link rel="alternate" hreflang="zh-Hans-CN" href="https://terrylinooo.github.io/disableautofill.js/zh-cn/reference/">
+  <link rel="alternate" hreflang="ja" href="https://terrylinooo.github.io/disableautofill.js/ja/reference/">
+  <link rel="alternate" hreflang="ko" href="https://terrylinooo.github.io/disableautofill.js/ko/reference/">
+  <link rel="alternate" hreflang="fr" href="https://terrylinooo.github.io/disableautofill.js/fr/reference/">
+  <link rel="alternate" hreflang="de" href="https://terrylinooo.github.io/disableautofill.js/de/reference/">
+  <link rel="alternate" hreflang="es" href="https://terrylinooo.github.io/disableautofill.js/es/reference/">
+  <link rel="alternate" hreflang="pt" href="https://terrylinooo.github.io/disableautofill.js/pt/reference/">
+  <link rel="alternate" hreflang="it" href="https://terrylinooo.github.io/disableautofill.js/it/reference/">
+  <link rel="alternate" hreflang="ru" href="https://terrylinooo.github.io/disableautofill.js/ru/reference/">
+  <link rel="alternate" hreflang="tr" href="https://terrylinooo.github.io/disableautofill.js/tr/reference/">
+  <link rel="alternate" hreflang="ar" href="https://terrylinooo.github.io/disableautofill.js/ar/reference/">
+  <link rel="alternate" hreflang="vi" href="https://terrylinooo.github.io/disableautofill.js/vi/reference/">
+  <link rel="alternate" hreflang="id" href="https://terrylinooo.github.io/disableautofill.js/id/reference/">
+  <link rel="alternate" hreflang="x-default" href="https://terrylinooo.github.io/disableautofill.js/reference/">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="disableautofill.js ドキュメント：オプション、メソッド、使用例">
+  <meta property="og:description" content="disableautofill.js のインストール方法、オプション、メソッド、制限と、HTML、React、Vue での使用例を説明します。">
+  <meta property="og:url" content="https://terrylinooo.github.io/disableautofill.js/ja/reference/">
+  <link rel="preload" href="../../assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body class="reference">
+<a class="skip" href="#main">本文へ移動</a>
+<header>
+  <a class="logo" dir="ltr" href="../">disableautofill.js</a>
+  <nav>
+    <a href="../#demo">デモを試す</a>
+    <a href="https://github.com/terrylinooo/disableautofill.js">GitHub</a>
+    <details class="languages"><summary aria-label="言語: 日本語">日本語</summary><div><a href="../../reference/" lang="en" hreflang="en">English</a><a href="../../zh-tw/reference/" lang="zh-Hant-TW" hreflang="zh-Hant-TW">繁體中文</a><a href="../../zh-cn/reference/" lang="zh-Hans-CN" hreflang="zh-Hans-CN">简体中文</a><a href="../../ja/reference/" lang="ja" hreflang="ja" aria-current="true">日本語</a><a href="../../ko/reference/" lang="ko" hreflang="ko">한국어</a><a href="../../fr/reference/" lang="fr" hreflang="fr">Français</a><a href="../../de/reference/" lang="de" hreflang="de">Deutsch</a><a href="../../es/reference/" lang="es" hreflang="es">Español</a><a href="../../pt/reference/" lang="pt" hreflang="pt">Português</a><a href="../../it/reference/" lang="it" hreflang="it">Italiano</a><a href="../../ru/reference/" lang="ru" hreflang="ru">Русский</a><a href="../../tr/reference/" lang="tr" hreflang="tr">Türkçe</a><a href="../../ar/reference/" lang="ar" hreflang="ar">العربية</a><a href="../../vi/reference/" lang="vi" hreflang="vi">Tiếng Việt</a><a href="../../id/reference/" lang="id" hreflang="id">Bahasa Indonesia</a></div></details>
+  </nav>
+</header>
+
+<div class="manual">
+  <nav class="toc" aria-label="このページの内容">
+    <ul>
+      <li><a href="#仕組み">仕組み</a></li>
+      <li><a href="#インストール">インストール</a></li>
+      <li><a href="#使い方">使い方</a></li>
+      <li><a href="#4x-からの移行">4.x からの移行</a></li>
+      <li><a href="#例">例</a></li>
+    </ul>
+  </nav>
+  <main id="main">
+    <h1>ドキュメント</h1>
+<h2 id="仕組み">仕組み</h2>
+<p>このライブラリは次の処理を行います。</p>
+<ul>
+<li>指定された各 <code>&lt;input type=&quot;password&quot;&gt;</code> を、新しい <code>&lt;input type=&quot;text&quot;&gt;</code> に置き換えます。既存の入力欄の <code>type</code> を変更しても効果はありません。Chrome は、それがかつてパスワード入力欄だったことを記憶しているためです。</li>
+<li>CSS プロパティ <code>-webkit-text-security: disc</code> で、新しい入力欄の文字を隠します。入力欄には実際のパスワードが入っているため、文字入力、貼り付け、元に戻す操作、IME の処理はブラウザーが行います。</li>
+<li>フォームと新しい入力欄に <code>autocomplete=&quot;off&quot;</code> 属性を追加します。</li>
+<li>入力内容を Google Chrome に記憶されないように、新しい入力欄の <code>name</code> 属性をランダムな値にします。送信されるデータでは本来の名前に戻ります。</li>
+</ul>
+<p>これらの処理は、Chrome、Edge、Android 版 Chrome など、Chromium ベースのブラウザーでのみ行われます。Firefox、Safari、iOS 上のすべてのブラウザーを含むその他のブラウザーでは、ネイティブのパスワード入力欄はそのまま残り、パスワードマネージャーの動作も変わりません。マスクしたテキスト入力欄は、どの環境でも安全というわけではありません。Firefox では、選択したパスワードがコンテキストメニューに表示されます。コールバック、<code>init()</code>、<code>destroy()</code> はすべてのブラウザーで動作します。</p>
+<p>ソースコードは次の要素で構成されています。</p>
+<ul>
+<li><code>Main</code>: エントリーポイントとして、他のコンポーネントの初期化と破棄を担当します。</li>
+<li><code>PasswordField</code>: パスワード入力欄を置き換え、元に戻します。</li>
+<li><code>listen</code>: フォームの送信時に名前を元に戻し、コールバックを実行します。</li>
+<li><code>EventAdapter</code>: DOM イベントの追加と削除を管理します。</li>
+</ul>
+<h2 id="インストール">インストール</h2>
+<h4 id="npm">NPM</h4>
+<pre dir="ltr"><code class="language-bash">npm install disableautofill
+</code></pre>
+<p>または、最新のリリースをダウンロードしてください。</p>
+<h2 id="使い方">使い方</h2>
+<pre dir="ltr"><code class="language-javascript">new Disableautofill(form, options);
+</code></pre>
+<ul>
+<li><code>form</code> CSS セレクターまたは DOM 要素。</li>
+<li><code>options</code> オプション。</li>
+</ul>
+<h3 id="オプション">オプション</h3>
+<div class="table"><table>
+<thead>
+<tr>
+<th>オプション</th>
+<th>デフォルト</th>
+<th>型</th>
+<th>説明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>fields</td>
+<td>[]</td>
+<td>array</td>
+<td>フォーム内のパスワード入力欄の CSS セレクター。例: <code>[&#39;.newpass&#39;, &#39;#newpass2&#39;]</code>。フォーム内で一致するすべての <code>type=&quot;password&quot;</code> 入力欄が置き換えられ、それ以外は無視されます。</td>
+</tr>
+<tr>
+<td>callback</td>
+<td>null</td>
+<td>function</td>
+<td>フォームの項目の検証など、任意の処理を行うための関数です。本来の名前と値を持つフォームを受け取ります。<code>false</code> を返すと送信を中止します。</td>
+</tr>
+<tr>
+<td>asterisk</td>
+<td></td>
+<td>string</td>
+<td><strong>非推奨。</strong> 5.0 以降は、コンソールに警告が出ることを除いて効果がありません。マスクはブラウザーが描画します。</td>
+</tr>
+</tbody></table>
+</div>
+<h3 id="送信">送信</h3>
+<ul>
+<li>フォームはブラウザーが送信するため、制約検証、クリックしたボタンの <code>name</code> と <code>value</code>、<code>event.preventDefault()</code>（独自の <code>submit</code> リスナー内での呼び出し）は通常どおり機能します。</li>
+<li>コールバックは、独自の <code>submit</code> リスナーより先に実行されます。コールバックが <code>false</code> を返してもリスナーは実行されるため、JavaScript でフォームを送信する場合は <code>event.defaultPrevented</code> を確認してください。</li>
+<li><code>new FormData(form)</code> には常に本来の名前が含まれます。<code>form.password</code> などの入力欄自体が本来の名前を持つのは、フォーム自体の <code>submit</code> リスナー内、または祖先要素のバブリングフェーズのリスナー内です。<code>document</code> や <code>window</code> のキャプチャーフェーズのリスナーは、名前が元に戻る前に実行されます。</li>
+<li><code>form.submit()</code> は実際のデータを送信しますが、コールバックは実行しません。代わりに <code>form.requestSubmit()</code> を使用してください。</li>
+</ul>
+<h3 id="公開メソッド">公開メソッド</h3>
+<h4 id="destroy"><code>destroy()</code></h4>
+<p>ライブラリのイベントリスナーを削除し、現在の値を保ったまま元のパスワード入力欄に戻します。それ以降、Chrome はこれらを再びパスワード欄として扱います。</p>
+<h4 id="init"><code>init()</code></h4>
+<p>このメソッドは、スクリプトの初期化時にデフォルトで呼び出されます。<code>destroy()</code> メソッドを呼び出した後にスクリプトを再初期化する場合や、後からフォームに追加されたパスワード入力欄を置き換える場合にも呼び出せます。</p>
+<p><a id="limitations"></a></p>
+<h3 id="制限事項">制限事項</h3>
+<p><strong>スクリプトはできるだけ早く実行してください。</strong> 実行されるまで、ページには本物のパスワード欄が存在します。Chrome がすでにユーザー名を入力している場合があり、その入力は取り消されません。</p>
+<p><strong>パスワード入力欄は別の要素になります。</strong> 新しい入力欄は、属性（<code>type</code>、<code>name</code>、<code>value</code>、<code>list</code> を除く）、現在の値、フォーカス、選択範囲を引き継ぎます。元の入力欄への参照をコードで事前に取得していた場合、次の操作は引き続き機能します。</p>
+<ul>
+<li><code>value</code> の読み取りと書き込み。</li>
+<li><code>disabled</code>、<code>class</code>、<code>style</code> などの属性の変更。ただし、<code>type</code>、<code>value</code>、<code>list</code> を除きます。</li>
+<li><code>focus</code>、<code>blur</code>、<code>keydown</code>、<code>keypress</code>、<code>keyup</code>、<code>input</code>、<code>change</code> のリスナー。リスナーはイベントのコピーを受け取ります。</li>
+</ul>
+<p><code>focus()</code>、<code>select()</code>、<code>setCustomValidity()</code>、<code>paste</code> のリスナーなど、それ以外は機能しません。初期化後に要素を取得し直してください。<code>input[type=password]</code> のようなセレクターは、新しい入力欄に一致しません。新しい入力欄で変更した属性は、<code>destroy()</code> を呼び出しても元の入力欄に引き継がれません。</p>
+<p><strong>「パスワードを表示」ボタン</strong>は、<code>type</code> を変更する方法では機能しません。マスクが残るためです。このライブラリには、そのようなボタンは用意されていません。</p>
+<p><strong>入力欄からのコピー、切り取り、ドラッグ</strong>によるパスワードの取り出しは、ネイティブのパスワード入力欄と同様にブロックされます。Chrome のコンテキストメニューにはマスク文字だけが表示されます。Linux では、Chrome は選択したテキストをプライマリセレクション（中クリックで貼り付け）に入れますが、これはネイティブのパスワード入力欄でも同じです。</p>
+<p><strong>ブラウザーはパスワードを通常のテキストとして扱う</strong>ため、ネイティブのパスワード入力欄が持つ保護の一部が失われます。</p>
+<ul>
+<li>パスワードはアクセシビリティツリーに公開されます。スクリーンリーダーが読み上げる可能性があり、アクセシビリティツリーにアクセスできる他のソフトウェアもパスワードを読み取れます。</li>
+<li>フォームの POST リクエストに対してサーバーがページを直接返すと、Chrome はパスワードを含む送信データを、ユーザープロファイルのセッションファイルに暗号化せずに保存します。リダイレクト（<code>303 See Other</code> など）で応答するか、<code>fetch</code> でフォームを送信してください。これは 4.x にも当てはまります。</li>
+<li>パスワードを含むフォームには、絶対に <code>method=&quot;get&quot;</code> を使用しないでください。</li>
+<li>他のテキスト入力欄と同様に、モバイルキーボードや IME が入力内容を学習する可能性があります。この点は未検証です。</li>
+</ul>
+<p><strong><code>form.reset()</code> の実行後</strong>、入力欄にデフォルト値がある場合、次のタスクまでパスワードは空になります。直後に <code>form.requestSubmit()</code> で送信すると、デフォルト値が送信されます。ただし、入力欄が <code>required</code> の場合は、検証によって送信が中止されます。直後の <code>new FormData(form)</code> と <code>form.submit()</code> では、パスワードは空になります。</p>
+<p><strong>拡張機能</strong>（サードパーティー製のパスワードマネージャーなど）は、引き続きこの欄を認識する可能性があります。</p>
+<p><a id="migrating-from-4x"></a></p>
+<h2 id="4x-からの移行">4.x からの移行</h2>
+<ul>
+<li>Chromium ベースではないブラウザーでは、ネイティブのパスワード入力欄が維持され、パスワードマネージャーもそのまま機能します。</li>
+<li>パスワード入力欄は新しい要素に置き換えられます。要素への参照は初期化後に取得し、<a href="#limitations">制限事項</a>を確認してください。</li>
+<li>入力欄には、アスタリスクではなく実際のパスワードが入ります。<code>input.value</code> を読み取るコードはパスワードを取得します。</li>
+<li><code>asterisk</code> オプションは効果がありません。削除してください。</li>
+<li><code>fields</code> はフォームに属する入力欄にのみ適用されます。また、セレクターに一致する最初の入力欄だけでなく、一致するすべての入力欄に適用されます。</li>
+<li>ライブラリが <code>form.submit()</code> を呼び出すのではなく、ブラウザー自体がフォームを送信します。独自の <code>submit</code> リスナーのいずれかが <code>preventDefault()</code> を呼び出すと、フォームは送信されなくなりました。コードで独自にディスパッチした <code>submit</code> イベントでもフォームは送信されないため、<code>form.requestSubmit()</code> を使用してください。</li>
+<li>コールバックは同期的に、独自の <code>submit</code> リスナーより先に実行されます。コールバックがエラーをスローした場合、フォームは送信されません。</li>
+<li><code>destroy()</code> は、フォームを初期化前のコピーに置き換えなくなりました。フォーム、その他の入力欄、それらの値、独自のイベントリスナーには影響しません。</li>
+<li><code>data-orig-type</code> 属性と内部の <code>getState()</code> メソッドは削除されました。</li>
+<li>CommonJS ビルドは <code>dist/disableautofill.cjs</code> になりました。以前は <code>dist/disableautofill.cjs.js</code> でした。影響があるのは、ファイルをパスで参照している場合だけです。</li>
+</ul>
+<h2 id="例">例</h2>
+<p>次のようなフォームがあるとします。</p>
+<pre dir="ltr"><code class="language-html">&lt;form id=&quot;testForm&quot; method=&quot;post&quot; action=&quot;/&quot;&gt;
+  &lt;div class=&quot;input-group&quot;&gt;
+    &lt;label&gt;Username&lt;/label&gt;
+    &lt;input type=&quot;text&quot; name=&quot;username&quot; /&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;input-group&quot;&gt;
+    &lt;label&gt;Password&lt;/label&gt;
+    &lt;input type=&quot;password&quot; name=&quot;password&quot; class=&quot;test-pass&quot; /&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;input-group&quot;&gt;
+    &lt;label&gt;Confirm password&lt;/label&gt;
+    &lt;input type=&quot;password&quot; name=&quot;confirm_password&quot; class=&quot;test-pass2&quot; /&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;button-section&quot;&gt;
+    &lt;button type=&quot;submit&quot;&gt;Submit&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/form&gt;
+</code></pre>
+<h3 id="ブラウザーで使用する">ブラウザーで使用する</h3>
+<h4 id="umd">UMD</h4>
+<p>HTML ドキュメントで <code>&lt;script&gt;</code> タグを使い、UMD パッケージの JavaScript ファイルを読み込みます。</p>
+<pre dir="ltr"><code class="language-html">&lt;script src=&quot;./dist/disableautofill.js&quot;&gt;&lt;/script&gt;
+</code></pre>
+<p>続いて、次の <code>&lt;script&gt;</code> セクションでスクリプトを初期化します。</p>
+<pre dir="ltr"><code class="language-javascript">const checkForm = (form) =&gt; {
+  if (
+    form.password.value === &#39;&#39; ||
+    form.confirm_password.value === &#39;&#39;
+  ) {
+    alert(&#39;Cannot leave Password field blank.&#39;);
+    form.password.focus();
+    return false;
+  }
+  if (form.username.value === &#39;&#39;) {
+    alert(&#39;Cannot leave User Id field blank.&#39;);
+    form.username.focus();
+    return false;
+  }
+  return true;
+};
+
+new Disableautofill(&#39;#testForm&#39;, {
+  &#39;fields&#39;: [
+    &#39;.test-pass&#39;,
+    &#39;.test-pass2&#39;
+  ],
+  &#39;callback&#39;: checkForm
+});
+</code></pre>
+<h4 id="es-module">ES module</h4>
+<p>ES module を使用することもできます。</p>
+<pre dir="ltr"><code class="language-html">&lt;script type=&quot;module&quot; src=&quot;./dist/disableautofill.es.js&quot;&gt;&lt;/script&gt;
+</code></pre>
+<p>続いて、後続の <code>&lt;script&gt;</code> セクションでスクリプトを初期化します。モジュールは非同期で読み込まれるため、DOM が完全に読み込まれるのを待ってからスクリプトを初期化する必要があります。そうしないと、<em>Disableautofill is undefined</em> エラーが発生する可能性があります。</p>
+<pre dir="ltr"><code class="language-javascript">window.addEventListener(&#39;DOMContentLoaded&#39;, () =&gt; {
+  new Disableautofill(&#39;#testForm&#39;, {
+    &#39;fields&#39;: [
+      &#39;.test-pass&#39;,
+      &#39;.test-pass2&#39;
+    ],
+    &#39;callback&#39;: checkForm
+  });
+});
+</code></pre>
+<p><code>checkForm</code> 関数は UMD の例と同じです。</p>
+<h3 id="バンドラーで使用する">バンドラーで使用する</h3>
+<pre dir="ltr"><code class="language-javascript">import Disableautofill from &#39;disableautofill&#39;;
+
+new Disableautofill(&#39;#testForm&#39;, {
+  &#39;fields&#39;: [
+    &#39;.test-pass&#39;,
+    &#39;.test-pass2&#39;
+  ],
+  &#39;callback&#39;: checkForm
+});
+</code></pre>
+<h3 id="react-との統合">React との統合</h3>
+<pre dir="ltr"><code class="language-javascript">import React, { useEffect, useRef } from &#39;react&#39;;
+import Disableautofill from &#39;disableautofill&#39;;
+
+const LoginFormComponent = () =&gt; {
+  const formRef = useRef(null);
+  let mainInstance = null;
+
+  useEffect(() =&gt; {
+    if (formRef.current) {
+      mainInstance = new Disableautofill(formRef.current, {
+        fields: [&#39;.test-pass&#39;, &#39;.test-pass2&#39;],
+        callback: () =&gt; true
+      });
+    }
+
+    return () =&gt; {
+      if (mainInstance) {
+        mainInstance.destroy();
+      }
+    };
+  }, []);
+
+  return (
+    &lt;form ref={formRef}&gt;
+      &lt;div className=&quot;input-group&quot;&gt;
+        &lt;label&gt;Username&lt;/label&gt;
+        &lt;input type=&quot;text&quot; name=&quot;username&quot; /&gt;
+      &lt;/div&gt;
+      &lt;div className=&quot;input-group&quot;&gt;
+        &lt;label&gt;Password&lt;/label&gt;
+        &lt;input type=&quot;password&quot; name=&quot;password&quot; className=&quot;test-pass&quot; /&gt;
+      &lt;/div&gt;
+      &lt;div className=&quot;input-group&quot;&gt;
+        &lt;label&gt;Confirm password&lt;/label&gt;
+        &lt;input type=&quot;password&quot; name=&quot;confirm_password&quot; className=&quot;test-pass2&quot; /&gt;
+      &lt;/div&gt;
+      &lt;div className=&quot;button-section&quot;&gt;
+        &lt;button type=&quot;submit&quot;&gt;Submit&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/form&gt;
+  );
+};
+
+export default LoginFormComponent;
+</code></pre>
+<p><code>StrictMode</code> を含め、React 18 と 19 で動作します。React は新しい入力欄の存在を認識しないため、次のルールに注意してください。</p>
+<ul>
+<li><strong>パスワード入力欄を <code>value</code> と <code>onChange</code> で制御しないでください。</strong> <code>onChange</code> は呼び出されず、次のレンダリングで入力欄が古い state にリセットされます。非制御のままにし、パスワードは送信時に <code>new FormData(form)</code> から読み取るか、ref（<code>ref.current.value</code>）から読み取ってください。入力中にパスワードが必要な場合は、フォームでイベントを監視します: <code>&lt;form onInput={(e) =&gt; e.target.matches(&#39;.test-pass&#39;) &amp;&amp; setPassword(e.target.value)}&gt;</code>。<code>onBlur</code> など、パスワード入力欄に指定したその他のイベント props も呼び出されません。</li>
+<li><strong>パスワード入力欄には専用のラッパー要素を用意してください。</strong> 上記の <code>.input-group</code> がその例です。ラッパーがないと、React が入力欄を削除するとき、または入力欄の直前に要素（エラーメッセージなど）を挿入するときにエラーをスローします。条件はラッパーに指定してください: <code>{visible &amp;&amp; &lt;div&gt;&lt;input type=&quot;password&quot; /&gt;&lt;/div&gt;}</code>。</li>
+<li><code>className</code>、<code>style</code>、<code>disabled</code> などの props は通常どおり適用されます。</li>
+</ul>
+<p>これは React の簡単な例です。必要に応じてコードを変更してください。</p>
+<h3 id="vue-との統合">Vue との統合</h3>
+<pre dir="ltr"><code class="language-javascript">import { onMounted, onUnmounted, ref, createApp } from &#39;vue&#39;;
+import Disableautofill from &#39;disableautofill&#39;;
+
+const App = {
+  setup() {
+    const formRef = ref(null);
+    let mainInstance = null;
+
+    onMounted(() =&gt; {
+      if (formRef.value) {
+        mainInstance = new Disableautofill(formRef.value, {
+          fields: [&#39;.test-pass&#39;, &#39;.test-pass2&#39;],
+          callback: () =&gt; true
+        });
+      }
+    });
+
+    onUnmounted(() =&gt; {
+      if (mainInstance) {
+        mainInstance.destroy();
+      }
+    });
+
+    return { formRef };
+  },
+  template: `
+    &lt;form ref=&quot;formRef&quot;&gt;
+      &lt;div class=&quot;input-group&quot;&gt;
+        &lt;label for=&quot;username&quot;&gt;Username&lt;/label&gt;
+        &lt;input id=&quot;username&quot; type=&quot;text&quot; name=&quot;username&quot; /&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;input-group&quot;&gt;
+        &lt;label for=&quot;password&quot;&gt;Password&lt;/label&gt;
+        &lt;input id=&quot;password&quot; type=&quot;password&quot; name=&quot;password&quot; class=&quot;test-pass&quot; /&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;input-group&quot;&gt;
+        &lt;label for=&quot;confirmPassword&quot;&gt;Confirm Password&lt;/label&gt;
+        &lt;input id=&quot;confirmPassword&quot; type=&quot;password&quot; name=&quot;confirm_password&quot; class=&quot;test-pass2&quot; /&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;button-section&quot;&gt;
+        &lt;button type=&quot;submit&quot;&gt;Submit&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/form&gt;
+  `
+};
+</code></pre>
+<p>Vue 3 で動作し、<code>v-model</code>、<code>:class</code>、<code>:disabled</code>、および<a href="#limitations">制限事項</a>に記載されているイベントにも対応しています。パスワード入力欄自体に <code>v-if</code> を指定しないでください。Vue は新しい入力欄を削除できないためです。代わりにラッパー要素に指定してください。</p>
+<p>これは Vue 3 の簡単な例です。必要に応じてコードを変更してください。</p>
+<hr>
+
+  </main>
+</div>
+
+<footer>
+  <p>disableautofill.js は MIT ライセンスで公開されています。</p>
+</footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

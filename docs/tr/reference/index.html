@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="tr" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>disableautofill.js belgeleri: seçenekler, yöntemler ve örnekler</title>
+  <meta name="description" content="disableautofill.js nasıl kurulur; seçenekleri, yöntemleri, sınırlamaları ve düz HTML, React ve Vue örnekleri.">
+  <meta name="theme-color" content="#ffd02b">
+  <link rel="canonical" href="https://terrylinooo.github.io/disableautofill.js/tr/reference/">
+  <link rel="alternate" hreflang="en" href="https://terrylinooo.github.io/disableautofill.js/reference/">
+  <link rel="alternate" hreflang="zh-Hant-TW" href="https://terrylinooo.github.io/disableautofill.js/zh-tw/reference/">
+  <link rel="alternate" hreflang="zh-Hans-CN" href="https://terrylinooo.github.io/disableautofill.js/zh-cn/reference/">
+  <link rel="alternate" hreflang="ja" href="https://terrylinooo.github.io/disableautofill.js/ja/reference/">
+  <link rel="alternate" hreflang="ko" href="https://terrylinooo.github.io/disableautofill.js/ko/reference/">
+  <link rel="alternate" hreflang="fr" href="https://terrylinooo.github.io/disableautofill.js/fr/reference/">
+  <link rel="alternate" hreflang="de" href="https://terrylinooo.github.io/disableautofill.js/de/reference/">
+  <link rel="alternate" hreflang="es" href="https://terrylinooo.github.io/disableautofill.js/es/reference/">
+  <link rel="alternate" hreflang="pt" href="https://terrylinooo.github.io/disableautofill.js/pt/reference/">
+  <link rel="alternate" hreflang="it" href="https://terrylinooo.github.io/disableautofill.js/it/reference/">
+  <link rel="alternate" hreflang="ru" href="https://terrylinooo.github.io/disableautofill.js/ru/reference/">
+  <link rel="alternate" hreflang="tr" href="https://terrylinooo.github.io/disableautofill.js/tr/reference/">
+  <link rel="alternate" hreflang="ar" href="https://terrylinooo.github.io/disableautofill.js/ar/reference/">
+  <link rel="alternate" hreflang="vi" href="https://terrylinooo.github.io/disableautofill.js/vi/reference/">
+  <link rel="alternate" hreflang="id" href="https://terrylinooo.github.io/disableautofill.js/id/reference/">
+  <link rel="alternate" hreflang="x-default" href="https://terrylinooo.github.io/disableautofill.js/reference/">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="disableautofill.js belgeleri: seçenekler, yöntemler ve örnekler">
+  <meta property="og:description" content="disableautofill.js nasıl kurulur; seçenekleri, yöntemleri, sınırlamaları ve düz HTML, React ve Vue örnekleri.">
+  <meta property="og:url" content="https://terrylinooo.github.io/disableautofill.js/tr/reference/">
+  <link rel="preload" href="../../assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body class="reference">
+<a class="skip" href="#main">İçeriğe geç</a>
+<header>
+  <a class="logo" dir="ltr" href="../">disableautofill.js</a>
+  <nav>
+    <a href="../#demo">Demoyu deneyin</a>
+    <a href="https://github.com/terrylinooo/disableautofill.js">GitHub</a>
+    <details class="languages"><summary aria-label="Dil: Türkçe">Türkçe</summary><div><a href="../../reference/" lang="en" hreflang="en">English</a><a href="../../zh-tw/reference/" lang="zh-Hant-TW" hreflang="zh-Hant-TW">繁體中文</a><a href="../../zh-cn/reference/" lang="zh-Hans-CN" hreflang="zh-Hans-CN">简体中文</a><a href="../../ja/reference/" lang="ja" hreflang="ja">日本語</a><a href="../../ko/reference/" lang="ko" hreflang="ko">한국어</a><a href="../../fr/reference/" lang="fr" hreflang="fr">Français</a><a href="../../de/reference/" lang="de" hreflang="de">Deutsch</a><a href="../../es/reference/" lang="es" hreflang="es">Español</a><a href="../../pt/reference/" lang="pt" hreflang="pt">Português</a><a href="../../it/reference/" lang="it" hreflang="it">Italiano</a><a href="../../ru/reference/" lang="ru" hreflang="ru">Русский</a><a href="../../tr/reference/" lang="tr" hreflang="tr" aria-current="true">Türkçe</a><a href="../../ar/reference/" lang="ar" hreflang="ar">العربية</a><a href="../../vi/reference/" lang="vi" hreflang="vi">Tiếng Việt</a><a href="../../id/reference/" lang="id" hreflang="id">Bahasa Indonesia</a></div></details>
+  </nav>
+</header>
+
+<div class="manual">
+  <nav class="toc" aria-label="Bu sayfada">
+    <ul>
+      <li><a href="#nasıl-çalışır">Nasıl Çalışır?</a></li>
+      <li><a href="#kurulum">Kurulum</a></li>
+      <li><a href="#kullanım">Kullanım</a></li>
+      <li><a href="#4x-sürümünden-geçiş">4.x Sürümünden Geçiş</a></li>
+      <li><a href="#örnekler">Örnekler</a></li>
+    </ul>
+  </nav>
+  <main id="main">
+    <h1>Belgeler</h1>
+<h2 id="nasıl-çalışır">Nasıl Çalışır?</h2>
+<p>Bu kütüphane şu adımları uygular:</p>
+<ul>
+<li>Yapılandırmada belirtilen her <code>&lt;input type=&quot;password&quot;&gt;</code> öğesini yeni bir <code>&lt;input type=&quot;text&quot;&gt;</code> ile değiştirir. Mevcut input&#39;un <code>type</code> değerini değiştirmek işe yaramaz, çünkü Chrome onun bir zamanlar parola input&#39;u olduğunu hatırlar.</li>
+<li>Yeni input&#39;taki karakterleri <code>-webkit-text-security: disc</code> CSS özelliğiyle gizler. Input gerçek parolayı içerir; bu nedenle yazma, yapıştırma, geri alma ve giriş yöntemleri tarayıcı tarafından yönetilir.</li>
+<li>Forma ve yeni input&#39;lara <code>autocomplete=&quot;off&quot;</code> özniteliğini ekler.</li>
+<li>Google Chrome&#39;un doldurduğunuz bilgileri hatırlamasını önlemek için yeni input&#39;ların <code>name</code> özniteliğine rastgele değerler atar. Gönderilen verilerde gerçek adlar geri yüklenir.</li>
+</ul>
+<p>Bu işlemler yalnızca Chrome, Edge ve Android için Chrome gibi Chromium tabanlı tarayıcılarda yapılır. Firefox, Safari ve iOS&#39;taki tüm tarayıcılar dahil diğer tarayıcılarda yerel parola input&#39;ları olduğu gibi kalır; parola yöneticilerinin davranışı da değişmez. Maskelenmiş bir metin input&#39;u her yerde güvenli değildir: Firefox, seçilen parolayı bağlam menüsünde gösterir. Callback, <code>init()</code> ve <code>destroy()</code> tüm tarayıcılarda çalışır.</p>
+<p>Kaynak kod şu bölümlerden oluşur:</p>
+<ul>
+<li><code>Main</code>: Giriş noktasıdır; diğer bileşenlerin başlatılmasından ve kaldırılmasından sorumludur.</li>
+<li><code>PasswordField</code>: Bir parola input&#39;unu değiştirir ve sonra eski haline getirir.</li>
+<li><code>listen</code>: Form gönderilirken adları geri yükler ve callback&#39;i çalıştırır.</li>
+<li><code>EventAdapter</code>: DOM olaylarının eklenmesini ve kaldırılmasını yönetir.</li>
+</ul>
+<h2 id="kurulum">Kurulum</h2>
+<h4 id="npm">NPM</h4>
+<pre dir="ltr"><code class="language-bash">npm install disableautofill
+</code></pre>
+<p>veya en son sürümü indirin.</p>
+<h2 id="kullanım">Kullanım</h2>
+<pre dir="ltr"><code class="language-javascript">new Disableautofill(form, options);
+</code></pre>
+<ul>
+<li><code>form</code> CSS seçicisi veya DOM öğesi.</li>
+<li><code>options</code> Seçenekler.</li>
+</ul>
+<h3 id="seçenekler">Seçenekler</h3>
+<div class="table"><table>
+<thead>
+<tr>
+<th>seçenek</th>
+<th>varsayılan</th>
+<th>tür</th>
+<th>not</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>fields</td>
+<td>[]</td>
+<td>array</td>
+<td>Formdaki parola input&#39;larının CSS seçicileri. Örneğin: <code>[&#39;.newpass&#39;, &#39;#newpass2&#39;]</code>. Formdaki eşleşen tüm <code>type=&quot;password&quot;</code> input&#39;ları değiştirilir, diğer her şey yok sayılır.</td>
+</tr>
+<tr>
+<td>callback</td>
+<td>null</td>
+<td>function</td>
+<td>Form alanlarını doğrulamak veya istediğiniz başka bir işlemi yapmak için kullanılır. Formu, gerçek adlar ve değerlerle birlikte alır. Gönderimi durdurmak için <code>false</code> döndürün.</td>
+</tr>
+<tr>
+<td>asterisk</td>
+<td></td>
+<td>string</td>
+<td><strong>Kullanımdan kaldırıldı (deprecated).</strong> 5.0&#39;dan beri konsoldaki bir uyarı dışında hiçbir etkisi yoktur. Maskeyi tarayıcı çizer.</td>
+</tr>
+</tbody></table>
+</div>
+<h3 id="form-gönderimi">Form Gönderimi</h3>
+<ul>
+<li>Formu tarayıcı gönderir; bu nedenle kısıtlama doğrulaması (constraint validation), tıklanan düğmenin <code>name</code> ve <code>value</code> değerleri ve kendi <code>submit</code> dinleyicilerinizdeki <code>event.preventDefault()</code> her zamanki gibi çalışır.</li>
+<li>Callback, kendi <code>submit</code> dinleyicilerinizden önce çalışır. <code>false</code> döndürse bile dinleyicileriniz yine çalışır; bu yüzden formu JavaScript ile gönderiyorsanız <code>event.defaultPrevented</code> değerini kontrol edin.</li>
+<li><code>new FormData(form)</code> her zaman gerçek adları içerir. <code>form.password</code> gibi input&#39;ların kendileri ise gerçek adlarını, formun kendisine eklenen <code>submit</code> dinleyicilerinde veya formun üst öğelerine eklenen kabarcıklanma (bubbling) aşaması dinleyicilerinde taşır. <code>document</code> veya <code>window</code> üzerindeki yakalama (capturing) aşaması dinleyicileri, adlar geri yüklenmeden önce çalışır.</li>
+<li><code>form.submit()</code> gerçek verileri gönderir, ancak callback&#39;i çalıştırmaz. Bunun yerine <code>form.requestSubmit()</code> kullanın.</li>
+</ul>
+<h3 id="genel-metotlar">Genel Metotlar</h3>
+<h4 id="destroy"><code>destroy()</code></h4>
+<p>Kütüphanenin olay dinleyicilerini kaldırır ve özgün parola input&#39;larını güncel değerleriyle geri koyar. Bu andan itibaren Chrome onları yeniden parola alanı olarak değerlendirir.</p>
+<h4 id="init"><code>init()</code></h4>
+<p>Bu metot, betiği başlattığınızda varsayılan olarak çağrılır. <code>destroy()</code> metodunu çağırdıktan sonra betiği yeniden başlatmak veya forma sonradan eklenen parola input&#39;larını değiştirmek için bu metodu çağırabilirsiniz.</p>
+<p><a id="limitations"></a></p>
+<h3 id="sınırlamalar">Sınırlamalar</h3>
+<p><strong>Betiği mümkün olduğunca erken çalıştırın.</strong> O ana kadar sayfada gerçek bir parola alanı bulunur. Chrome kullanıcı adını çoktan doldurmuş olabilir ve bu geri alınmaz.</p>
+<p><strong>Parola input&#39;u artık başka bir öğedir.</strong> Yeni input; öznitelikleri (<code>type</code>, <code>name</code>, <code>value</code> ve <code>list</code> hariç), güncel değeri, odağı ve seçimi devralır. Kodunuz özgün input&#39;un referansını daha önce aldıysa şunlar çalışmaya devam eder:</p>
+<ul>
+<li><code>value</code> değerini okumak ve yazmak.</li>
+<li><code>type</code>, <code>value</code> ve <code>list</code> dışında, <code>disabled</code>, <code>class</code> ve <code>style</code> gibi özniteliklerini değiştirmek.</li>
+<li><code>focus</code>, <code>blur</code>, <code>keydown</code>, <code>keypress</code>, <code>keyup</code>, <code>input</code> ve <code>change</code> dinleyicileri. Bunlar olayın bir kopyasını alır.</li>
+</ul>
+<p>Bunların dışında kalan hiçbir şey çalışmaz; örneğin <code>focus()</code>, <code>select()</code>, <code>setCustomValidity()</code> veya <code>paste</code> dinleyicileri. Başlatma işleminden sonra öğeyi yeniden seçin. <code>input[type=password]</code> gibi seçiciler yeni input ile eşleşmez. Yeni input üzerinde değiştirdiğiniz öznitelikler <code>destroy()</code> tarafından özgün input&#39;a aktarılmaz.</p>
+<p><strong>&quot;Parolayı göster&quot; düğmesi</strong>, <code>type</code> değiştirilerek çalıştırılamaz, çünkü maske kalır. Kütüphane böyle bir düğme sunmaz.</p>
+<p><strong>Kopyalama, kesme ve sürükleme</strong> yoluyla parolanın input&#39;tan dışarı alınması, yerel parola input&#39;larında olduğu gibi engellenir. Chrome&#39;un bağlam menüsü yalnızca maske karakterlerini gösterir. Linux&#39;ta Chrome, seçilen metni birincil seçime (orta tuşla yapıştırma) koyar; bunu yerel parola input&#39;larında da yapar.</p>
+<p><strong>Tarayıcı parolayı sıradan metin olarak değerlendirir</strong>, bu nedenle yerel parola input&#39;larının bazı korumaları kaybolur:</p>
+<ul>
+<li>Parola, erişilebilirlik ağacında açığa çıkar. Ekran okuyucular parolayı sesli okuyabilir ve bu ağaca erişimi olan diğer yazılımlar onu okuyabilir.</li>
+<li>Sunucu, formun POST isteğine doğrudan bir sayfayla yanıt verirse Chrome, parola dahil gönderilen verileri kullanıcı profilinin oturum dosyalarında şifrelenmemiş olarak saklar. Bir yönlendirmeyle (<code>303 See Other</code> gibi) yanıt verin veya formu <code>fetch</code> ile gönderin. Bu durum 4.x için de geçerlidir.</li>
+<li>Parola içeren bir formda asla <code>method=&quot;get&quot;</code> kullanmayın.</li>
+<li>Mobil klavyeler ve giriş yöntemleri, her metin input&#39;unda olduğu gibi yazılanları öğrenebilir. Bu doğrulanmamıştır.</li>
+</ul>
+<p><strong><code>form.reset()</code> sonrasında</strong>, input&#39;un varsayılan bir değeri varsa parola bir sonraki göreve (task) kadar boştur. Hemen ardından <code>form.requestSubmit()</code> ile yapılan gönderim varsayılan değeri gönderir; ancak input <code>required</code> ise doğrulama gönderimi durdurur. Hemen ardından kullanılan <code>new FormData(form)</code> ve <code>form.submit()</code> boş bir parola içerir.</p>
+<p><strong>Eklentiler</strong>, örneğin üçüncü taraf parola yöneticileri, alanı yine de tanıyabilir.</p>
+<p><a id="migrating-from-4x"></a></p>
+<h2 id="4x-sürümünden-geçiş">4.x Sürümünden Geçiş</h2>
+<ul>
+<li>Chromium tabanlı olmayan tarayıcılarda yerel parola input&#39;ları ve dolayısıyla parola yöneticileri korunur.</li>
+<li>Parola input&#39;ları yeni öğelerle değiştirilir. Referansları başlatma işleminden sonra alın ve <a href="#limitations">sınırlamaları</a> inceleyin.</li>
+<li>Input&#39;lar yıldız işaretleri yerine gerçek parolayı içerir. <code>input.value</code> değerini okuyan kod parolayı alır.</li>
+<li><code>asterisk</code> seçeneğinin hiçbir etkisi yoktur. Kaldırın.</li>
+<li><code>fields</code> yalnızca forma ait input&#39;lara uygulanır ve bir seçiciyle eşleşen ilk input yerine eşleşenlerin tümünü kapsar.</li>
+<li>Formu artık kütüphane <code>form.submit()</code> çağırarak değil, tarayıcının kendisi gönderir. <code>submit</code> dinleyicilerinizden biri <code>preventDefault()</code> çağırırsa form artık gönderilmez. Kodunuzun kendisinin tetiklediği bir <code>submit</code> olayı da formu göndermez; <code>form.requestSubmit()</code> kullanın.</li>
+<li>Callback eşzamanlı (senkron) olarak ve kendi <code>submit</code> dinleyicilerinizden önce çalışır. Hata fırlatırsa form gönderilmez.</li>
+<li><code>destroy()</code> artık formu, başlatma öncesinden kalan bir kopyayla değiştirmez. Forma, diğer input&#39;larına, bunların değerlerine ve olay dinleyicilerinize dokunulmaz.</li>
+<li><code>data-orig-type</code> özniteliği ve dahili <code>getState()</code> metodu kaldırıldı.</li>
+<li>CommonJS derlemesi artık <code>dist/disableautofill.cjs.js</code> değil, <code>dist/disableautofill.cjs</code> dosyasıdır. Bu yalnızca dosyaya yoluyla başvuruyorsanız önemlidir.</li>
+</ul>
+<h2 id="örnekler">Örnekler</h2>
+<p>Şöyle bir formunuz olduğunu varsayalım:</p>
+<pre dir="ltr"><code class="language-html">&lt;form id=&quot;testForm&quot; method=&quot;post&quot; action=&quot;/&quot;&gt;
+  &lt;div class=&quot;input-group&quot;&gt;
+    &lt;label&gt;Username&lt;/label&gt;
+    &lt;input type=&quot;text&quot; name=&quot;username&quot; /&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;input-group&quot;&gt;
+    &lt;label&gt;Password&lt;/label&gt;
+    &lt;input type=&quot;password&quot; name=&quot;password&quot; class=&quot;test-pass&quot; /&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;input-group&quot;&gt;
+    &lt;label&gt;Confirm password&lt;/label&gt;
+    &lt;input type=&quot;password&quot; name=&quot;confirm_password&quot; class=&quot;test-pass2&quot; /&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;button-section&quot;&gt;
+    &lt;button type=&quot;submit&quot;&gt;Submit&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/form&gt;
+</code></pre>
+<h3 id="tarayıcıda">Tarayıcıda</h3>
+<h4 id="umd">UMD</h4>
+<p>UMD paketinin JavaScript dosyasını <code>&lt;script&gt;</code> etiketiyle HTML belgenize ekleyin.</p>
+<pre dir="ltr"><code class="language-html">&lt;script src=&quot;./dist/disableautofill.js&quot;&gt;&lt;/script&gt;
+</code></pre>
+<p>Ardından betiği bir sonraki <code>&lt;script&gt;</code> bölümünde başlatın.</p>
+<pre dir="ltr"><code class="language-javascript">const checkForm = (form) =&gt; {
+  if (
+    form.password.value === &#39;&#39; ||
+    form.confirm_password.value === &#39;&#39;
+  ) {
+    alert(&#39;Cannot leave Password field blank.&#39;);
+    form.password.focus();
+    return false;
+  }
+  if (form.username.value === &#39;&#39;) {
+    alert(&#39;Cannot leave User Id field blank.&#39;);
+    form.username.focus();
+    return false;
+  }
+  return true;
+};
+
+new Disableautofill(&#39;#testForm&#39;, {
+  &#39;fields&#39;: [
+    &#39;.test-pass&#39;,
+    &#39;.test-pass2&#39;
+  ],
+  &#39;callback&#39;: checkForm
+});
+</code></pre>
+<h4 id="es-modülü">ES modülü</h4>
+<p>Dilerseniz ES modülünü de kullanabilirsiniz.</p>
+<pre dir="ltr"><code class="language-html">&lt;script type=&quot;module&quot; src=&quot;./dist/disableautofill.es.js&quot;&gt;&lt;/script&gt;
+</code></pre>
+<p>Ardından betiği sonraki <code>&lt;script&gt;</code> bölümünde başlatın. Modül asenkron olduğundan, betiği başlatmadan önce DOM&#39;un tamamen yüklenmesini beklemek gerekir. Beklemezseniz <em>Disableautofill is undefined</em> hatasıyla karşılaşabilirsiniz.</p>
+<pre dir="ltr"><code class="language-javascript">window.addEventListener(&#39;DOMContentLoaded&#39;, () =&gt; {
+  new Disableautofill(&#39;#testForm&#39;, {
+    &#39;fields&#39;: [
+      &#39;.test-pass&#39;,
+      &#39;.test-pass2&#39;
+    ],
+    &#39;callback&#39;: checkForm
+  });
+});
+</code></pre>
+<p><code>checkForm</code> fonksiyonu UMD örneğindekiyle aynıdır.</p>
+<h3 id="paketleyici-ile">Paketleyici ile</h3>
+<pre dir="ltr"><code class="language-javascript">import Disableautofill from &#39;disableautofill&#39;;
+
+new Disableautofill(&#39;#testForm&#39;, {
+  &#39;fields&#39;: [
+    &#39;.test-pass&#39;,
+    &#39;.test-pass2&#39;
+  ],
+  &#39;callback&#39;: checkForm
+});
+</code></pre>
+<h3 id="react-ile-entegrasyon">React ile Entegrasyon</h3>
+<pre dir="ltr"><code class="language-javascript">import React, { useEffect, useRef } from &#39;react&#39;;
+import Disableautofill from &#39;disableautofill&#39;;
+
+const LoginFormComponent = () =&gt; {
+  const formRef = useRef(null);
+  let mainInstance = null;
+
+  useEffect(() =&gt; {
+    if (formRef.current) {
+      mainInstance = new Disableautofill(formRef.current, {
+        fields: [&#39;.test-pass&#39;, &#39;.test-pass2&#39;],
+        callback: () =&gt; true
+      });
+    }
+
+    return () =&gt; {
+      if (mainInstance) {
+        mainInstance.destroy();
+      }
+    };
+  }, []);
+
+  return (
+    &lt;form ref={formRef}&gt;
+      &lt;div className=&quot;input-group&quot;&gt;
+        &lt;label&gt;Username&lt;/label&gt;
+        &lt;input type=&quot;text&quot; name=&quot;username&quot; /&gt;
+      &lt;/div&gt;
+      &lt;div className=&quot;input-group&quot;&gt;
+        &lt;label&gt;Password&lt;/label&gt;
+        &lt;input type=&quot;password&quot; name=&quot;password&quot; className=&quot;test-pass&quot; /&gt;
+      &lt;/div&gt;
+      &lt;div className=&quot;input-group&quot;&gt;
+        &lt;label&gt;Confirm password&lt;/label&gt;
+        &lt;input type=&quot;password&quot; name=&quot;confirm_password&quot; className=&quot;test-pass2&quot; /&gt;
+      &lt;/div&gt;
+      &lt;div className=&quot;button-section&quot;&gt;
+        &lt;button type=&quot;submit&quot;&gt;Submit&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/form&gt;
+  );
+};
+
+export default LoginFormComponent;
+</code></pre>
+<p>Bu örnek, <code>StrictMode</code> dahil olmak üzere React 18 ve 19 ile çalışır. React yeni input&#39;tan haberdar değildir, bu yüzden şu kuralları aklınızda bulundurun:</p>
+<ul>
+<li><strong>Parola input&#39;unu <code>value</code> ve <code>onChange</code> ile kontrol etmeyin.</strong> <code>onChange</code> çağrılmaz ve bir sonraki render, input&#39;u eski state&#39;e döndürür. Input&#39;u kontrolsüz (uncontrolled) bırakın ve parolayı gönderim sırasında <code>new FormData(form)</code> üzerinden veya bir ref&#39;ten (<code>ref.current.value</code>) okuyun. Parolaya yazım sırasında ihtiyacınız varsa formu dinleyin: <code>&lt;form onInput={(e) =&gt; e.target.matches(&#39;.test-pass&#39;) &amp;&amp; setPassword(e.target.value)}&gt;</code>. Parola input&#39;undaki <code>onBlur</code> gibi diğer olay prop&#39;ları da çağrılmaz.</li>
+<li><strong>Parola input&#39;una kendine ait bir sarmalayıcı öğe verin</strong>, yukarıdaki <code>.input-group</code> gibi. Aksi halde React, input&#39;u kaldırırken veya hemen öncesine bir öğe (örneğin bir hata mesajı) eklerken hata fırlatır. Koşulu sarmalayıcıya koyun: <code>{visible &amp;&amp; &lt;div&gt;&lt;input type=&quot;password&quot; /&gt;&lt;/div&gt;}</code>.</li>
+<li><code>className</code>, <code>style</code> ve <code>disabled</code> gibi prop&#39;lar her zamanki gibi uygulanır.</li>
+</ul>
+<p>Bu, basit bir React örneğidir. Kodu ihtiyaçlarınıza göre değiştirebilirsiniz.</p>
+<h3 id="vue-ile-entegrasyon">Vue ile Entegrasyon</h3>
+<pre dir="ltr"><code class="language-javascript">import { onMounted, onUnmounted, ref, createApp } from &#39;vue&#39;;
+import Disableautofill from &#39;disableautofill&#39;;
+
+const App = {
+  setup() {
+    const formRef = ref(null);
+    let mainInstance = null;
+
+    onMounted(() =&gt; {
+      if (formRef.value) {
+        mainInstance = new Disableautofill(formRef.value, {
+          fields: [&#39;.test-pass&#39;, &#39;.test-pass2&#39;],
+          callback: () =&gt; true
+        });
+      }
+    });
+
+    onUnmounted(() =&gt; {
+      if (mainInstance) {
+        mainInstance.destroy();
+      }
+    });
+
+    return { formRef };
+  },
+  template: `
+    &lt;form ref=&quot;formRef&quot;&gt;
+      &lt;div class=&quot;input-group&quot;&gt;
+        &lt;label for=&quot;username&quot;&gt;Username&lt;/label&gt;
+        &lt;input id=&quot;username&quot; type=&quot;text&quot; name=&quot;username&quot; /&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;input-group&quot;&gt;
+        &lt;label for=&quot;password&quot;&gt;Password&lt;/label&gt;
+        &lt;input id=&quot;password&quot; type=&quot;password&quot; name=&quot;password&quot; class=&quot;test-pass&quot; /&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;input-group&quot;&gt;
+        &lt;label for=&quot;confirmPassword&quot;&gt;Confirm Password&lt;/label&gt;
+        &lt;input id=&quot;confirmPassword&quot; type=&quot;password&quot; name=&quot;confirm_password&quot; class=&quot;test-pass2&quot; /&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;button-section&quot;&gt;
+        &lt;button type=&quot;submit&quot;&gt;Submit&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/form&gt;
+  `
+};
+</code></pre>
+<p>Bu örnek; <code>v-model</code>, <code>:class</code>, <code>:disabled</code> ve <a href="#limitations">sınırlamalar</a> bölümünde listelenen olaylar dahil olmak üzere Vue 3 ile çalışır. <code>v-if</code> yönergesini parola input&#39;unun kendisine koymayın, çünkü Vue yeni input&#39;u kaldıramaz. Bunun yerine bir sarmalayıcı öğeye koyun.</p>
+<p>Bu, basit bir Vue 3 örneğidir. Kodu ihtiyaçlarınıza göre değiştirebilirsiniz.</p>
+<hr>
+
+  </main>
+</div>
+
+<footer>
+  <p>disableautofill.js, MIT lisansıyla yayımlanmıştır.</p>
+</footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

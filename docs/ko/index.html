@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ko" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>disableautofill.js: Chrome 비밀번호 자동 완성 끄기</title>
+  <meta name="description" content="Google Chrome이 비밀번호 필드를 자동으로 채우지 못하게 하는 가벼운 JavaScript 라이브러리입니다. 데모를 사용해 보고 문서를 읽어 보세요.">
+  <meta name="theme-color" content="#ffd02b">
+  <link rel="canonical" href="https://terrylinooo.github.io/disableautofill.js/ko/">
+  <link rel="alternate" hreflang="en" href="https://terrylinooo.github.io/disableautofill.js/">
+  <link rel="alternate" hreflang="zh-Hant-TW" href="https://terrylinooo.github.io/disableautofill.js/zh-tw/">
+  <link rel="alternate" hreflang="zh-Hans-CN" href="https://terrylinooo.github.io/disableautofill.js/zh-cn/">
+  <link rel="alternate" hreflang="ja" href="https://terrylinooo.github.io/disableautofill.js/ja/">
+  <link rel="alternate" hreflang="ko" href="https://terrylinooo.github.io/disableautofill.js/ko/">
+  <link rel="alternate" hreflang="fr" href="https://terrylinooo.github.io/disableautofill.js/fr/">
+  <link rel="alternate" hreflang="de" href="https://terrylinooo.github.io/disableautofill.js/de/">
+  <link rel="alternate" hreflang="es" href="https://terrylinooo.github.io/disableautofill.js/es/">
+  <link rel="alternate" hreflang="pt" href="https://terrylinooo.github.io/disableautofill.js/pt/">
+  <link rel="alternate" hreflang="it" href="https://terrylinooo.github.io/disableautofill.js/it/">
+  <link rel="alternate" hreflang="ru" href="https://terrylinooo.github.io/disableautofill.js/ru/">
+  <link rel="alternate" hreflang="tr" href="https://terrylinooo.github.io/disableautofill.js/tr/">
+  <link rel="alternate" hreflang="ar" href="https://terrylinooo.github.io/disableautofill.js/ar/">
+  <link rel="alternate" hreflang="vi" href="https://terrylinooo.github.io/disableautofill.js/vi/">
+  <link rel="alternate" hreflang="id" href="https://terrylinooo.github.io/disableautofill.js/id/">
+  <link rel="alternate" hreflang="x-default" href="https://terrylinooo.github.io/disableautofill.js/">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="disableautofill.js: Chrome 비밀번호 자동 완성 끄기">
+  <meta property="og:description" content="Google Chrome이 비밀번호 필드를 자동으로 채우지 못하게 하는 가벼운 JavaScript 라이브러리입니다. 데모를 사용해 보고 문서를 읽어 보세요.">
+  <meta property="og:url" content="https://terrylinooo.github.io/disableautofill.js/ko/">
+  <link rel="preload" href="../assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/site.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"disableautofill.js","url":"https://terrylinooo.github.io/disableautofill.js/ko/","inLanguage":"ko","codeRepository":"https://github.com/terrylinooo/disableautofill.js","programmingLanguage":"JavaScript","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Terry Lin","url":"https://terryl.in"}}</script>
+</head>
+<body class="home">
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header>
+  <a class="logo" dir="ltr" href="./">disableautofill.js</a>
+  <nav>
+    <a href="reference/">문서</a>
+    <a href="https://github.com/terrylinooo/disableautofill.js">GitHub</a>
+    <details class="languages"><summary aria-label="언어: 한국어">한국어</summary><div><a href="../" lang="en" hreflang="en">English</a><a href="../zh-tw/" lang="zh-Hant-TW" hreflang="zh-Hant-TW">繁體中文</a><a href="../zh-cn/" lang="zh-Hans-CN" hreflang="zh-Hans-CN">简体中文</a><a href="../ja/" lang="ja" hreflang="ja">日本語</a><a href="../ko/" lang="ko" hreflang="ko" aria-current="true">한국어</a><a href="../fr/" lang="fr" hreflang="fr">Français</a><a href="../de/" lang="de" hreflang="de">Deutsch</a><a href="../es/" lang="es" hreflang="es">Español</a><a href="../pt/" lang="pt" hreflang="pt">Português</a><a href="../it/" lang="it" hreflang="it">Italiano</a><a href="../ru/" lang="ru" hreflang="ru">Русский</a><a href="../tr/" lang="tr" hreflang="tr">Türkçe</a><a href="../ar/" lang="ar" hreflang="ar">العربية</a><a href="../vi/" lang="vi" hreflang="vi">Tiếng Việt</a><a href="../id/" lang="id" hreflang="id">Bahasa Indonesia</a></div></details>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="words">
+      <h1>Chrome이 비밀번호 필드를 자동으로 채우지 못하게 하세요</h1>
+      <p>의존성이 없는 2.6 KB JavaScript 라이브러리입니다. 일반 HTML은 물론 React와 Vue에서도 사용할 수 있습니다.</p>
+      <div class="install" dir="ltr"><code>npm install disableautofill</code><button type="button" data-copied="복사됨">복사</button></div>
+    </div>
+    <div class="picture" aria-hidden="true">
+      <div class="form">
+        <small>비밀번호</small>
+        <div class="field"><s></s></div>
+        <ul><li>terry@home <em>••••••••</em></li><li>terry@work <em>••••••••</em></li><li>terry@shop <em>••••••••</em></li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="demo" id="demo">
+    <div class="try">
+      <h2>필드가 어떻게 바뀌는지 보기</h2>
+      <p>라이브러리를 켜고 끄면서 아무 글자나 입력해 보세요. 입력한 내용은 이 페이지 밖으로 나가지 않습니다.</p>
+      <div class="switch">
+        <label><input type="radio" name="library" value="on" checked><span>켜기</span></label>
+        <label><input type="radio" name="library" value="off"><span>끄기</span></label>
+      </div>
+      <form id="login" method="post" action="#demo">
+        <label>사용자 이름 <input type="text" name="username" autocomplete="username"></label>
+        <label>비밀번호 <input type="password" name="password" class="pass" autocomplete="current-password"></label>
+        <button type="submit">제출</button>
+      </form>
+    </div>
+    <div class="result">
+      <h3>페이지 안의 필드</h3>
+      <pre dir="ltr" id="field"></pre>
+      <p id="other" hidden>이 브라우저는 Chromium 기반이 아니므로 라이브러리가 필드를 바꾸지 않습니다.</p>
+      <h3>양식이 보내는 데이터</h3>
+      <pre dir="ltr" id="sent" hidden aria-live="polite"></pre>
+      <p id="empty">양식을 제출하면 표시됩니다.</p>
+    </div>
+  </section>
+
+  <section class="how">
+    <article>
+      <div class="sign" dir="ltr" aria-hidden="true"><del>type="password"</del><ins>type="text"</ins></div>
+      <h2>필드를 교체합니다</h2>
+      <p>Chrome은 유형을 바꾼 뒤에도 비밀번호 필드였다는 사실을 기억합니다. 그래서 새 텍스트 필드로 교체합니다.</p>
+    </article>
+    <article>
+      <div class="sign dots" dir="ltr" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <h2>브라우저가 문자를 가립니다</h2>
+      <p>가림 표시는 CSS로 그립니다. 필드에는 실제 비밀번호가 있으므로 입력, 붙여넣기, 실행 취소가 평소처럼 동작합니다.</p>
+    </article>
+    <article>
+      <div class="sign" dir="ltr" aria-hidden="true"><del>name="x3148…"</del><ins>name="password"</ins></div>
+      <h2>실제 이름으로 되돌립니다</h2>
+      <p>페이지에서는 임의의 이름을 쓰지만, 서버는 원래 작성한 이름으로 데이터를 받습니다.</p>
+    </article>
+  </section>
+
+  <section class="limits">
+    <h2>알아 둘 제한 사항</h2>
+    <div>
+      <p>브라우저에게 비밀번호는 이제 일반 텍스트입니다. 스크린 리더가 소리 내어 읽을 수 있고, ‘비밀번호 표시’ 버튼은 유형을 바꾸는 방식으로 동작하지 않습니다.</p>
+      <p><a class="go" href="reference/#limitations">모든 제한 사항 읽기</a></p>
+    </div>
+  </section>
+
+  <section class="about" aria-label="만든 사람">
+    <p>disableautofill.js는 <a href="https://terryl.in">Terry Lin</a>이 개발했습니다. 이 스크립트의 개발을 후원해 주신 CoLocal에 감사드립니다. <strong>MIT 라이선스</strong>로 배포되며, 자유롭고 개방적으로 사용할 수 있습니다.</p>
+    <p>제작자는 브라우저에서 바로 쓰는 <a href="https://pcdiy.com/ko">무료 온라인 도구</a> 모음 PCDIY도 개발하고 있습니다. 동영상 압축, HEIC를 JPG로 변환, 이미지 배경 제거, JSON 정리, Python 온라인 실행 등을 할 수 있습니다. 파일은 사용자의 기기에서 처리되므로 업로드나 회원 가입이 필요 없습니다.</p>
+  </section>
+</main>
+
+<footer>
+  <p>disableautofill.js는 MIT 라이선스로 배포됩니다.</p>
+</footer>
+<script src="../lib/disableautofill.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

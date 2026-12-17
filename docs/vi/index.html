@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="vi" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>disableautofill.js: tắt tự động điền mật khẩu của Chrome</title>
+  <meta name="description" content="Thư viện JavaScript nhỏ giúp tắt tính năng tự động điền của Google Chrome trên các trường mật khẩu. Dùng thử bản demo và đọc tài liệu.">
+  <meta name="theme-color" content="#ffd02b">
+  <link rel="canonical" href="https://terrylinooo.github.io/disableautofill.js/vi/">
+  <link rel="alternate" hreflang="en" href="https://terrylinooo.github.io/disableautofill.js/">
+  <link rel="alternate" hreflang="zh-Hant-TW" href="https://terrylinooo.github.io/disableautofill.js/zh-tw/">
+  <link rel="alternate" hreflang="zh-Hans-CN" href="https://terrylinooo.github.io/disableautofill.js/zh-cn/">
+  <link rel="alternate" hreflang="ja" href="https://terrylinooo.github.io/disableautofill.js/ja/">
+  <link rel="alternate" hreflang="ko" href="https://terrylinooo.github.io/disableautofill.js/ko/">
+  <link rel="alternate" hreflang="fr" href="https://terrylinooo.github.io/disableautofill.js/fr/">
+  <link rel="alternate" hreflang="de" href="https://terrylinooo.github.io/disableautofill.js/de/">
+  <link rel="alternate" hreflang="es" href="https://terrylinooo.github.io/disableautofill.js/es/">
+  <link rel="alternate" hreflang="pt" href="https://terrylinooo.github.io/disableautofill.js/pt/">
+  <link rel="alternate" hreflang="it" href="https://terrylinooo.github.io/disableautofill.js/it/">
+  <link rel="alternate" hreflang="ru" href="https://terrylinooo.github.io/disableautofill.js/ru/">
+  <link rel="alternate" hreflang="tr" href="https://terrylinooo.github.io/disableautofill.js/tr/">
+  <link rel="alternate" hreflang="ar" href="https://terrylinooo.github.io/disableautofill.js/ar/">
+  <link rel="alternate" hreflang="vi" href="https://terrylinooo.github.io/disableautofill.js/vi/">
+  <link rel="alternate" hreflang="id" href="https://terrylinooo.github.io/disableautofill.js/id/">
+  <link rel="alternate" hreflang="x-default" href="https://terrylinooo.github.io/disableautofill.js/">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="disableautofill.js: tắt tự động điền mật khẩu của Chrome">
+  <meta property="og:description" content="Thư viện JavaScript nhỏ giúp tắt tính năng tự động điền của Google Chrome trên các trường mật khẩu. Dùng thử bản demo và đọc tài liệu.">
+  <meta property="og:url" content="https://terrylinooo.github.io/disableautofill.js/vi/">
+  <link rel="preload" href="../assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/site.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"disableautofill.js","url":"https://terrylinooo.github.io/disableautofill.js/vi/","inLanguage":"vi","codeRepository":"https://github.com/terrylinooo/disableautofill.js","programmingLanguage":"JavaScript","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Terry Lin","url":"https://terryl.in"}}</script>
+</head>
+<body class="home">
+<a class="skip" href="#main">Chuyển đến nội dung</a>
+<header>
+  <a class="logo" dir="ltr" href="./">disableautofill.js</a>
+  <nav>
+    <a href="reference/">Tài liệu</a>
+    <a href="https://github.com/terrylinooo/disableautofill.js">GitHub</a>
+    <details class="languages"><summary aria-label="Ngôn ngữ: Tiếng Việt">Tiếng Việt</summary><div><a href="../" lang="en" hreflang="en">English</a><a href="../zh-tw/" lang="zh-Hant-TW" hreflang="zh-Hant-TW">繁體中文</a><a href="../zh-cn/" lang="zh-Hans-CN" hreflang="zh-Hans-CN">简体中文</a><a href="../ja/" lang="ja" hreflang="ja">日本語</a><a href="../ko/" lang="ko" hreflang="ko">한국어</a><a href="../fr/" lang="fr" hreflang="fr">Français</a><a href="../de/" lang="de" hreflang="de">Deutsch</a><a href="../es/" lang="es" hreflang="es">Español</a><a href="../pt/" lang="pt" hreflang="pt">Português</a><a href="../it/" lang="it" hreflang="it">Italiano</a><a href="../ru/" lang="ru" hreflang="ru">Русский</a><a href="../tr/" lang="tr" hreflang="tr">Türkçe</a><a href="../ar/" lang="ar" hreflang="ar">العربية</a><a href="../vi/" lang="vi" hreflang="vi" aria-current="true">Tiếng Việt</a><a href="../id/" lang="id" hreflang="id">Bahasa Indonesia</a></div></details>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="words">
+      <h1>Ngăn Chrome tự động điền các trường mật khẩu của bạn</h1>
+      <p>Thư viện JavaScript 2.6 KB, không có phụ thuộc. Dùng được với HTML thuần, React và Vue.</p>
+      <div class="install" dir="ltr"><code>npm install disableautofill</code><button type="button" data-copied="Đã sao chép">Sao chép</button></div>
+    </div>
+    <div class="picture" aria-hidden="true">
+      <div class="form">
+        <small>Mật khẩu</small>
+        <div class="field"><s></s></div>
+        <ul><li>terry@home <em>••••••••</em></li><li>terry@work <em>••••••••</em></li><li>terry@shop <em>••••••••</em></li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="demo" id="demo">
+    <div class="try">
+      <h2>Xem điều gì xảy ra với trường nhập</h2>
+      <p>Bật, tắt thư viện rồi gõ thử. Những gì bạn gõ không rời khỏi trang này.</p>
+      <div class="switch">
+        <label><input type="radio" name="library" value="on" checked><span>Bật</span></label>
+        <label><input type="radio" name="library" value="off"><span>Tắt</span></label>
+      </div>
+      <form id="login" method="post" action="#demo">
+        <label>Tên người dùng <input type="text" name="username" autocomplete="username"></label>
+        <label>Mật khẩu <input type="password" name="password" class="pass" autocomplete="current-password"></label>
+        <button type="submit">Gửi</button>
+      </form>
+    </div>
+    <div class="result">
+      <h3>Trường nhập trong trang</h3>
+      <pre dir="ltr" id="field"></pre>
+      <p id="other" hidden>Trình duyệt này không dựa trên Chromium nên thư viện giữ nguyên trường nhập.</p>
+      <h3>Dữ liệu mà biểu mẫu gửi đi</h3>
+      <pre dir="ltr" id="sent" hidden aria-live="polite"></pre>
+      <p id="empty">Gửi biểu mẫu để xem.</p>
+    </div>
+  </section>
+
+  <section class="how">
+    <article>
+      <div class="sign" dir="ltr" aria-hidden="true"><del>type="password"</del><ins>type="text"</ins></div>
+      <h2>Thay thế trường nhập</h2>
+      <p>Chrome vẫn nhớ một trường mật khẩu ngay cả khi type đã đổi. Vì vậy, thư viện đặt một trường văn bản mới vào chỗ đó.</p>
+    </article>
+    <article>
+      <div class="sign dots" dir="ltr" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <h2>Trình duyệt che các ký tự</h2>
+      <p>Lớp che được vẽ bằng CSS. Trường nhập chứa mật khẩu thật nên việc gõ, dán và hoàn tác vẫn như bình thường.</p>
+    </article>
+    <article>
+      <div class="sign" dir="ltr" aria-hidden="true"><del>name="x3148…"</del><ins>name="password"</ins></div>
+      <h2>Tên thật được khôi phục</h2>
+      <p>Trường nhập mang tên ngẫu nhiên khi ở trên trang. Máy chủ của bạn vẫn nhận đúng tên bạn đã viết.</p>
+    </article>
+  </section>
+
+  <section class="limits">
+    <h2>Những hạn chế cần biết</h2>
+    <div>
+      <p>Với trình duyệt, mật khẩu giờ là văn bản thông thường. Trình đọc màn hình có thể đọc to mật khẩu, và nút “hiện mật khẩu” không thể hoạt động bằng cách đổi type.</p>
+      <p><a class="go" href="reference/#limitations">Đọc mọi hạn chế</a></p>
+    </div>
+  </section>
+
+  <section class="about" aria-label="Về tác giả">
+    <p>disableautofill.js do <a href="https://terryl.in">Terry Lin</a> phát triển. Cảm ơn CoLocal đã tài trợ cho việc phát triển script này. Script được phát hành theo <strong>giấy phép MIT</strong>, cho phép sử dụng tự do và miễn phí.</p>
+    <p>Tác giả còn phát triển PCDIY, bộ <a href="https://pcdiy.com">công cụ trực tuyến miễn phí</a> chạy ngay trong trình duyệt. Bạn có thể nén video, chuyển HEIC sang JPG, xóa nền ảnh, định dạng JSON và chạy mã Python. Tệp được xử lý ngay trên thiết bị của bạn, không cần tải lên và không cần đăng ký.</p>
+  </section>
+</main>
+
+<footer>
+  <p>disableautofill.js được phát hành theo giấy phép MIT.</p>
+</footer>
+<script src="../lib/disableautofill.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

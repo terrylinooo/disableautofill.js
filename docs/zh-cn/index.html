@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-Hans-CN" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>disableautofill.js：禁用 Chrome 密码自动填充</title>
+  <meta name="description" content="轻量的 JavaScript 库，禁用 Google Chrome 对密码字段的自动填充与自动完成。可在线试用，并附完整文档。">
+  <meta name="theme-color" content="#ffd02b">
+  <link rel="canonical" href="https://terrylinooo.github.io/disableautofill.js/zh-cn/">
+  <link rel="alternate" hreflang="en" href="https://terrylinooo.github.io/disableautofill.js/">
+  <link rel="alternate" hreflang="zh-Hant-TW" href="https://terrylinooo.github.io/disableautofill.js/zh-tw/">
+  <link rel="alternate" hreflang="zh-Hans-CN" href="https://terrylinooo.github.io/disableautofill.js/zh-cn/">
+  <link rel="alternate" hreflang="ja" href="https://terrylinooo.github.io/disableautofill.js/ja/">
+  <link rel="alternate" hreflang="ko" href="https://terrylinooo.github.io/disableautofill.js/ko/">
+  <link rel="alternate" hreflang="fr" href="https://terrylinooo.github.io/disableautofill.js/fr/">
+  <link rel="alternate" hreflang="de" href="https://terrylinooo.github.io/disableautofill.js/de/">
+  <link rel="alternate" hreflang="es" href="https://terrylinooo.github.io/disableautofill.js/es/">
+  <link rel="alternate" hreflang="pt" href="https://terrylinooo.github.io/disableautofill.js/pt/">
+  <link rel="alternate" hreflang="it" href="https://terrylinooo.github.io/disableautofill.js/it/">
+  <link rel="alternate" hreflang="ru" href="https://terrylinooo.github.io/disableautofill.js/ru/">
+  <link rel="alternate" hreflang="tr" href="https://terrylinooo.github.io/disableautofill.js/tr/">
+  <link rel="alternate" hreflang="ar" href="https://terrylinooo.github.io/disableautofill.js/ar/">
+  <link rel="alternate" hreflang="vi" href="https://terrylinooo.github.io/disableautofill.js/vi/">
+  <link rel="alternate" hreflang="id" href="https://terrylinooo.github.io/disableautofill.js/id/">
+  <link rel="alternate" hreflang="x-default" href="https://terrylinooo.github.io/disableautofill.js/">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="disableautofill.js：禁用 Chrome 密码自动填充">
+  <meta property="og:description" content="轻量的 JavaScript 库，禁用 Google Chrome 对密码字段的自动填充与自动完成。可在线试用，并附完整文档。">
+  <meta property="og:url" content="https://terrylinooo.github.io/disableautofill.js/zh-cn/">
+  <link rel="preload" href="../assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/site.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"disableautofill.js","url":"https://terrylinooo.github.io/disableautofill.js/zh-cn/","inLanguage":"zh-Hans-CN","codeRepository":"https://github.com/terrylinooo/disableautofill.js","programmingLanguage":"JavaScript","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Terry Lin","url":"https://terryl.in"}}</script>
+</head>
+<body class="home">
+<a class="skip" href="#main">跳到主要内容</a>
+<header>
+  <a class="logo" dir="ltr" href="./">disableautofill.js</a>
+  <nav>
+    <a href="reference/">文档</a>
+    <a href="https://github.com/terrylinooo/disableautofill.js">GitHub</a>
+    <details class="languages"><summary aria-label="语言: 简体中文">简体中文</summary><div><a href="../" lang="en" hreflang="en">English</a><a href="../zh-tw/" lang="zh-Hant-TW" hreflang="zh-Hant-TW">繁體中文</a><a href="../zh-cn/" lang="zh-Hans-CN" hreflang="zh-Hans-CN" aria-current="true">简体中文</a><a href="../ja/" lang="ja" hreflang="ja">日本語</a><a href="../ko/" lang="ko" hreflang="ko">한국어</a><a href="../fr/" lang="fr" hreflang="fr">Français</a><a href="../de/" lang="de" hreflang="de">Deutsch</a><a href="../es/" lang="es" hreflang="es">Español</a><a href="../pt/" lang="pt" hreflang="pt">Português</a><a href="../it/" lang="it" hreflang="it">Italiano</a><a href="../ru/" lang="ru" hreflang="ru">Русский</a><a href="../tr/" lang="tr" hreflang="tr">Türkçe</a><a href="../ar/" lang="ar" hreflang="ar">العربية</a><a href="../vi/" lang="vi" hreflang="vi">Tiếng Việt</a><a href="../id/" lang="id" hreflang="id">Bahasa Indonesia</a></div></details>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="words">
+      <h1>让 Chrome 不再<span>自动填充</span>你的<span>密码字段</span></h1>
+      <p>只有 2.6 KB、没有依赖的 JavaScript 库，纯 HTML、React 和 Vue 都能用。</p>
+      <div class="install" dir="ltr"><code>npm install disableautofill</code><button type="button" data-copied="已复制">复制</button></div>
+    </div>
+    <div class="picture" aria-hidden="true">
+      <div class="form">
+        <small>密码</small>
+        <div class="field"><s></s></div>
+        <ul><li>terry@home <em>••••••••</em></li><li>terry@work <em>••••••••</em></li><li>terry@shop <em>••••••••</em></li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="demo" id="demo">
+    <div class="try">
+      <h2>看看字段变成了什么</h2>
+      <p>切换库的开关，再输入一些文字。你输入的内容不会离开这个页面。</p>
+      <div class="switch">
+        <label><input type="radio" name="library" value="on" checked><span>启用</span></label>
+        <label><input type="radio" name="library" value="off"><span>停用</span></label>
+      </div>
+      <form id="login" method="post" action="#demo">
+        <label>用户名 <input type="text" name="username" autocomplete="username"></label>
+        <label>密码 <input type="password" name="password" class="pass" autocomplete="current-password"></label>
+        <button type="submit">提交</button>
+      </form>
+    </div>
+    <div class="result">
+      <h3>网页里的字段</h3>
+      <pre dir="ltr" id="field"></pre>
+      <p id="other" hidden>这个浏览器不是基于 Chromium，所以库不会改动字段。</p>
+      <h3>表单提交的数据</h3>
+      <pre dir="ltr" id="sent" hidden aria-live="polite"></pre>
+      <p id="empty">提交表单后就会显示。</p>
+    </div>
+  </section>
+
+  <section class="how">
+    <article>
+      <div class="sign" dir="ltr" aria-hidden="true"><del>type="password"</del><ins>type="text"</ins></div>
+      <h2>换成新的字段</h2>
+      <p>就算改了类型，Chrome 还是记得它曾经是密码字段。所以库直接换上一个新的文本字段。</p>
+    </article>
+    <article>
+      <div class="sign dots" dir="ltr" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <h2>由浏览器遮住字符</h2>
+      <p>遮罩由 CSS 绘制，字段里是真正的密码，所以输入、粘贴和撤销都照常工作。</p>
+    </article>
+    <article>
+      <div class="sign" dir="ltr" aria-hidden="true"><del>name="x3148…"</del><ins>name="password"</ins></div>
+      <h2>提交时换回真正的名称</h2>
+      <p>字段在页面上使用随机名称，服务器收到的仍是你原本写的名称。</p>
+    </article>
+  </section>
+
+  <section class="limits">
+    <h2>了解取舍</h2>
+    <div>
+      <p>对浏览器来说，密码变成了普通文本。屏幕阅读器可能会读出来，“显示密码”按钮也无法靠改变类型来工作。</p>
+      <p><a class="go" href="reference/#limitations">阅读所有限制</a></p>
+    </div>
+  </section>
+
+  <section class="about" aria-label="关于作者">
+    <p>disableautofill.js 由 <a href="https://terryl.in">Terry Lin</a> 开发。感谢 CoLocal 赞助此脚本的开发。本项目基于 <strong>MIT 许可证</strong>发布，可自由、开放地使用。</p>
+    <p>作者还开发了 PCDIY，这是一套在浏览器中即可使用的<a href="https://pcdiy.com">免费在线工具</a>，可以压缩视频、将 HEIC 转换为 JPG、去除图片背景、格式化 JSON，也能在线运行 Python。文件都在你自己的设备上处理，无需上传，也无需注册。</p>
+  </section>
+</main>
+
+<footer>
+  <p>disableautofill.js 以 MIT 许可证发布。</p>
+</footer>
+<script src="../lib/disableautofill.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

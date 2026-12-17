@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="es" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>disableautofill.js: desactive el autocompletado de Chrome</title>
+  <meta name="description" content="Una pequeña biblioteca JavaScript que desactiva el autocompletado de Google Chrome en los campos de contraseña. Pruebe la demo y lea la documentación.">
+  <meta name="theme-color" content="#ffd02b">
+  <link rel="canonical" href="https://terrylinooo.github.io/disableautofill.js/es/">
+  <link rel="alternate" hreflang="en" href="https://terrylinooo.github.io/disableautofill.js/">
+  <link rel="alternate" hreflang="zh-Hant-TW" href="https://terrylinooo.github.io/disableautofill.js/zh-tw/">
+  <link rel="alternate" hreflang="zh-Hans-CN" href="https://terrylinooo.github.io/disableautofill.js/zh-cn/">
+  <link rel="alternate" hreflang="ja" href="https://terrylinooo.github.io/disableautofill.js/ja/">
+  <link rel="alternate" hreflang="ko" href="https://terrylinooo.github.io/disableautofill.js/ko/">
+  <link rel="alternate" hreflang="fr" href="https://terrylinooo.github.io/disableautofill.js/fr/">
+  <link rel="alternate" hreflang="de" href="https://terrylinooo.github.io/disableautofill.js/de/">
+  <link rel="alternate" hreflang="es" href="https://terrylinooo.github.io/disableautofill.js/es/">
+  <link rel="alternate" hreflang="pt" href="https://terrylinooo.github.io/disableautofill.js/pt/">
+  <link rel="alternate" hreflang="it" href="https://terrylinooo.github.io/disableautofill.js/it/">
+  <link rel="alternate" hreflang="ru" href="https://terrylinooo.github.io/disableautofill.js/ru/">
+  <link rel="alternate" hreflang="tr" href="https://terrylinooo.github.io/disableautofill.js/tr/">
+  <link rel="alternate" hreflang="ar" href="https://terrylinooo.github.io/disableautofill.js/ar/">
+  <link rel="alternate" hreflang="vi" href="https://terrylinooo.github.io/disableautofill.js/vi/">
+  <link rel="alternate" hreflang="id" href="https://terrylinooo.github.io/disableautofill.js/id/">
+  <link rel="alternate" hreflang="x-default" href="https://terrylinooo.github.io/disableautofill.js/">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="disableautofill.js: desactive el autocompletado de Chrome">
+  <meta property="og:description" content="Una pequeña biblioteca JavaScript que desactiva el autocompletado de Google Chrome en los campos de contraseña. Pruebe la demo y lea la documentación.">
+  <meta property="og:url" content="https://terrylinooo.github.io/disableautofill.js/es/">
+  <link rel="preload" href="../assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/site.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"disableautofill.js","url":"https://terrylinooo.github.io/disableautofill.js/es/","inLanguage":"es","codeRepository":"https://github.com/terrylinooo/disableautofill.js","programmingLanguage":"JavaScript","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Terry Lin","url":"https://terryl.in"}}</script>
+</head>
+<body class="home">
+<a class="skip" href="#main">Ir al contenido</a>
+<header>
+  <a class="logo" dir="ltr" href="./">disableautofill.js</a>
+  <nav>
+    <a href="reference/">Documentación</a>
+    <a href="https://github.com/terrylinooo/disableautofill.js">GitHub</a>
+    <details class="languages"><summary aria-label="Idioma: Español">Español</summary><div><a href="../" lang="en" hreflang="en">English</a><a href="../zh-tw/" lang="zh-Hant-TW" hreflang="zh-Hant-TW">繁體中文</a><a href="../zh-cn/" lang="zh-Hans-CN" hreflang="zh-Hans-CN">简体中文</a><a href="../ja/" lang="ja" hreflang="ja">日本語</a><a href="../ko/" lang="ko" hreflang="ko">한국어</a><a href="../fr/" lang="fr" hreflang="fr">Français</a><a href="../de/" lang="de" hreflang="de">Deutsch</a><a href="../es/" lang="es" hreflang="es" aria-current="true">Español</a><a href="../pt/" lang="pt" hreflang="pt">Português</a><a href="../it/" lang="it" hreflang="it">Italiano</a><a href="../ru/" lang="ru" hreflang="ru">Русский</a><a href="../tr/" lang="tr" hreflang="tr">Türkçe</a><a href="../ar/" lang="ar" hreflang="ar">العربية</a><a href="../vi/" lang="vi" hreflang="vi">Tiếng Việt</a><a href="../id/" lang="id" hreflang="id">Bahasa Indonesia</a></div></details>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="words">
+      <h1>Evite que Chrome rellene sus campos de contraseña</h1>
+      <p>Una biblioteca JavaScript de 2.6 KB y sin dependencias. Funciona con HTML, React y Vue.</p>
+      <div class="install" dir="ltr"><code>npm install disableautofill</code><button type="button" data-copied="Copiado">Copiar</button></div>
+    </div>
+    <div class="picture" aria-hidden="true">
+      <div class="form">
+        <small>Contraseña</small>
+        <div class="field"><s></s></div>
+        <ul><li>terry@home <em>••••••••</em></li><li>terry@work <em>••••••••</em></li><li>terry@shop <em>••••••••</em></li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="demo" id="demo">
+    <div class="try">
+      <h2>Vea qué ocurre con el campo</h2>
+      <p>Active y desactive la biblioteca, y escriba algo. Nada de lo que escriba sale de esta página.</p>
+      <div class="switch">
+        <label><input type="radio" name="library" value="on" checked><span>Activada</span></label>
+        <label><input type="radio" name="library" value="off"><span>Desactivada</span></label>
+      </div>
+      <form id="login" method="post" action="#demo">
+        <label>Usuario <input type="text" name="username" autocomplete="username"></label>
+        <label>Contraseña <input type="password" name="password" class="pass" autocomplete="current-password"></label>
+        <button type="submit">Enviar</button>
+      </form>
+    </div>
+    <div class="result">
+      <h3>El campo en la página</h3>
+      <pre dir="ltr" id="field"></pre>
+      <p id="other" hidden>Este navegador no está basado en Chromium, así que la biblioteca deja el campo como está.</p>
+      <h3>Los datos que envía el formulario</h3>
+      <pre dir="ltr" id="sent" hidden aria-live="polite"></pre>
+      <p id="empty">Envíe el formulario para verlos.</p>
+    </div>
+  </section>
+
+  <section class="how">
+    <article>
+      <div class="sign" dir="ltr" aria-hidden="true"><del>type="password"</del><ins>type="text"</ins></div>
+      <h2>Sustituye el campo</h2>
+      <p>Chrome recuerda un campo de contraseña aunque cambie su tipo. Por eso la biblioteca pone un nuevo campo de texto en su lugar.</p>
+    </article>
+    <article>
+      <div class="sign dots" dir="ltr" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <h2>El navegador oculta los caracteres</h2>
+      <p>CSS dibuja la máscara. El campo contiene la contraseña real, así que escribir, pegar y deshacer funcionan como siempre.</p>
+    </article>
+    <article>
+      <div class="sign" dir="ltr" aria-hidden="true"><del>name="x3148…"</del><ins>name="password"</ins></div>
+      <h2>Vuelven los nombres reales</h2>
+      <p>El campo tiene un nombre aleatorio mientras está en la página. Su servidor sigue recibiendo los nombres que usted escribió.</p>
+    </article>
+  </section>
+
+  <section class="limits">
+    <h2>Conozca las limitaciones</h2>
+    <div>
+      <p>Para el navegador, la contraseña pasa a ser texto normal. Los lectores de pantalla pueden leerla en voz alta, y un botón de «mostrar contraseña» no puede funcionar cambiando el tipo.</p>
+      <p><a class="go" href="reference/#limitations">Leer todas las limitaciones</a></p>
+    </div>
+  </section>
+
+  <section class="about" aria-label="Sobre el autor">
+    <p>disableautofill.js está desarrollado por <a href="https://terryl.in">Terry Lin</a>. Gracias a CoLocal por patrocinar el desarrollo de este script. Se publica bajo la <strong>licencia MIT</strong>, que permite su uso libre y abierto.</p>
+    <p>El autor también desarrolla PCDIY, una colección de <a href="https://pcdiy.com">herramientas en línea gratuitas</a> que funcionan en el navegador. Puede comprimir vídeos, convertir HEIC a JPG, quitar el fondo de una imagen, formatear JSON y ejecutar código Python. Los archivos se procesan en su propio dispositivo, sin subirlos y sin registro.</p>
+  </section>
+</main>
+
+<footer>
+  <p>disableautofill.js se publica bajo la licencia MIT.</p>
+</footer>
+<script src="../lib/disableautofill.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

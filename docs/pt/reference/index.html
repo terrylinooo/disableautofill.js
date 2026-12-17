@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="pt" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Documentação do disableautofill.js: opções e exemplos</title>
+  <meta name="description" content="Como instalar o disableautofill.js, suas opções, métodos e limitações, com exemplos em HTML puro, React e Vue.">
+  <meta name="theme-color" content="#ffd02b">
+  <link rel="canonical" href="https://terrylinooo.github.io/disableautofill.js/pt/reference/">
+  <link rel="alternate" hreflang="en" href="https://terrylinooo.github.io/disableautofill.js/reference/">
+  <link rel="alternate" hreflang="zh-Hant-TW" href="https://terrylinooo.github.io/disableautofill.js/zh-tw/reference/">
+  <link rel="alternate" hreflang="zh-Hans-CN" href="https://terrylinooo.github.io/disableautofill.js/zh-cn/reference/">
+  <link rel="alternate" hreflang="ja" href="https://terrylinooo.github.io/disableautofill.js/ja/reference/">
+  <link rel="alternate" hreflang="ko" href="https://terrylinooo.github.io/disableautofill.js/ko/reference/">
+  <link rel="alternate" hreflang="fr" href="https://terrylinooo.github.io/disableautofill.js/fr/reference/">
+  <link rel="alternate" hreflang="de" href="https://terrylinooo.github.io/disableautofill.js/de/reference/">
+  <link rel="alternate" hreflang="es" href="https://terrylinooo.github.io/disableautofill.js/es/reference/">
+  <link rel="alternate" hreflang="pt" href="https://terrylinooo.github.io/disableautofill.js/pt/reference/">
+  <link rel="alternate" hreflang="it" href="https://terrylinooo.github.io/disableautofill.js/it/reference/">
+  <link rel="alternate" hreflang="ru" href="https://terrylinooo.github.io/disableautofill.js/ru/reference/">
+  <link rel="alternate" hreflang="tr" href="https://terrylinooo.github.io/disableautofill.js/tr/reference/">
+  <link rel="alternate" hreflang="ar" href="https://terrylinooo.github.io/disableautofill.js/ar/reference/">
+  <link rel="alternate" hreflang="vi" href="https://terrylinooo.github.io/disableautofill.js/vi/reference/">
+  <link rel="alternate" hreflang="id" href="https://terrylinooo.github.io/disableautofill.js/id/reference/">
+  <link rel="alternate" hreflang="x-default" href="https://terrylinooo.github.io/disableautofill.js/reference/">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Documentação do disableautofill.js: opções e exemplos">
+  <meta property="og:description" content="Como instalar o disableautofill.js, suas opções, métodos e limitações, com exemplos em HTML puro, React e Vue.">
+  <meta property="og:url" content="https://terrylinooo.github.io/disableautofill.js/pt/reference/">
+  <link rel="preload" href="../../assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body class="reference">
+<a class="skip" href="#main">Ir para o conteúdo</a>
+<header>
+  <a class="logo" dir="ltr" href="../">disableautofill.js</a>
+  <nav>
+    <a href="../#demo">Testar a demo</a>
+    <a href="https://github.com/terrylinooo/disableautofill.js">GitHub</a>
+    <details class="languages"><summary aria-label="Idioma: Português">Português</summary><div><a href="../../reference/" lang="en" hreflang="en">English</a><a href="../../zh-tw/reference/" lang="zh-Hant-TW" hreflang="zh-Hant-TW">繁體中文</a><a href="../../zh-cn/reference/" lang="zh-Hans-CN" hreflang="zh-Hans-CN">简体中文</a><a href="../../ja/reference/" lang="ja" hreflang="ja">日本語</a><a href="../../ko/reference/" lang="ko" hreflang="ko">한국어</a><a href="../../fr/reference/" lang="fr" hreflang="fr">Français</a><a href="../../de/reference/" lang="de" hreflang="de">Deutsch</a><a href="../../es/reference/" lang="es" hreflang="es">Español</a><a href="../../pt/reference/" lang="pt" hreflang="pt" aria-current="true">Português</a><a href="../../it/reference/" lang="it" hreflang="it">Italiano</a><a href="../../ru/reference/" lang="ru" hreflang="ru">Русский</a><a href="../../tr/reference/" lang="tr" hreflang="tr">Türkçe</a><a href="../../ar/reference/" lang="ar" hreflang="ar">العربية</a><a href="../../vi/reference/" lang="vi" hreflang="vi">Tiếng Việt</a><a href="../../id/reference/" lang="id" hreflang="id">Bahasa Indonesia</a></div></details>
+  </nav>
+</header>
+
+<div class="manual">
+  <nav class="toc" aria-label="Nesta página">
+    <ul>
+      <li><a href="#conceitos">Conceitos</a></li>
+      <li><a href="#instalação">Instalação</a></li>
+      <li><a href="#uso">Uso</a></li>
+      <li><a href="#migração-da-versão-4x">Migração da versão 4.x</a></li>
+      <li><a href="#exemplos">Exemplos</a></li>
+    </ul>
+  </nav>
+  <main id="main">
+    <h1>Documentação</h1>
+<h2 id="conceitos">Conceitos</h2>
+<p>Esta biblioteca executa as seguintes etapas:</p>
+<ul>
+<li>Substitui cada <code>&lt;input type=&quot;password&quot;&gt;</code> configurado por um novo <code>&lt;input type=&quot;text&quot;&gt;</code>. Alterar o <code>type</code> do campo existente não funciona, porque o Chrome lembra que ele já foi um campo de senha.</li>
+<li>Oculta os caracteres do novo campo com a propriedade CSS <code>-webkit-text-security: disc</code>. O campo contém a senha real, portanto a digitação, a colagem, o desfazer e os métodos de entrada ficam a cargo do navegador.</li>
+<li>Adiciona o atributo <code>autocomplete=&quot;off&quot;</code> ao formulário e aos novos campos.</li>
+<li>Torna aleatório o atributo <code>name</code> dos novos campos para impedir que o Google Chrome memorize o que você preenche. Os nomes reais são restaurados nos dados enviados.</li>
+</ul>
+<p>Isso só acontece em navegadores baseados no Chromium, como Chrome, Edge e Chrome para Android. Nos demais navegadores, incluindo Firefox, Safari e todos os navegadores no iOS, os campos de senha nativos permanecem como estão, assim como o comportamento dos gerenciadores de senhas. Um campo de texto mascarado não é seguro em todos os lugares: o Firefox mostra a senha selecionada no menu de contexto. O callback, <code>init()</code> e <code>destroy()</code> funcionam em todos os navegadores.</p>
+<p>O código-fonte é composto por estas partes:</p>
+<ul>
+<li><code>Main</code>: é o ponto de entrada, responsável por inicializar e destruir os outros componentes.</li>
+<li><code>PasswordField</code>: substitui um campo de senha e o coloca de volta.</li>
+<li><code>listen</code>: restaura os nomes quando o formulário é enviado e executa o callback.</li>
+<li><code>EventAdapter</code>: gerencia a adição e a remoção de eventos do DOM.</li>
+</ul>
+<h2 id="instalação">Instalação</h2>
+<h4 id="npm">NPM</h4>
+<pre dir="ltr"><code class="language-bash">npm install disableautofill
+</code></pre>
+<p>ou baixe a versão mais recente.</p>
+<h2 id="uso">Uso</h2>
+<pre dir="ltr"><code class="language-javascript">new Disableautofill(form, options);
+</code></pre>
+<ul>
+<li><code>form</code> Seletor CSS ou elemento do DOM.</li>
+<li><code>options</code> As opções.</li>
+</ul>
+<h3 id="opções">Opções</h3>
+<div class="table"><table>
+<thead>
+<tr>
+<th>opção</th>
+<th>padrão</th>
+<th>tipo</th>
+<th>observação</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>fields</td>
+<td>[]</td>
+<td>array</td>
+<td>Os seletores CSS dos campos de senha do formulário. Por exemplo: <code>[&#39;.newpass&#39;, &#39;#newpass2&#39;]</code>. Todos os campos <code>type=&quot;password&quot;</code> correspondentes do formulário são substituídos; qualquer outro elemento é ignorado.</td>
+</tr>
+<tr>
+<td>callback</td>
+<td>null</td>
+<td>function</td>
+<td>Para validar os campos do formulário ou fazer o que mais você precisar. Recebe o formulário, com os nomes e valores reais. Retorne <code>false</code> para interromper o envio.</td>
+</tr>
+<tr>
+<td>asterisk</td>
+<td></td>
+<td>string</td>
+<td><strong>Obsoleta.</strong> Não tem efeito desde a versão 5.0, exceto por um aviso no console. A máscara é desenhada pelo navegador.</td>
+</tr>
+</tbody></table>
+</div>
+<h3 id="envio">Envio</h3>
+<ul>
+<li>O formulário é enviado pelo navegador, portanto a validação de restrições, o <code>name</code> e o <code>value</code> do botão clicado e o <code>event.preventDefault()</code> nos seus próprios listeners de <code>submit</code> funcionam normalmente.</li>
+<li>O callback é executado antes dos seus próprios listeners de <code>submit</code>. Eles ainda são executados se o callback retornar <code>false</code>, então verifique <code>event.defaultPrevented</code> se você envia o formulário com JavaScript.</li>
+<li><code>new FormData(form)</code> sempre contém os nomes reais. Já os próprios campos, como <code>form.password</code>, têm seus nomes reais nos listeners de <code>submit</code> do próprio formulário ou nos listeners de seus ancestrais na fase de bubbling. Listeners na fase de captura em <code>document</code> ou <code>window</code> são executados antes de os nomes serem restaurados.</li>
+<li><code>form.submit()</code> envia os dados reais, mas não executa o callback. Use <code>form.requestSubmit()</code> em vez dele.</li>
+</ul>
+<h3 id="métodos-públicos">Métodos públicos</h3>
+<h4 id="destroy"><code>destroy()</code></h4>
+<p>Remove os event listeners da biblioteca e coloca de volta os campos de senha originais, com seus valores atuais. A partir daí, o Chrome volta a tratá-los como campos de senha.</p>
+<h4 id="init"><code>init()</code></h4>
+<p>Este método é chamado por padrão quando você inicializa o script. Você pode chamá-lo para reinicializar o script depois de chamar o método <code>destroy()</code>, ou para substituir campos de senha adicionados ao formulário posteriormente.</p>
+<p><a id="limitations"></a></p>
+<h3 id="limitações">Limitações</h3>
+<p><strong>Execute o script o quanto antes.</strong> Até lá, a página contém um campo de senha real. O Chrome pode já ter preenchido o nome de usuário, e isso não é desfeito.</p>
+<p><strong>O campo de senha passa a ser outro elemento.</strong> O novo campo assume os atributos (exceto <code>type</code>, <code>name</code>, <code>value</code> e <code>list</code>), o valor atual, o foco e a seleção. Se o seu código já tinha obtido uma referência ao campo original, o seguinte continua funcionando:</p>
+<ul>
+<li>Ler e gravar o seu <code>value</code>.</li>
+<li>Alterar seus atributos, como <code>disabled</code>, <code>class</code> e <code>style</code>, exceto <code>type</code>, <code>value</code> e <code>list</code>.</li>
+<li>Seus listeners de <code>focus</code>, <code>blur</code>, <code>keydown</code>, <code>keypress</code>, <code>keyup</code>, <code>input</code> e <code>change</code>. Eles recebem uma cópia do evento.</li>
+</ul>
+<p>Todo o resto não funciona, como <code>focus()</code>, <code>select()</code>, <code>setCustomValidity()</code> ou listeners de <code>paste</code>. Busque o elemento novamente após a inicialização. Seletores como <code>input[type=password]</code> não correspondem ao novo campo. Os atributos que você altera no novo campo não são transferidos de volta por <code>destroy()</code>.</p>
+<p><strong>Um botão &quot;mostrar senha&quot;</strong> não funciona alterando o <code>type</code>, porque a máscara permanece. A biblioteca não oferece esse botão.</p>
+<p><strong>Copiar, recortar e arrastar</strong> a senha para fora do campo são ações bloqueadas, como nos campos de senha nativos. O menu de contexto do Chrome mostra apenas os caracteres da máscara. No Linux, o Chrome coloca o texto selecionado na seleção primária (colar com o botão do meio), o que também faz com campos de senha nativos.</p>
+<p><strong>O navegador trata a senha como texto comum</strong>, portanto algumas proteções dos campos de senha nativos são perdidas:</p>
+<ul>
+<li>A senha fica exposta na árvore de acessibilidade. Leitores de tela podem lê-la em voz alta, e outros softwares com acesso a essa árvore podem lê-la.</li>
+<li>Se o servidor responder à requisição POST do formulário diretamente com uma página, o Chrome armazena os dados enviados, incluindo a senha, sem criptografia nos arquivos de sessão do perfil do usuário. Responda com um redirecionamento (como <code>303 See Other</code>) ou envie o formulário com <code>fetch</code>. Isso também se aplica à versão 4.x.</li>
+<li>Nunca use <code>method=&quot;get&quot;</code> em um formulário com senha.</li>
+<li>Teclados de dispositivos móveis e métodos de entrada podem aprender o que é digitado, como em qualquer campo de texto. Isso não foi verificado.</li>
+</ul>
+<p><strong>Após <code>form.reset()</code></strong>, a senha fica vazia até a próxima tarefa do event loop, se o campo tiver um valor padrão. Um envio com <code>form.requestSubmit()</code> logo em seguida envia o valor padrão, a menos que o campo seja <code>required</code>: nesse caso, a validação o impede. <code>new FormData(form)</code> e <code>form.submit()</code> logo em seguida contêm uma senha vazia.</p>
+<p><strong>Extensões</strong>, como gerenciadores de senhas de terceiros, ainda podem reconhecer o campo.</p>
+<p><a id="migrating-from-4x"></a></p>
+<h2 id="migração-da-versão-4x">Migração da versão 4.x</h2>
+<ul>
+<li>Em navegadores que não são baseados no Chromium, os campos de senha nativos são mantidos, assim como seus gerenciadores de senhas.</li>
+<li>Os campos de senha são substituídos por novos elementos. Obtenha as referências após a inicialização e confira as <a href="#limitations">limitações</a>.</li>
+<li>Os campos contêm a senha real em vez de asteriscos. O código que lê <code>input.value</code> obtém a senha.</li>
+<li>A opção <code>asterisk</code> não tem efeito. Remova-a.</li>
+<li><code>fields</code> só se aplica a campos que pertencem ao formulário, e a todos os que correspondem a um seletor, em vez de apenas ao primeiro.</li>
+<li>O próprio navegador envia o formulário, em vez de a biblioteca chamar <code>form.submit()</code>. Se um dos seus listeners de <code>submit</code> chamar <code>preventDefault()</code>, o formulário não será mais enviado. Um evento <code>submit</code> disparado pelo seu próprio código também não envia o formulário; use <code>form.requestSubmit()</code>.</li>
+<li>O callback é executado de forma síncrona e antes dos seus próprios listeners de <code>submit</code>. Se ele lançar um erro, o formulário não será enviado.</li>
+<li><code>destroy()</code> não substitui mais o formulário por uma cópia anterior à inicialização. O formulário, seus outros campos, os valores deles e os seus event listeners permanecem intactos.</li>
+<li>O atributo <code>data-orig-type</code> e o método interno <code>getState()</code> foram removidos.</li>
+<li>O build CommonJS agora é <code>dist/disableautofill.cjs</code> em vez de <code>dist/disableautofill.cjs.js</code>. Isso só importa se você referencia o arquivo pelo caminho.</li>
+</ul>
+<h2 id="exemplos">Exemplos</h2>
+<p>Suponha que você tenha um formulário como este:</p>
+<pre dir="ltr"><code class="language-html">&lt;form id=&quot;testForm&quot; method=&quot;post&quot; action=&quot;/&quot;&gt;
+  &lt;div class=&quot;input-group&quot;&gt;
+    &lt;label&gt;Username&lt;/label&gt;
+    &lt;input type=&quot;text&quot; name=&quot;username&quot; /&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;input-group&quot;&gt;
+    &lt;label&gt;Password&lt;/label&gt;
+    &lt;input type=&quot;password&quot; name=&quot;password&quot; class=&quot;test-pass&quot; /&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;input-group&quot;&gt;
+    &lt;label&gt;Confirm password&lt;/label&gt;
+    &lt;input type=&quot;password&quot; name=&quot;confirm_password&quot; class=&quot;test-pass2&quot; /&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;button-section&quot;&gt;
+    &lt;button type=&quot;submit&quot;&gt;Submit&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/form&gt;
+</code></pre>
+<h3 id="no-navegador">No navegador</h3>
+<h4 id="umd">UMD</h4>
+<p>Inclua o arquivo JavaScript do pacote UMD no seu documento HTML usando uma tag <code>&lt;script&gt;</code>.</p>
+<pre dir="ltr"><code class="language-html">&lt;script src=&quot;./dist/disableautofill.js&quot;&gt;&lt;/script&gt;
+</code></pre>
+<p>Em seguida, inicialize o script na próxima seção <code>&lt;script&gt;</code>.</p>
+<pre dir="ltr"><code class="language-javascript">const checkForm = (form) =&gt; {
+  if (
+    form.password.value === &#39;&#39; ||
+    form.confirm_password.value === &#39;&#39;
+  ) {
+    alert(&#39;Cannot leave Password field blank.&#39;);
+    form.password.focus();
+    return false;
+  }
+  if (form.username.value === &#39;&#39;) {
+    alert(&#39;Cannot leave User Id field blank.&#39;);
+    form.username.focus();
+    return false;
+  }
+  return true;
+};
+
+new Disableautofill(&#39;#testForm&#39;, {
+  &#39;fields&#39;: [
+    &#39;.test-pass&#39;,
+    &#39;.test-pass2&#39;
+  ],
+  &#39;callback&#39;: checkForm
+});
+</code></pre>
+<h4 id="módulo-es">Módulo ES</h4>
+<p>Se preferir, você pode usar o módulo ES.</p>
+<pre dir="ltr"><code class="language-html">&lt;script type=&quot;module&quot; src=&quot;./dist/disableautofill.es.js&quot;&gt;&lt;/script&gt;
+</code></pre>
+<p>Depois, inicialize o script na seção <code>&lt;script&gt;</code> seguinte. Como o módulo é assíncrono, é necessário esperar o DOM carregar por completo antes de inicializar o script. Caso contrário, você pode se deparar com o erro <em>Disableautofill is undefined</em>.</p>
+<pre dir="ltr"><code class="language-javascript">window.addEventListener(&#39;DOMContentLoaded&#39;, () =&gt; {
+  new Disableautofill(&#39;#testForm&#39;, {
+    &#39;fields&#39;: [
+      &#39;.test-pass&#39;,
+      &#39;.test-pass2&#39;
+    ],
+    &#39;callback&#39;: checkForm
+  });
+});
+</code></pre>
+<p>A função <code>checkForm</code> é a mesma do exemplo com UMD.</p>
+<h3 id="com-um-bundler">Com um bundler</h3>
+<pre dir="ltr"><code class="language-javascript">import Disableautofill from &#39;disableautofill&#39;;
+
+new Disableautofill(&#39;#testForm&#39;, {
+  &#39;fields&#39;: [
+    &#39;.test-pass&#39;,
+    &#39;.test-pass2&#39;
+  ],
+  &#39;callback&#39;: checkForm
+});
+</code></pre>
+<h3 id="integração-com-react">Integração com React</h3>
+<pre dir="ltr"><code class="language-javascript">import React, { useEffect, useRef } from &#39;react&#39;;
+import Disableautofill from &#39;disableautofill&#39;;
+
+const LoginFormComponent = () =&gt; {
+  const formRef = useRef(null);
+  let mainInstance = null;
+
+  useEffect(() =&gt; {
+    if (formRef.current) {
+      mainInstance = new Disableautofill(formRef.current, {
+        fields: [&#39;.test-pass&#39;, &#39;.test-pass2&#39;],
+        callback: () =&gt; true
+      });
+    }
+
+    return () =&gt; {
+      if (mainInstance) {
+        mainInstance.destroy();
+      }
+    };
+  }, []);
+
+  return (
+    &lt;form ref={formRef}&gt;
+      &lt;div className=&quot;input-group&quot;&gt;
+        &lt;label&gt;Username&lt;/label&gt;
+        &lt;input type=&quot;text&quot; name=&quot;username&quot; /&gt;
+      &lt;/div&gt;
+      &lt;div className=&quot;input-group&quot;&gt;
+        &lt;label&gt;Password&lt;/label&gt;
+        &lt;input type=&quot;password&quot; name=&quot;password&quot; className=&quot;test-pass&quot; /&gt;
+      &lt;/div&gt;
+      &lt;div className=&quot;input-group&quot;&gt;
+        &lt;label&gt;Confirm password&lt;/label&gt;
+        &lt;input type=&quot;password&quot; name=&quot;confirm_password&quot; className=&quot;test-pass2&quot; /&gt;
+      &lt;/div&gt;
+      &lt;div className=&quot;button-section&quot;&gt;
+        &lt;button type=&quot;submit&quot;&gt;Submit&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/form&gt;
+  );
+};
+
+export default LoginFormComponent;
+</code></pre>
+<p>Isso funciona com React 18 e 19, incluindo o <code>StrictMode</code>. O React não sabe da existência do novo campo, portanto tenha estas regras em mente:</p>
+<ul>
+<li><strong>Não controle o campo de senha com <code>value</code> e <code>onChange</code>.</strong> O <code>onChange</code> não é chamado, e a próxima renderização redefine o campo para o estado antigo. Deixe-o não controlado e leia a senha de <code>new FormData(form)</code> no envio ou de uma ref (<code>ref.current.value</code>). Se você precisar da senha durante a digitação, escute o evento no formulário: <code>&lt;form onInput={(e) =&gt; e.target.matches(&#39;.test-pass&#39;) &amp;&amp; setPassword(e.target.value)}&gt;</code>. Outras props de evento no campo de senha, como <code>onBlur</code>, também não são chamadas.</li>
+<li><strong>Dê ao campo de senha um elemento wrapper só dele</strong>, como <code>.input-group</code> acima. Caso contrário, o React lança um erro ao remover o campo ou ao inserir um elemento (como uma mensagem de erro) logo antes dele. Coloque a condição no wrapper: <code>{visible &amp;&amp; &lt;div&gt;&lt;input type=&quot;password&quot; /&gt;&lt;/div&gt;}</code>.</li>
+<li>Props como <code>className</code>, <code>style</code> e <code>disabled</code> são aplicadas normalmente.</li>
+</ul>
+<p>Este é um exemplo simples com React. Você pode modificar o código conforme suas necessidades.</p>
+<h3 id="integração-com-vue">Integração com Vue</h3>
+<pre dir="ltr"><code class="language-javascript">import { onMounted, onUnmounted, ref, createApp } from &#39;vue&#39;;
+import Disableautofill from &#39;disableautofill&#39;;
+
+const App = {
+  setup() {
+    const formRef = ref(null);
+    let mainInstance = null;
+
+    onMounted(() =&gt; {
+      if (formRef.value) {
+        mainInstance = new Disableautofill(formRef.value, {
+          fields: [&#39;.test-pass&#39;, &#39;.test-pass2&#39;],
+          callback: () =&gt; true
+        });
+      }
+    });
+
+    onUnmounted(() =&gt; {
+      if (mainInstance) {
+        mainInstance.destroy();
+      }
+    });
+
+    return { formRef };
+  },
+  template: `
+    &lt;form ref=&quot;formRef&quot;&gt;
+      &lt;div class=&quot;input-group&quot;&gt;
+        &lt;label for=&quot;username&quot;&gt;Username&lt;/label&gt;
+        &lt;input id=&quot;username&quot; type=&quot;text&quot; name=&quot;username&quot; /&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;input-group&quot;&gt;
+        &lt;label for=&quot;password&quot;&gt;Password&lt;/label&gt;
+        &lt;input id=&quot;password&quot; type=&quot;password&quot; name=&quot;password&quot; class=&quot;test-pass&quot; /&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;input-group&quot;&gt;
+        &lt;label for=&quot;confirmPassword&quot;&gt;Confirm Password&lt;/label&gt;
+        &lt;input id=&quot;confirmPassword&quot; type=&quot;password&quot; name=&quot;confirm_password&quot; class=&quot;test-pass2&quot; /&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;button-section&quot;&gt;
+        &lt;button type=&quot;submit&quot;&gt;Submit&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/form&gt;
+  `
+};
+</code></pre>
+<p>Isso funciona com Vue 3, incluindo <code>v-model</code>, <code>:class</code>, <code>:disabled</code> e os eventos listados nas <a href="#limitations">limitações</a>. Não coloque <code>v-if</code> no próprio campo de senha, porque o Vue não consegue remover o novo campo. Coloque-o em um elemento wrapper.</p>
+<p>Este é um exemplo simples com Vue 3. Você pode modificar o código conforme suas necessidades.</p>
+<hr>
+
+  </main>
+</div>
+
+<footer>
+  <p>disableautofill.js é distribuído sob a licença MIT.</p>
+</footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

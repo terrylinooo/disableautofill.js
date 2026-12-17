@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="{{tag}}" dir="{{dir}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{title}}</title>
+  <meta name="description" content="{{description}}">
+  <meta name="theme-color" content="#ffd02b">
+  <link rel="canonical" href="{{url}}">
+  {{alternates}}
+  <link rel="icon" href="{{root}}assets/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{title}}">
+  <meta property="og:description" content="{{description}}">
+  <meta property="og:url" content="{{url}}">
+  <link rel="preload" href="{{root}}assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{root}}assets/site.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"disableautofill.js","url":"{{url}}","inLanguage":"{{tag}}","codeRepository":"https://github.com/terrylinooo/disableautofill.js","programmingLanguage":"JavaScript","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Terry Lin","url":"https://terryl.in"}}</script>
+</head>
+<body class="home">
+<a class="skip" href="#main">{{skip}}</a>
+<header>
+  <a class="logo" dir="ltr" href="./">disableautofill.js</a>
+  <nav>
+    <a href="reference/">{{docs}}</a>
+    <a href="https://github.com/terrylinooo/disableautofill.js">GitHub</a>
+    {{languages}}
+  </nav>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="words">
+      <h1>{{h1}}</h1>
+      <p>{{lead}}</p>
+      <div class="install" dir="ltr"><code>npm install disableautofill</code><button type="button" data-copied="{{copied}}">{{copy}}</button></div>
+    </div>
+    <div class="picture" aria-hidden="true">
+      <div class="form">
+        <small>{{password}}</small>
+        <div class="field"><s></s></div>
+        <ul><li>terry@home <em>••••••••</em></li><li>terry@work <em>••••••••</em></li><li>terry@shop <em>••••••••</em></li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="demo" id="demo">
+    <div class="try">
+      <h2>{{demoTitle}}</h2>
+      <p>{{demoText}}</p>
+      <div class="switch">
+        <label><input type="radio" name="library" value="on" checked><span>{{on}}</span></label>
+        <label><input type="radio" name="library" value="off"><span>{{off}}</span></label>
+      </div>
+      <form id="login" method="post" action="#demo">
+        <label>{{username}} <input type="text" name="username" autocomplete="username"></label>
+        <label>{{password}} <input type="password" name="password" class="pass" autocomplete="current-password"></label>
+        <button type="submit">{{submit}}</button>
+      </form>
+    </div>
+    <div class="result">
+      <h3>{{field}}</h3>
+      <pre dir="ltr" id="field"></pre>
+      <p id="other" hidden>{{other}}</p>
+      <h3>{{sent}}</h3>
+      <pre dir="ltr" id="sent" hidden aria-live="polite"></pre>
+      <p id="empty">{{empty}}</p>
+    </div>
+  </section>
+
+  <section class="how">
+    <article>
+      <div class="sign" dir="ltr" aria-hidden="true"><del>type="password"</del><ins>type="text"</ins></div>
+      <h2>{{how1t}}</h2>
+      <p>{{how1}}</p>
+    </article>
+    <article>
+      <div class="sign dots" dir="ltr" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <h2>{{how2t}}</h2>
+      <p>{{how2}}</p>
+    </article>
+    <article>
+      <div class="sign" dir="ltr" aria-hidden="true"><del>name="x3148…"</del><ins>name="password"</ins></div>
+      <h2>{{how3t}}</h2>
+      <p>{{how3}}</p>
+    </article>
+  </section>
+
+  <section class="limits">
+    <h2>{{limitsTitle}}</h2>
+    <div>
+      <p>{{limits}}</p>
+      <p><a class="go" href="reference/#limitations">{{limitsLink}}</a></p>
+    </div>
+  </section>
+
+  <section class="about" aria-label="{{about}}">
+    {{author}}
+  </section>
+</main>
+
+<footer>
+  <p>{{license}}</p>
+</footer>
+<script src="{{root}}lib/disableautofill.js"></script>
+<script src="{{root}}assets/site.js"></script>
+</body>
+</html>
