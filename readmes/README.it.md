@@ -6,6 +6,8 @@
 
 [English](../README.md) | [繁體中文](README.zh-tw.md) | [简体中文](README.zh-cn.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | [Español](README.es.md) | [Português](README.pt.md) | Italiano | [Русский](README.ru.md) | [Türkçe](README.tr.md) | [العربية](README.ar.md) | [Tiếng Việt](README.vi.md) | [Bahasa Indonesia](README.id.md)
 
+**[Prova la demo](https://terrylinooo.github.io/disableautofill.js/it/#demo)** | **[Documentazione](https://terrylinooo.github.io/disableautofill.js/it/reference/)**
+
 La soluzione più semplice per disattivare la compilazione e il completamento automatici di Google Chrome.
 
 La versione 5 introduce modifiche non retrocompatibili: vedi [Migrazione dalla versione 4.x](#migrating-from-4x).

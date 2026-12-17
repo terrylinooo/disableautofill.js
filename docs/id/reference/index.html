@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="id" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dokumentasi disableautofill.js: opsi, metode, dan contoh</title>
+  <meta name="description" content="Cara memasang disableautofill.js, opsi, metode, dan batasannya, dengan contoh untuk HTML biasa, React, dan Vue.">
+  <meta name="theme-color" content="#ffd02b">
+  <link rel="canonical" href="https://terrylinooo.github.io/disableautofill.js/id/reference/">
+  <link rel="alternate" hreflang="en" href="https://terrylinooo.github.io/disableautofill.js/reference/">
+  <link rel="alternate" hreflang="zh-Hant-TW" href="https://terrylinooo.github.io/disableautofill.js/zh-tw/reference/">
+  <link rel="alternate" hreflang="zh-Hans-CN" href="https://terrylinooo.github.io/disableautofill.js/zh-cn/reference/">
+  <link rel="alternate" hreflang="ja" href="https://terrylinooo.github.io/disableautofill.js/ja/reference/">
+  <link rel="alternate" hreflang="ko" href="https://terrylinooo.github.io/disableautofill.js/ko/reference/">
+  <link rel="alternate" hreflang="fr" href="https://terrylinooo.github.io/disableautofill.js/fr/reference/">
+  <link rel="alternate" hreflang="de" href="https://terrylinooo.github.io/disableautofill.js/de/reference/">
+  <link rel="alternate" hreflang="es" href="https://terrylinooo.github.io/disableautofill.js/es/reference/">
+  <link rel="alternate" hreflang="pt" href="https://terrylinooo.github.io/disableautofill.js/pt/reference/">
+  <link rel="alternate" hreflang="it" href="https://terrylinooo.github.io/disableautofill.js/it/reference/">
+  <link rel="alternate" hreflang="ru" href="https://terrylinooo.github.io/disableautofill.js/ru/reference/">
+  <link rel="alternate" hreflang="tr" href="https://terrylinooo.github.io/disableautofill.js/tr/reference/">
+  <link rel="alternate" hreflang="ar" href="https://terrylinooo.github.io/disableautofill.js/ar/reference/">
+  <link rel="alternate" hreflang="vi" href="https://terrylinooo.github.io/disableautofill.js/vi/reference/">
+  <link rel="alternate" hreflang="id" href="https://terrylinooo.github.io/disableautofill.js/id/reference/">
+  <link rel="alternate" hreflang="x-default" href="https://terrylinooo.github.io/disableautofill.js/reference/">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Dokumentasi disableautofill.js: opsi, metode, dan contoh">
+  <meta property="og:description" content="Cara memasang disableautofill.js, opsi, metode, dan batasannya, dengan contoh untuk HTML biasa, React, dan Vue.">
+  <meta property="og:url" content="https://terrylinooo.github.io/disableautofill.js/id/reference/">
+  <link rel="preload" href="../../assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body class="reference">
+<a class="skip" href="#main">Langsung ke konten</a>
+<header>
+  <a class="logo" dir="ltr" href="../">disableautofill.js</a>
+  <nav>
+    <a href="../#demo">Coba demo</a>
+    <a href="https://github.com/terrylinooo/disableautofill.js">GitHub</a>
+    <details class="languages"><summary aria-label="Bahasa: Bahasa Indonesia">Bahasa Indonesia</summary><div><a href="../../reference/" lang="en" hreflang="en">English</a><a href="../../zh-tw/reference/" lang="zh-Hant-TW" hreflang="zh-Hant-TW">繁體中文</a><a href="../../zh-cn/reference/" lang="zh-Hans-CN" hreflang="zh-Hans-CN">简体中文</a><a href="../../ja/reference/" lang="ja" hreflang="ja">日本語</a><a href="../../ko/reference/" lang="ko" hreflang="ko">한국어</a><a href="../../fr/reference/" lang="fr" hreflang="fr">Français</a><a href="../../de/reference/" lang="de" hreflang="de">Deutsch</a><a href="../../es/reference/" lang="es" hreflang="es">Español</a><a href="../../pt/reference/" lang="pt" hreflang="pt">Português</a><a href="../../it/reference/" lang="it" hreflang="it">Italiano</a><a href="../../ru/reference/" lang="ru" hreflang="ru">Русский</a><a href="../../tr/reference/" lang="tr" hreflang="tr">Türkçe</a><a href="../../ar/reference/" lang="ar" hreflang="ar">العربية</a><a href="../../vi/reference/" lang="vi" hreflang="vi">Tiếng Việt</a><a href="../../id/reference/" lang="id" hreflang="id" aria-current="true">Bahasa Indonesia</a></div></details>
+  </nav>
+</header>
+
+<div class="manual">
+  <nav class="toc" aria-label="Di halaman ini">
+    <ul>
+      <li><a href="#cara-kerja">Cara Kerja</a></li>
+      <li><a href="#instalasi">Instalasi</a></li>
+      <li><a href="#penggunaan">Penggunaan</a></li>
+      <li><a href="#migrasi-dari-4x">Migrasi dari 4.x</a></li>
+      <li><a href="#contoh">Contoh</a></li>
+    </ul>
+  </nav>
+  <main id="main">
+    <h1>Dokumentasi</h1>
+<h2 id="cara-kerja">Cara Kerja</h2>
+<p>Library ini melakukan langkah-langkah berikut:</p>
+<ul>
+<li>Mengganti setiap <code>&lt;input type=&quot;password&quot;&gt;</code> yang dikonfigurasi dengan <code>&lt;input type=&quot;text&quot;&gt;</code> baru. Mengubah <code>type</code> pada input yang sudah ada tidak berhasil, karena Chrome ingat bahwa input tersebut pernah menjadi input kata sandi.</li>
+<li>Menyembunyikan karakter pada input baru dengan properti CSS <code>-webkit-text-security: disc</code>. Input tersebut berisi kata sandi yang sebenarnya, sehingga pengetikan, penempelan, undo, dan metode input ditangani oleh browser.</li>
+<li>Menambahkan atribut <code>autocomplete=&quot;off&quot;</code> pada form dan input baru.</li>
+<li>Mengacak atribut <code>name</code> pada input baru agar Google Chrome tidak mengingat apa yang Anda isi. Nama yang sebenarnya dipulihkan pada data yang dikirim.</li>
+</ul>
+<p>Hal ini hanya terjadi di browser berbasis Chromium, seperti Chrome, Edge, dan Chrome untuk Android. Di browser lain, termasuk Firefox, Safari, dan semua browser di iOS, input kata sandi bawaan dibiarkan apa adanya, begitu pula perilaku pengelola kata sandinya. Input teks yang disamarkan tidak aman di semua tempat: Firefox menampilkan kata sandi yang dipilih di menu konteksnya. Callback, <code>init()</code>, dan <code>destroy()</code> berfungsi di semua browser.</p>
+<p>Kode sumber terdiri dari bagian-bagian berikut:</p>
+<ul>
+<li><code>Main</code>: Berperan sebagai titik masuk, bertanggung jawab untuk menginisialisasi dan menghapus komponen lainnya.</li>
+<li><code>PasswordField</code>: Mengganti input kata sandi, lalu mengembalikannya.</li>
+<li><code>listen</code>: Memulihkan nama saat form dikirim, dan menjalankan callback.</li>
+<li><code>EventAdapter</code>: Mengelola penambahan dan penghapusan event DOM.</li>
+</ul>
+<h2 id="instalasi">Instalasi</h2>
+<h4 id="npm">NPM</h4>
+<pre dir="ltr"><code class="language-bash">npm install disableautofill
+</code></pre>
+<p>atau unduh rilis terbaru.</p>
+<h2 id="penggunaan">Penggunaan</h2>
+<pre dir="ltr"><code class="language-javascript">new Disableautofill(form, options);
+</code></pre>
+<ul>
+<li><code>form</code> Selektor CSS atau elemen DOM.</li>
+<li><code>options</code> Opsi.</li>
+</ul>
+<h3 id="opsi">Opsi</h3>
+<div class="table"><table>
+<thead>
+<tr>
+<th>opsi</th>
+<th>default</th>
+<th>tipe</th>
+<th>catatan</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>fields</td>
+<td>[]</td>
+<td>array</td>
+<td>Selektor CSS untuk input kata sandi di dalam form. Contoh: <code>[&#39;.newpass&#39;, &#39;#newpass2&#39;]</code>. Semua input <code>type=&quot;password&quot;</code> yang cocok di dalam form akan diganti, selain itu diabaikan.</td>
+</tr>
+<tr>
+<td>callback</td>
+<td>null</td>
+<td>function</td>
+<td>Untuk memvalidasi field form atau melakukan hal lain yang Anda perlukan. Fungsi ini menerima form dengan nama dan nilai yang sebenarnya. Kembalikan <code>false</code> untuk menghentikan pengiriman.</td>
+</tr>
+<tr>
+<td>asterisk</td>
+<td></td>
+<td>string</td>
+<td><strong>Usang (deprecated).</strong> Tidak berpengaruh sejak 5.0, kecuali memunculkan peringatan di konsol. Penyamaran karakter ditampilkan oleh browser.</td>
+</tr>
+</tbody></table>
+</div>
+<h3 id="pengiriman-form">Pengiriman Form</h3>
+<ul>
+<li>Form dikirim oleh browser, sehingga validasi constraint, <code>name</code> dan <code>value</code> dari tombol yang diklik, serta <code>event.preventDefault()</code> di listener <code>submit</code> Anda sendiri berfungsi seperti biasa.</li>
+<li>Callback dijalankan sebelum listener <code>submit</code> Anda sendiri. Listener tersebut tetap berjalan meskipun callback mengembalikan <code>false</code>, jadi periksa <code>event.defaultPrevented</code> jika Anda mengirim form dengan JavaScript.</li>
+<li><code>new FormData(form)</code> selalu berisi nama yang sebenarnya. Input itu sendiri, seperti <code>form.password</code>, memiliki nama yang sebenarnya di listener <code>submit</code> pada form itu sendiri, atau di listener fase bubbling pada elemen leluhurnya. Listener fase capturing pada <code>document</code> atau <code>window</code> berjalan sebelum nama dipulihkan.</li>
+<li><code>form.submit()</code> mengirim data yang sebenarnya, tetapi tidak menjalankan callback. Gunakan <code>form.requestSubmit()</code> sebagai gantinya.</li>
+</ul>
+<h3 id="method-publik">Method Publik</h3>
+<h4 id="destroy"><code>destroy()</code></h4>
+<p>Menghapus event listener milik library dan mengembalikan input kata sandi asli beserta nilainya saat ini. Sejak saat itu, Chrome kembali memperlakukannya sebagai field kata sandi.</p>
+<h4 id="init"><code>init()</code></h4>
+<p>Method ini dipanggil secara default saat Anda menginisialisasi skrip. Anda dapat memanggil method ini untuk menginisialisasi ulang skrip setelah memanggil method <code>destroy()</code>, atau untuk mengganti input kata sandi yang ditambahkan ke form belakangan.</p>
+<p><a id="limitations"></a></p>
+<h3 id="keterbatasan">Keterbatasan</h3>
+<p><strong>Jalankan skrip seawal mungkin.</strong> Sebelum itu, halaman berisi field kata sandi yang sebenarnya. Chrome mungkin sudah mengisi nama pengguna, dan hal itu tidak dibatalkan.</p>
+<p><strong>Input kata sandi adalah elemen lain.</strong> Input baru mengambil alih atribut (kecuali <code>type</code>, <code>name</code>, <code>value</code>, dan <code>list</code>), nilai saat ini, fokus, dan seleksi. Jika kode Anda sudah memegang referensi ke input asli sebelumnya, hal-hal berikut tetap berfungsi:</p>
+<ul>
+<li>Membaca dan menulis <code>value</code>-nya.</li>
+<li>Mengubah atributnya, seperti <code>disabled</code>, <code>class</code>, dan <code>style</code>, kecuali <code>type</code>, <code>value</code>, dan <code>list</code>.</li>
+<li>Listener <code>focus</code>, <code>blur</code>, <code>keydown</code>, <code>keypress</code>, <code>keyup</code>, <code>input</code>, dan <code>change</code> miliknya. Listener tersebut menerima salinan event.</li>
+</ul>
+<p>Selain itu tidak ada yang berfungsi, misalnya <code>focus()</code>, <code>select()</code>, <code>setCustomValidity()</code>, atau listener untuk <code>paste</code>. Cari kembali elemennya setelah inisialisasi. Selektor seperti <code>input[type=password]</code> tidak cocok dengan input baru. Atribut yang Anda ubah pada input baru tidak dibawa ke input asli oleh <code>destroy()</code>.</p>
+<p><strong>Tombol &quot;tampilkan kata sandi&quot;</strong> tidak dapat berfungsi dengan mengubah <code>type</code>, karena penyamarannya tetap ada. Library ini tidak menyediakannya.</p>
+<p><strong>Menyalin, memotong, dan menyeret</strong> kata sandi keluar dari input diblokir, seperti pada input kata sandi bawaan. Menu konteks Chrome hanya menampilkan karakter penyamaran. Di Linux, Chrome memasukkan teks yang dipilih ke primary selection (tempel dengan klik tengah), dan hal ini juga dilakukannya untuk input kata sandi bawaan.</p>
+<p><strong>Browser memperlakukan kata sandi sebagai teks biasa</strong>, sehingga beberapa perlindungan pada input kata sandi bawaan hilang:</p>
+<ul>
+<li>Kata sandi terekspos di pohon aksesibilitas (accessibility tree). Pembaca layar mungkin membacakannya dengan suara, dan perangkat lunak lain yang memiliki akses ke pohon tersebut dapat membacanya.</li>
+<li>Jika server menjawab permintaan POST dari form langsung dengan sebuah halaman, Chrome menyimpan data yang dikirim, termasuk kata sandi, tanpa enkripsi di file sesi pada profil pengguna. Jawablah dengan pengalihan (seperti <code>303 See Other</code>), atau kirim form dengan <code>fetch</code>. Hal ini juga berlaku untuk 4.x.</li>
+<li>Jangan pernah menggunakan <code>method=&quot;get&quot;</code> untuk form yang berisi kata sandi.</li>
+<li>Keyboard seluler dan metode input mungkin mempelajari apa yang diketik, seperti pada input teks mana pun. Hal ini belum diverifikasi.</li>
+</ul>
+<p><strong>Setelah <code>form.reset()</code></strong>, kata sandi kosong hingga task berikutnya, jika input memiliki nilai default. Pengiriman dengan <code>form.requestSubmit()</code> tepat setelahnya akan mengirim nilai default, kecuali jika input bersifat <code>required</code>: dalam hal itu, validasi menghentikannya. <code>new FormData(form)</code> dan <code>form.submit()</code> tepat setelahnya berisi kata sandi kosong.</p>
+<p><strong>Ekstensi</strong> seperti pengelola kata sandi pihak ketiga mungkin tetap mengenali field tersebut.</p>
+<p><a id="migrating-from-4x"></a></p>
+<h2 id="migrasi-dari-4x">Migrasi dari 4.x</h2>
+<ul>
+<li>Di browser yang tidak berbasis Chromium, input kata sandi bawaan dipertahankan, begitu pula pengelola kata sandinya.</li>
+<li>Input kata sandi diganti dengan elemen baru. Ambil referensi setelah inisialisasi, dan periksa <a href="#limitations">keterbatasan</a>.</li>
+<li>Input berisi kata sandi yang sebenarnya, bukan tanda bintang. Kode yang membaca <code>input.value</code> akan mendapatkan kata sandi.</li>
+<li>Opsi <code>asterisk</code> tidak berpengaruh. Hapus opsi tersebut.</li>
+<li><code>fields</code> hanya berlaku untuk input yang termasuk dalam form, dan untuk semua input yang cocok dengan selektor, bukan hanya yang pertama.</li>
+<li>Browser mengirim form sendiri, bukan library yang memanggil <code>form.submit()</code>. Jika salah satu listener <code>submit</code> Anda memanggil <code>preventDefault()</code>, form tidak lagi dikirim. Event <code>submit</code> yang di-dispatch sendiri oleh kode Anda juga tidak mengirim form, gunakan <code>form.requestSubmit()</code>.</li>
+<li>Callback berjalan secara sinkron dan sebelum listener <code>submit</code> Anda sendiri. Jika callback melempar error, form tidak dikirim.</li>
+<li><code>destroy()</code> tidak lagi mengganti form dengan salinan dari sebelum inisialisasi. Form, input lainnya, nilainya, dan event listener Anda dibiarkan apa adanya.</li>
+<li>Atribut <code>data-orig-type</code> dan method internal <code>getState()</code> sudah tidak ada.</li>
+<li>Build CommonJS sekarang adalah <code>dist/disableautofill.cjs</code>, bukan <code>dist/disableautofill.cjs.js</code>. Hal ini hanya berpengaruh jika Anda merujuk file tersebut dengan path-nya.</li>
+</ul>
+<h2 id="contoh">Contoh</h2>
+<p>Misalkan Anda memiliki form seperti ini:</p>
+<pre dir="ltr"><code class="language-html">&lt;form id=&quot;testForm&quot; method=&quot;post&quot; action=&quot;/&quot;&gt;
+  &lt;div class=&quot;input-group&quot;&gt;
+    &lt;label&gt;Username&lt;/label&gt;
+    &lt;input type=&quot;text&quot; name=&quot;username&quot; /&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;input-group&quot;&gt;
+    &lt;label&gt;Password&lt;/label&gt;
+    &lt;input type=&quot;password&quot; name=&quot;password&quot; class=&quot;test-pass&quot; /&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;input-group&quot;&gt;
+    &lt;label&gt;Confirm password&lt;/label&gt;
+    &lt;input type=&quot;password&quot; name=&quot;confirm_password&quot; class=&quot;test-pass2&quot; /&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;button-section&quot;&gt;
+    &lt;button type=&quot;submit&quot;&gt;Submit&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/form&gt;
+</code></pre>
+<h3 id="di-browser">Di Browser</h3>
+<h4 id="umd">UMD</h4>
+<p>Sertakan file JavaScript dari paket UMD di dokumen HTML Anda menggunakan tag <code>&lt;script&gt;</code>.</p>
+<pre dir="ltr"><code class="language-html">&lt;script src=&quot;./dist/disableautofill.js&quot;&gt;&lt;/script&gt;
+</code></pre>
+<p>Kemudian, inisialisasi skrip di bagian <code>&lt;script&gt;</code> berikutnya.</p>
+<pre dir="ltr"><code class="language-javascript">const checkForm = (form) =&gt; {
+  if (
+    form.password.value === &#39;&#39; ||
+    form.confirm_password.value === &#39;&#39;
+  ) {
+    alert(&#39;Cannot leave Password field blank.&#39;);
+    form.password.focus();
+    return false;
+  }
+  if (form.username.value === &#39;&#39;) {
+    alert(&#39;Cannot leave User Id field blank.&#39;);
+    form.username.focus();
+    return false;
+  }
+  return true;
+};
+
+new Disableautofill(&#39;#testForm&#39;, {
+  &#39;fields&#39;: [
+    &#39;.test-pass&#39;,
+    &#39;.test-pass2&#39;
+  ],
+  &#39;callback&#39;: checkForm
+});
+</code></pre>
+<h4 id="es-module">ES module</h4>
+<p>Atau, Anda dapat menggunakan ES module.</p>
+<pre dir="ltr"><code class="language-html">&lt;script type=&quot;module&quot; src=&quot;./dist/disableautofill.es.js&quot;&gt;&lt;/script&gt;
+</code></pre>
+<p>Kemudian, inisialisasi skrip di bagian <code>&lt;script&gt;</code> selanjutnya. Karena module bersifat asinkron, Anda perlu menunggu DOM selesai dimuat sepenuhnya sebelum menginisialisasi skrip. Jika tidak, Anda mungkin menemui error <em>Disableautofill is undefined</em>.</p>
+<pre dir="ltr"><code class="language-javascript">window.addEventListener(&#39;DOMContentLoaded&#39;, () =&gt; {
+  new Disableautofill(&#39;#testForm&#39;, {
+    &#39;fields&#39;: [
+      &#39;.test-pass&#39;,
+      &#39;.test-pass2&#39;
+    ],
+    &#39;callback&#39;: checkForm
+  });
+});
+</code></pre>
+<p>Fungsi <code>checkForm</code> sama dengan yang ada pada contoh UMD.</p>
+<h3 id="dengan-bundler">Dengan Bundler</h3>
+<pre dir="ltr"><code class="language-javascript">import Disableautofill from &#39;disableautofill&#39;;
+
+new Disableautofill(&#39;#testForm&#39;, {
+  &#39;fields&#39;: [
+    &#39;.test-pass&#39;,
+    &#39;.test-pass2&#39;
+  ],
+  &#39;callback&#39;: checkForm
+});
+</code></pre>
+<h3 id="integrasi-dengan-react">Integrasi dengan React</h3>
+<pre dir="ltr"><code class="language-javascript">import React, { useEffect, useRef } from &#39;react&#39;;
+import Disableautofill from &#39;disableautofill&#39;;
+
+const LoginFormComponent = () =&gt; {
+  const formRef = useRef(null);
+  let mainInstance = null;
+
+  useEffect(() =&gt; {
+    if (formRef.current) {
+      mainInstance = new Disableautofill(formRef.current, {
+        fields: [&#39;.test-pass&#39;, &#39;.test-pass2&#39;],
+        callback: () =&gt; true
+      });
+    }
+
+    return () =&gt; {
+      if (mainInstance) {
+        mainInstance.destroy();
+      }
+    };
+  }, []);
+
+  return (
+    &lt;form ref={formRef}&gt;
+      &lt;div className=&quot;input-group&quot;&gt;
+        &lt;label&gt;Username&lt;/label&gt;
+        &lt;input type=&quot;text&quot; name=&quot;username&quot; /&gt;
+      &lt;/div&gt;
+      &lt;div className=&quot;input-group&quot;&gt;
+        &lt;label&gt;Password&lt;/label&gt;
+        &lt;input type=&quot;password&quot; name=&quot;password&quot; className=&quot;test-pass&quot; /&gt;
+      &lt;/div&gt;
+      &lt;div className=&quot;input-group&quot;&gt;
+        &lt;label&gt;Confirm password&lt;/label&gt;
+        &lt;input type=&quot;password&quot; name=&quot;confirm_password&quot; className=&quot;test-pass2&quot; /&gt;
+      &lt;/div&gt;
+      &lt;div className=&quot;button-section&quot;&gt;
+        &lt;button type=&quot;submit&quot;&gt;Submit&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/form&gt;
+  );
+};
+
+export default LoginFormComponent;
+</code></pre>
+<p>Cara ini berfungsi dengan React 18 dan 19, termasuk <code>StrictMode</code>. React tidak mengetahui adanya input baru, jadi ingatlah aturan berikut:</p>
+<ul>
+<li><strong>Jangan mengontrol input kata sandi dengan <code>value</code> dan <code>onChange</code>.</strong> <code>onChange</code> tidak dipanggil, dan render berikutnya mengembalikan input ke state lama. Biarkan input tidak terkontrol (uncontrolled), dan baca kata sandi dari <code>new FormData(form)</code> saat pengiriman atau dari ref (<code>ref.current.value</code>). Jika Anda memerlukan kata sandi saat pengetikan berlangsung, pasang listener pada form: <code>&lt;form onInput={(e) =&gt; e.target.matches(&#39;.test-pass&#39;) &amp;&amp; setPassword(e.target.value)}&gt;</code>. Prop event lain pada input kata sandi, seperti <code>onBlur</code>, juga tidak dipanggil.</li>
+<li><strong>Beri input kata sandi elemen pembungkus tersendiri</strong>, seperti <code>.input-group</code> di atas. Jika tidak, React akan melempar error saat menghapus input, atau saat menyisipkan elemen (seperti pesan kesalahan) tepat sebelumnya. Letakkan kondisinya pada pembungkus: <code>{visible &amp;&amp; &lt;div&gt;&lt;input type=&quot;password&quot; /&gt;&lt;/div&gt;}</code>.</li>
+<li>Prop seperti <code>className</code>, <code>style</code>, dan <code>disabled</code> diterapkan seperti biasa.</li>
+</ul>
+<p>Ini adalah contoh sederhana untuk React. Anda dapat memodifikasi kodenya sesuai kebutuhan.</p>
+<h3 id="integrasi-dengan-vue">Integrasi dengan Vue</h3>
+<pre dir="ltr"><code class="language-javascript">import { onMounted, onUnmounted, ref, createApp } from &#39;vue&#39;;
+import Disableautofill from &#39;disableautofill&#39;;
+
+const App = {
+  setup() {
+    const formRef = ref(null);
+    let mainInstance = null;
+
+    onMounted(() =&gt; {
+      if (formRef.value) {
+        mainInstance = new Disableautofill(formRef.value, {
+          fields: [&#39;.test-pass&#39;, &#39;.test-pass2&#39;],
+          callback: () =&gt; true
+        });
+      }
+    });
+
+    onUnmounted(() =&gt; {
+      if (mainInstance) {
+        mainInstance.destroy();
+      }
+    });
+
+    return { formRef };
+  },
+  template: `
+    &lt;form ref=&quot;formRef&quot;&gt;
+      &lt;div class=&quot;input-group&quot;&gt;
+        &lt;label for=&quot;username&quot;&gt;Username&lt;/label&gt;
+        &lt;input id=&quot;username&quot; type=&quot;text&quot; name=&quot;username&quot; /&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;input-group&quot;&gt;
+        &lt;label for=&quot;password&quot;&gt;Password&lt;/label&gt;
+        &lt;input id=&quot;password&quot; type=&quot;password&quot; name=&quot;password&quot; class=&quot;test-pass&quot; /&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;input-group&quot;&gt;
+        &lt;label for=&quot;confirmPassword&quot;&gt;Confirm Password&lt;/label&gt;
+        &lt;input id=&quot;confirmPassword&quot; type=&quot;password&quot; name=&quot;confirm_password&quot; class=&quot;test-pass2&quot; /&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;button-section&quot;&gt;
+        &lt;button type=&quot;submit&quot;&gt;Submit&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/form&gt;
+  `
+};
+</code></pre>
+<p>Cara ini berfungsi dengan Vue 3, termasuk <code>v-model</code>, <code>:class</code>, <code>:disabled</code>, dan event yang tercantum di bagian <a href="#limitations">keterbatasan</a>. Jangan letakkan <code>v-if</code> pada input kata sandi itu sendiri, karena Vue tidak dapat menghapus input baru. Letakkan pada elemen pembungkus sebagai gantinya.</p>
+<p>Ini adalah contoh sederhana untuk Vue 3. Anda dapat memodifikasi kodenya sesuai kebutuhan.</p>
+<hr>
+
+  </main>
+</div>
+
+<footer>
+  <p>disableautofill.js dirilis di bawah lisensi MIT.</p>
+</footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

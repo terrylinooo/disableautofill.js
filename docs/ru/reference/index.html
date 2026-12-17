@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="ru" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Документация disableautofill.js: параметры, методы и примеры</title>
+  <meta name="description" content="Как установить disableautofill.js, его параметры, методы и ограничения, с примерами для обычного HTML, React и Vue.">
+  <meta name="theme-color" content="#ffd02b">
+  <link rel="canonical" href="https://terrylinooo.github.io/disableautofill.js/ru/reference/">
+  <link rel="alternate" hreflang="en" href="https://terrylinooo.github.io/disableautofill.js/reference/">
+  <link rel="alternate" hreflang="zh-Hant-TW" href="https://terrylinooo.github.io/disableautofill.js/zh-tw/reference/">
+  <link rel="alternate" hreflang="zh-Hans-CN" href="https://terrylinooo.github.io/disableautofill.js/zh-cn/reference/">
+  <link rel="alternate" hreflang="ja" href="https://terrylinooo.github.io/disableautofill.js/ja/reference/">
+  <link rel="alternate" hreflang="ko" href="https://terrylinooo.github.io/disableautofill.js/ko/reference/">
+  <link rel="alternate" hreflang="fr" href="https://terrylinooo.github.io/disableautofill.js/fr/reference/">
+  <link rel="alternate" hreflang="de" href="https://terrylinooo.github.io/disableautofill.js/de/reference/">
+  <link rel="alternate" hreflang="es" href="https://terrylinooo.github.io/disableautofill.js/es/reference/">
+  <link rel="alternate" hreflang="pt" href="https://terrylinooo.github.io/disableautofill.js/pt/reference/">
+  <link rel="alternate" hreflang="it" href="https://terrylinooo.github.io/disableautofill.js/it/reference/">
+  <link rel="alternate" hreflang="ru" href="https://terrylinooo.github.io/disableautofill.js/ru/reference/">
+  <link rel="alternate" hreflang="tr" href="https://terrylinooo.github.io/disableautofill.js/tr/reference/">
+  <link rel="alternate" hreflang="ar" href="https://terrylinooo.github.io/disableautofill.js/ar/reference/">
+  <link rel="alternate" hreflang="vi" href="https://terrylinooo.github.io/disableautofill.js/vi/reference/">
+  <link rel="alternate" hreflang="id" href="https://terrylinooo.github.io/disableautofill.js/id/reference/">
+  <link rel="alternate" hreflang="x-default" href="https://terrylinooo.github.io/disableautofill.js/reference/">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Документация disableautofill.js: параметры, методы и примеры">
+  <meta property="og:description" content="Как установить disableautofill.js, его параметры, методы и ограничения, с примерами для обычного HTML, React и Vue.">
+  <meta property="og:url" content="https://terrylinooo.github.io/disableautofill.js/ru/reference/">
+  <link rel="preload" href="../../assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body class="reference">
+<a class="skip" href="#main">Перейти к содержанию</a>
+<header>
+  <a class="logo" dir="ltr" href="../">disableautofill.js</a>
+  <nav>
+    <a href="../#demo">Открыть демо</a>
+    <a href="https://github.com/terrylinooo/disableautofill.js">GitHub</a>
+    <details class="languages"><summary aria-label="Язык: Русский">Русский</summary><div><a href="../../reference/" lang="en" hreflang="en">English</a><a href="../../zh-tw/reference/" lang="zh-Hant-TW" hreflang="zh-Hant-TW">繁體中文</a><a href="../../zh-cn/reference/" lang="zh-Hans-CN" hreflang="zh-Hans-CN">简体中文</a><a href="../../ja/reference/" lang="ja" hreflang="ja">日本語</a><a href="../../ko/reference/" lang="ko" hreflang="ko">한국어</a><a href="../../fr/reference/" lang="fr" hreflang="fr">Français</a><a href="../../de/reference/" lang="de" hreflang="de">Deutsch</a><a href="../../es/reference/" lang="es" hreflang="es">Español</a><a href="../../pt/reference/" lang="pt" hreflang="pt">Português</a><a href="../../it/reference/" lang="it" hreflang="it">Italiano</a><a href="../../ru/reference/" lang="ru" hreflang="ru" aria-current="true">Русский</a><a href="../../tr/reference/" lang="tr" hreflang="tr">Türkçe</a><a href="../../ar/reference/" lang="ar" hreflang="ar">العربية</a><a href="../../vi/reference/" lang="vi" hreflang="vi">Tiếng Việt</a><a href="../../id/reference/" lang="id" hreflang="id">Bahasa Indonesia</a></div></details>
+  </nav>
+</header>
+
+<div class="manual">
+  <nav class="toc" aria-label="На этой странице">
+    <ul>
+      <li><a href="#принцип-работы">Принцип работы</a></li>
+      <li><a href="#установка">Установка</a></li>
+      <li><a href="#использование">Использование</a></li>
+      <li><a href="#переход-с-версии-4x">Переход с версии 4.x</a></li>
+      <li><a href="#примеры">Примеры</a></li>
+    </ul>
+  </nav>
+  <main id="main">
+    <h1>Документация</h1>
+<h2 id="принцип-работы">Принцип работы</h2>
+<p>Библиотека выполняет следующие действия:</p>
+<ul>
+<li>Заменяет каждое указанное в настройках поле <code>&lt;input type=&quot;password&quot;&gt;</code> новым полем <code>&lt;input type=&quot;text&quot;&gt;</code>. Менять <code>type</code> у существующего поля бесполезно: Chrome помнит, что раньше оно было полем пароля.</li>
+<li>Скрывает символы в новом поле с помощью CSS-свойства <code>-webkit-text-security: disc</code>. В поле хранится настоящий пароль, поэтому ввод, вставку, отмену действий и работу методов ввода обеспечивает сам браузер.</li>
+<li>Добавляет атрибут <code>autocomplete=&quot;off&quot;</code> форме и новым полям.</li>
+<li>Задаёт новым полям случайное значение атрибута <code>name</code>, чтобы Google Chrome не запоминал введённые данные. В отправляемых данных восстанавливаются настоящие имена.</li>
+</ul>
+<p>Всё это происходит только в браузерах на основе Chromium, таких как Chrome, Edge и Chrome для Android. В остальных браузерах, включая Firefox, Safari и все браузеры на iOS, нативные поля пароля остаются без изменений, как и поведение менеджеров паролей. Текстовое поле с маской безопасно не везде: Firefox показывает выделенный пароль в контекстном меню. Колбэк, <code>init()</code> и <code>destroy()</code> работают во всех браузерах.</p>
+<p>Исходный код состоит из следующих частей:</p>
+<ul>
+<li><code>Main</code>: точка входа, отвечает за инициализацию и уничтожение остальных компонентов.</li>
+<li><code>PasswordField</code>: заменяет поле пароля и возвращает его на место.</li>
+<li><code>listen</code>: восстанавливает имена при отправке формы и вызывает колбэк.</li>
+<li><code>EventAdapter</code>: управляет добавлением и удалением событий DOM.</li>
+</ul>
+<h2 id="установка">Установка</h2>
+<h4 id="npm">NPM</h4>
+<pre dir="ltr"><code class="language-bash">npm install disableautofill
+</code></pre>
+<p>или скачайте последний релиз.</p>
+<h2 id="использование">Использование</h2>
+<pre dir="ltr"><code class="language-javascript">new Disableautofill(form, options);
+</code></pre>
+<ul>
+<li><code>form</code> CSS-селектор или элемент DOM.</li>
+<li><code>options</code> Параметры.</li>
+</ul>
+<h3 id="параметры">Параметры</h3>
+<div class="table"><table>
+<thead>
+<tr>
+<th>параметр</th>
+<th>по умолчанию</th>
+<th>тип</th>
+<th>примечание</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>fields</td>
+<td>[]</td>
+<td>array</td>
+<td>CSS-селекторы полей пароля в форме. Например: <code>[&#39;.newpass&#39;, &#39;#newpass2&#39;]</code>. Заменяются все подходящие поля формы с <code>type=&quot;password&quot;</code>, всё остальное игнорируется.</td>
+</tr>
+<tr>
+<td>callback</td>
+<td>null</td>
+<td>function</td>
+<td>Для проверки полей формы или любых других ваших действий. Получает форму с настоящими именами и значениями. Верните <code>false</code>, чтобы остановить отправку.</td>
+</tr>
+<tr>
+<td>asterisk</td>
+<td></td>
+<td>string</td>
+<td><strong>Устарел.</strong> Начиная с версии 5.0 ни на что не влияет, только выводит предупреждение в консоль. Маску отображает браузер.</td>
+</tr>
+</tbody></table>
+</div>
+<h3 id="отправка-формы">Отправка формы</h3>
+<ul>
+<li>Форму отправляет браузер, поэтому встроенная проверка ограничений, <code>name</code> и <code>value</code> нажатой кнопки, а также <code>event.preventDefault()</code> в ваших собственных обработчиках <code>submit</code> работают как обычно.</li>
+<li>Колбэк выполняется раньше ваших собственных обработчиков <code>submit</code>. Они сработают, даже если он вернёт <code>false</code>, поэтому проверяйте <code>event.defaultPrevented</code>, если отправляете форму с помощью JavaScript.</li>
+<li><code>new FormData(form)</code> всегда содержит настоящие имена. У самих полей, например <code>form.password</code>, настоящие имена доступны в обработчиках <code>submit</code> на самой форме или в обработчиках на её предках, срабатывающих на фазе всплытия. Обработчики фазы перехвата на <code>document</code> или <code>window</code> выполняются до восстановления имён.</li>
+<li><code>form.submit()</code> отправляет настоящие данные, но не вызывает колбэк. Используйте вместо него <code>form.requestSubmit()</code>.</li>
+</ul>
+<h3 id="публичные-методы">Публичные методы</h3>
+<h4 id="destroy"><code>destroy()</code></h4>
+<p>Удаляет обработчики событий библиотеки и возвращает исходные поля пароля с их текущими значениями. После этого Chrome снова считает их полями пароля.</p>
+<h4 id="init"><code>init()</code></h4>
+<p>Этот метод вызывается по умолчанию при инициализации скрипта. Его можно вызвать, чтобы повторно инициализировать скрипт после метода <code>destroy()</code> или заменить поля пароля, добавленные в форму позже.</p>
+<p><a id="limitations"></a></p>
+<h3 id="ограничения">Ограничения</h3>
+<p><strong>Запускайте скрипт как можно раньше.</strong> До этого момента на странице находится настоящее поле пароля. Chrome мог уже подставить имя пользователя, и это не отменяется.</p>
+<p><strong>Поле пароля становится другим элементом.</strong> Новое поле перенимает атрибуты (кроме <code>type</code>, <code>name</code>, <code>value</code> и <code>list</code>), текущее значение, фокус и выделение. Если ваш код получил ссылку на исходное поле раньше, продолжает работать следующее:</p>
+<ul>
+<li>Чтение и запись его <code>value</code>.</li>
+<li>Изменение его атрибутов, таких как <code>disabled</code>, <code>class</code> и <code>style</code>, кроме <code>type</code>, <code>value</code> и <code>list</code>.</li>
+<li>Его обработчики <code>focus</code>, <code>blur</code>, <code>keydown</code>, <code>keypress</code>, <code>keyup</code>, <code>input</code> и <code>change</code>. Они получают копию события.</li>
+</ul>
+<p>Всё остальное не работает, например <code>focus()</code>, <code>select()</code>, <code>setCustomValidity()</code> или обработчики <code>paste</code>. После инициализации найдите элемент заново. Селекторы вида <code>input[type=password]</code> не соответствуют новому полю. Атрибуты, изменённые вами у нового поля, <code>destroy()</code> не переносит на исходное.</p>
+<p><strong>Кнопку «Показать пароль»</strong> нельзя реализовать сменой <code>type</code>, потому что маска остаётся. Библиотека такую кнопку не предоставляет.</p>
+<p><strong>Копирование, вырезание и перетаскивание</strong> пароля из поля заблокированы, как и в нативных полях пароля. В контекстном меню Chrome видны только символы маски. В Linux Chrome помещает выделенный текст в первичное выделение (вставка средней кнопкой мыши), но так он поступает и с нативными полями пароля.</p>
+<p><strong>Браузер считает пароль обычным текстом</strong>, поэтому часть защиты нативных полей пароля теряется:</p>
+<ul>
+<li>Пароль доступен в дереве специальных возможностей. Программы экранного доступа могут озвучить его, а другие программы с доступом к этому дереву могут его прочитать.</li>
+<li>Если сервер отвечает на POST-запрос формы непосредственно страницей, Chrome сохраняет отправленные данные, включая пароль, в незашифрованном виде в файлах сеанса профиля пользователя. Отвечайте перенаправлением (например, <code>303 See Other</code>) или отправляйте форму через <code>fetch</code>. Это относится и к версии 4.x.</li>
+<li>Никогда не используйте <code>method=&quot;get&quot;</code> для формы с паролем.</li>
+<li>Мобильные клавиатуры и методы ввода могут запоминать набранное, как и в любом текстовом поле. Это не проверялось.</li>
+</ul>
+<p><strong>После <code>form.reset()</code></strong> пароль остаётся пустым до следующей задачи цикла событий, если у поля есть значение по умолчанию. Если сразу после этого отправить форму через <code>form.requestSubmit()</code>, уйдёт значение по умолчанию, кроме случая, когда поле помечено как <code>required</code>: тогда отправку остановит проверка. <code>new FormData(form)</code> и <code>form.submit()</code> сразу после сброса содержат пустой пароль.</p>
+<p><strong>Расширения</strong>, например сторонние менеджеры паролей, всё равно могут распознать поле.</p>
+<p><a id="migrating-from-4x"></a></p>
+<h2 id="переход-с-версии-4x">Переход с версии 4.x</h2>
+<ul>
+<li>В браузерах не на основе Chromium сохраняются нативные поля пароля, а вместе с ними и менеджеры паролей.</li>
+<li>Поля пароля заменяются новыми элементами. Получайте ссылки на них после инициализации и ознакомьтесь с <a href="#limitations">ограничениями</a>.</li>
+<li>Поля содержат настоящий пароль, а не звёздочки. Код, который читает <code>input.value</code>, получает пароль.</li>
+<li>Параметр <code>asterisk</code> ни на что не влияет. Удалите его.</li>
+<li><code>fields</code> применяется только к полям, принадлежащим форме, причём ко всем, которые соответствуют селектору, а не только к первому.</li>
+<li>Форму отправляет сам браузер, а не библиотека вызовом <code>form.submit()</code>. Если один из ваших обработчиков <code>submit</code> вызывает <code>preventDefault()</code>, форма больше не отправляется. Событие <code>submit</code>, которое ваш код генерирует самостоятельно, тоже не отправляет форму, используйте <code>form.requestSubmit()</code>.</li>
+<li>Колбэк выполняется синхронно и раньше ваших собственных обработчиков <code>submit</code>. Если он выбрасывает ошибку, форма не отправляется.</li>
+<li><code>destroy()</code> больше не заменяет форму копией, сделанной до инициализации. Сама форма, остальные её поля, их значения и ваши обработчики событий остаются нетронутыми.</li>
+<li>Атрибут <code>data-orig-type</code> и внутренний метод <code>getState()</code> удалены.</li>
+<li>Сборка CommonJS теперь находится в <code>dist/disableautofill.cjs</code>, а не в <code>dist/disableautofill.cjs.js</code>. Это важно, только если вы обращаетесь к файлу по его пути.</li>
+</ul>
+<h2 id="примеры">Примеры</h2>
+<p>Допустим, у вас есть такая форма:</p>
+<pre dir="ltr"><code class="language-html">&lt;form id=&quot;testForm&quot; method=&quot;post&quot; action=&quot;/&quot;&gt;
+  &lt;div class=&quot;input-group&quot;&gt;
+    &lt;label&gt;Username&lt;/label&gt;
+    &lt;input type=&quot;text&quot; name=&quot;username&quot; /&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;input-group&quot;&gt;
+    &lt;label&gt;Password&lt;/label&gt;
+    &lt;input type=&quot;password&quot; name=&quot;password&quot; class=&quot;test-pass&quot; /&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;input-group&quot;&gt;
+    &lt;label&gt;Confirm password&lt;/label&gt;
+    &lt;input type=&quot;password&quot; name=&quot;confirm_password&quot; class=&quot;test-pass2&quot; /&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;button-section&quot;&gt;
+    &lt;button type=&quot;submit&quot;&gt;Submit&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/form&gt;
+</code></pre>
+<h3 id="в-браузере">В браузере</h3>
+<h4 id="umd">UMD</h4>
+<p>Подключите JavaScript-файл пакета UMD к HTML-документу с помощью тега <code>&lt;script&gt;</code>.</p>
+<pre dir="ltr"><code class="language-html">&lt;script src=&quot;./dist/disableautofill.js&quot;&gt;&lt;/script&gt;
+</code></pre>
+<p>Затем инициализируйте скрипт в следующем блоке <code>&lt;script&gt;</code>.</p>
+<pre dir="ltr"><code class="language-javascript">const checkForm = (form) =&gt; {
+  if (
+    form.password.value === &#39;&#39; ||
+    form.confirm_password.value === &#39;&#39;
+  ) {
+    alert(&#39;Cannot leave Password field blank.&#39;);
+    form.password.focus();
+    return false;
+  }
+  if (form.username.value === &#39;&#39;) {
+    alert(&#39;Cannot leave User Id field blank.&#39;);
+    form.username.focus();
+    return false;
+  }
+  return true;
+};
+
+new Disableautofill(&#39;#testForm&#39;, {
+  &#39;fields&#39;: [
+    &#39;.test-pass&#39;,
+    &#39;.test-pass2&#39;
+  ],
+  &#39;callback&#39;: checkForm
+});
+</code></pre>
+<h4 id="es-модуль">ES-модуль</h4>
+<p>Также можно использовать ES-модуль.</p>
+<pre dir="ltr"><code class="language-html">&lt;script type=&quot;module&quot; src=&quot;./dist/disableautofill.es.js&quot;&gt;&lt;/script&gt;
+</code></pre>
+<p>Затем инициализируйте скрипт в следующем блоке <code>&lt;script&gt;</code>. Поскольку модуль загружается асинхронно, перед инициализацией скрипта необходимо дождаться полной загрузки DOM. Иначе может возникнуть ошибка <em>Disableautofill is undefined</em>.</p>
+<pre dir="ltr"><code class="language-javascript">window.addEventListener(&#39;DOMContentLoaded&#39;, () =&gt; {
+  new Disableautofill(&#39;#testForm&#39;, {
+    &#39;fields&#39;: [
+      &#39;.test-pass&#39;,
+      &#39;.test-pass2&#39;
+    ],
+    &#39;callback&#39;: checkForm
+  });
+});
+</code></pre>
+<p>Функция <code>checkForm</code> такая же, как в примере с UMD.</p>
+<h3 id="со-сборщиком">Со сборщиком</h3>
+<pre dir="ltr"><code class="language-javascript">import Disableautofill from &#39;disableautofill&#39;;
+
+new Disableautofill(&#39;#testForm&#39;, {
+  &#39;fields&#39;: [
+    &#39;.test-pass&#39;,
+    &#39;.test-pass2&#39;
+  ],
+  &#39;callback&#39;: checkForm
+});
+</code></pre>
+<h3 id="интеграция-с-react">Интеграция с React</h3>
+<pre dir="ltr"><code class="language-javascript">import React, { useEffect, useRef } from &#39;react&#39;;
+import Disableautofill from &#39;disableautofill&#39;;
+
+const LoginFormComponent = () =&gt; {
+  const formRef = useRef(null);
+  let mainInstance = null;
+
+  useEffect(() =&gt; {
+    if (formRef.current) {
+      mainInstance = new Disableautofill(formRef.current, {
+        fields: [&#39;.test-pass&#39;, &#39;.test-pass2&#39;],
+        callback: () =&gt; true
+      });
+    }
+
+    return () =&gt; {
+      if (mainInstance) {
+        mainInstance.destroy();
+      }
+    };
+  }, []);
+
+  return (
+    &lt;form ref={formRef}&gt;
+      &lt;div className=&quot;input-group&quot;&gt;
+        &lt;label&gt;Username&lt;/label&gt;
+        &lt;input type=&quot;text&quot; name=&quot;username&quot; /&gt;
+      &lt;/div&gt;
+      &lt;div className=&quot;input-group&quot;&gt;
+        &lt;label&gt;Password&lt;/label&gt;
+        &lt;input type=&quot;password&quot; name=&quot;password&quot; className=&quot;test-pass&quot; /&gt;
+      &lt;/div&gt;
+      &lt;div className=&quot;input-group&quot;&gt;
+        &lt;label&gt;Confirm password&lt;/label&gt;
+        &lt;input type=&quot;password&quot; name=&quot;confirm_password&quot; className=&quot;test-pass2&quot; /&gt;
+      &lt;/div&gt;
+      &lt;div className=&quot;button-section&quot;&gt;
+        &lt;button type=&quot;submit&quot;&gt;Submit&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/form&gt;
+  );
+};
+
+export default LoginFormComponent;
+</code></pre>
+<p>Это работает с React 18 и 19, в том числе со <code>StrictMode</code>. React не знает о новом поле, поэтому соблюдайте следующие правила:</p>
+<ul>
+<li><strong>Не управляйте полем пароля через <code>value</code> и <code>onChange</code>.</strong> <code>onChange</code> не вызывается, а следующий рендер возвращает поле в старое состояние. Оставьте поле неуправляемым и читайте пароль из <code>new FormData(form)</code> при отправке или через ref (<code>ref.current.value</code>). Если пароль нужен во время ввода, слушайте событие на форме: <code>&lt;form onInput={(e) =&gt; e.target.matches(&#39;.test-pass&#39;) &amp;&amp; setPassword(e.target.value)}&gt;</code>. Другие пропсы событий поля пароля, например <code>onBlur</code>, тоже не вызываются.</li>
+<li><strong>Поместите поле пароля в отдельный элемент-обёртку</strong>, как <code>.input-group</code> выше. Иначе React выбросит ошибку при удалении поля или при вставке элемента (например, сообщения об ошибке) непосредственно перед ним. Условие указывайте на обёртке: <code>{visible &amp;&amp; &lt;div&gt;&lt;input type=&quot;password&quot; /&gt;&lt;/div&gt;}</code>.</li>
+<li>Такие пропсы, как <code>className</code>, <code>style</code> и <code>disabled</code>, применяются как обычно.</li>
+</ul>
+<p>Это простой пример для React. Вы можете изменить код под свои задачи.</p>
+<h3 id="интеграция-с-vue">Интеграция с Vue</h3>
+<pre dir="ltr"><code class="language-javascript">import { onMounted, onUnmounted, ref, createApp } from &#39;vue&#39;;
+import Disableautofill from &#39;disableautofill&#39;;
+
+const App = {
+  setup() {
+    const formRef = ref(null);
+    let mainInstance = null;
+
+    onMounted(() =&gt; {
+      if (formRef.value) {
+        mainInstance = new Disableautofill(formRef.value, {
+          fields: [&#39;.test-pass&#39;, &#39;.test-pass2&#39;],
+          callback: () =&gt; true
+        });
+      }
+    });
+
+    onUnmounted(() =&gt; {
+      if (mainInstance) {
+        mainInstance.destroy();
+      }
+    });
+
+    return { formRef };
+  },
+  template: `
+    &lt;form ref=&quot;formRef&quot;&gt;
+      &lt;div class=&quot;input-group&quot;&gt;
+        &lt;label for=&quot;username&quot;&gt;Username&lt;/label&gt;
+        &lt;input id=&quot;username&quot; type=&quot;text&quot; name=&quot;username&quot; /&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;input-group&quot;&gt;
+        &lt;label for=&quot;password&quot;&gt;Password&lt;/label&gt;
+        &lt;input id=&quot;password&quot; type=&quot;password&quot; name=&quot;password&quot; class=&quot;test-pass&quot; /&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;input-group&quot;&gt;
+        &lt;label for=&quot;confirmPassword&quot;&gt;Confirm Password&lt;/label&gt;
+        &lt;input id=&quot;confirmPassword&quot; type=&quot;password&quot; name=&quot;confirm_password&quot; class=&quot;test-pass2&quot; /&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;button-section&quot;&gt;
+        &lt;button type=&quot;submit&quot;&gt;Submit&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/form&gt;
+  `
+};
+</code></pre>
+<p>Это работает с Vue 3, включая <code>v-model</code>, <code>:class</code>, <code>:disabled</code> и события, перечисленные в <a href="#limitations">ограничениях</a>. Не указывайте <code>v-if</code> на самом поле пароля, потому что Vue не сможет удалить новое поле. Укажите его на элементе-обёртке.</p>
+<p>Это простой пример для Vue 3. Вы можете изменить код под свои задачи.</p>
+<hr>
+
+  </main>
+</div>
+
+<footer>
+  <p>disableautofill.js распространяется по лицензии MIT.</p>
+</footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

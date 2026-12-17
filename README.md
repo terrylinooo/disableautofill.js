@@ -6,6 +6,8 @@
 
 English | [繁體中文](readmes/README.zh-tw.md) | [简体中文](readmes/README.zh-cn.md) | [日本語](readmes/README.ja.md) | [한국어](readmes/README.ko.md) | [Français](readmes/README.fr.md) | [Deutsch](readmes/README.de.md) | [Español](readmes/README.es.md) | [Português](readmes/README.pt.md) | [Italiano](readmes/README.it.md) | [Русский](readmes/README.ru.md) | [Türkçe](readmes/README.tr.md) | [العربية](readmes/README.ar.md) | [Tiếng Việt](readmes/README.vi.md) | [Bahasa Indonesia](readmes/README.id.md)
 
+**[Try the demo](https://terrylinooo.github.io/disableautofill.js/#demo)** | **[Docs](https://terrylinooo.github.io/disableautofill.js/reference/)**
+
 The easiest solution for disabling Google Chrome auto-fill, auto-complete functions.
 
 Version 5 is a breaking release, see [Migrating from 4.x](#migrating-from-4x).

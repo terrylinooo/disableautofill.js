@@ -6,6 +6,8 @@
 
 [English](../README.md) | [繁體中文](README.zh-tw.md) | [简体中文](README.zh-cn.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | [Español](README.es.md) | [Português](README.pt.md) | [Italiano](README.it.md) | [Русский](README.ru.md) | [Türkçe](README.tr.md) | العربية | [Tiếng Việt](README.vi.md) | [Bahasa Indonesia](README.id.md)
 
+**[جرّب العرض](https://terrylinooo.github.io/disableautofill.js/ar/#demo)** | **[التوثيق](https://terrylinooo.github.io/disableautofill.js/ar/reference/)**
+
 الحل الأسهل لتعطيل ميزتي الملء التلقائي والإكمال التلقائي في Google Chrome.
 
 يتضمن الإصدار 5 تغييرات غير متوافقة مع الإصدارات السابقة، راجع [الترقية من 4.x](#migrating-from-4x).

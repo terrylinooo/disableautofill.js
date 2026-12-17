@@ -28,6 +28,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc && vite build",
+    "docs": "npm run build && node scripts/site/build.js",
     "preview": "vite preview",
     "test": "vitest",
     "lint": "eslint . --ext .js,.ts",
@@ -54,7 +55,7 @@
   "bugs": {
     "url": "https://github.com/terrylinooo/disableautofill.js/issues"
   },
-  "homepage": "https://github.com/terrylinooo/disableautofill.js",
+  "homepage": "https://terrylinooo.github.io/disableautofill.js/",
   "devDependencies": {
     "@testing-library/jest-dom": "^6.1.4",
     "@types/graceful-fs": "^4.1.9",
@@ -67,6 +68,7 @@
     "eslint-plugin-import": "^2.26.0",
     "eslint-plugin-prettier": "^5.0.1",
     "jsdom": "^22.1.0",
+    "marked": "^12.0.2",
     "prettier": "^3.1.0",
     "typescript": "^5.3.2",
     "vite": "^5.0.2",

@@ -6,6 +6,8 @@
 
 [English](../README.md) | [繁體中文](README.zh-tw.md) | [简体中文](README.zh-cn.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | Français | [Deutsch](README.de.md) | [Español](README.es.md) | [Português](README.pt.md) | [Italiano](README.it.md) | [Русский](README.ru.md) | [Türkçe](README.tr.md) | [العربية](README.ar.md) | [Tiếng Việt](README.vi.md) | [Bahasa Indonesia](README.id.md)
 
+**[Essayer la démo](https://terrylinooo.github.io/disableautofill.js/fr/#demo)** | **[Documentation](https://terrylinooo.github.io/disableautofill.js/fr/reference/)**
+
 La solution la plus simple pour désactiver le remplissage automatique et la saisie semi-automatique de Google Chrome.
 
 La version 5 introduit des changements incompatibles, voir [Migrer depuis la version 4.x](#migrating-from-4x).

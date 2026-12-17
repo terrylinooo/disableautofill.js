@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>توثيق disableautofill.js: الخيارات والدوال والأمثلة</title>
+  <meta name="description" content="طريقة تثبيت disableautofill.js وخياراتها ودوالها وقيودها، مع أمثلة لـ HTML العادي وReact وVue.">
+  <meta name="theme-color" content="#ffd02b">
+  <link rel="canonical" href="https://terrylinooo.github.io/disableautofill.js/ar/reference/">
+  <link rel="alternate" hreflang="en" href="https://terrylinooo.github.io/disableautofill.js/reference/">
+  <link rel="alternate" hreflang="zh-Hant-TW" href="https://terrylinooo.github.io/disableautofill.js/zh-tw/reference/">
+  <link rel="alternate" hreflang="zh-Hans-CN" href="https://terrylinooo.github.io/disableautofill.js/zh-cn/reference/">
+  <link rel="alternate" hreflang="ja" href="https://terrylinooo.github.io/disableautofill.js/ja/reference/">
+  <link rel="alternate" hreflang="ko" href="https://terrylinooo.github.io/disableautofill.js/ko/reference/">
+  <link rel="alternate" hreflang="fr" href="https://terrylinooo.github.io/disableautofill.js/fr/reference/">
+  <link rel="alternate" hreflang="de" href="https://terrylinooo.github.io/disableautofill.js/de/reference/">
+  <link rel="alternate" hreflang="es" href="https://terrylinooo.github.io/disableautofill.js/es/reference/">
+  <link rel="alternate" hreflang="pt" href="https://terrylinooo.github.io/disableautofill.js/pt/reference/">
+  <link rel="alternate" hreflang="it" href="https://terrylinooo.github.io/disableautofill.js/it/reference/">
+  <link rel="alternate" hreflang="ru" href="https://terrylinooo.github.io/disableautofill.js/ru/reference/">
+  <link rel="alternate" hreflang="tr" href="https://terrylinooo.github.io/disableautofill.js/tr/reference/">
+  <link rel="alternate" hreflang="ar" href="https://terrylinooo.github.io/disableautofill.js/ar/reference/">
+  <link rel="alternate" hreflang="vi" href="https://terrylinooo.github.io/disableautofill.js/vi/reference/">
+  <link rel="alternate" hreflang="id" href="https://terrylinooo.github.io/disableautofill.js/id/reference/">
+  <link rel="alternate" hreflang="x-default" href="https://terrylinooo.github.io/disableautofill.js/reference/">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="توثيق disableautofill.js: الخيارات والدوال والأمثلة">
+  <meta property="og:description" content="طريقة تثبيت disableautofill.js وخياراتها ودوالها وقيودها، مع أمثلة لـ HTML العادي وReact وVue.">
+  <meta property="og:url" content="https://terrylinooo.github.io/disableautofill.js/ar/reference/">
+  <link rel="preload" href="../../assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body class="reference">
+<a class="skip" href="#main">انتقل إلى المحتوى</a>
+<header>
+  <a class="logo" dir="ltr" href="../">disableautofill.js</a>
+  <nav>
+    <a href="../#demo">جرّب العرض</a>
+    <a href="https://github.com/terrylinooo/disableautofill.js">GitHub</a>
+    <details class="languages"><summary aria-label="اللغة: العربية">العربية</summary><div><a href="../../reference/" lang="en" hreflang="en">English</a><a href="../../zh-tw/reference/" lang="zh-Hant-TW" hreflang="zh-Hant-TW">繁體中文</a><a href="../../zh-cn/reference/" lang="zh-Hans-CN" hreflang="zh-Hans-CN">简体中文</a><a href="../../ja/reference/" lang="ja" hreflang="ja">日本語</a><a href="../../ko/reference/" lang="ko" hreflang="ko">한국어</a><a href="../../fr/reference/" lang="fr" hreflang="fr">Français</a><a href="../../de/reference/" lang="de" hreflang="de">Deutsch</a><a href="../../es/reference/" lang="es" hreflang="es">Español</a><a href="../../pt/reference/" lang="pt" hreflang="pt">Português</a><a href="../../it/reference/" lang="it" hreflang="it">Italiano</a><a href="../../ru/reference/" lang="ru" hreflang="ru">Русский</a><a href="../../tr/reference/" lang="tr" hreflang="tr">Türkçe</a><a href="../../ar/reference/" lang="ar" hreflang="ar" aria-current="true">العربية</a><a href="../../vi/reference/" lang="vi" hreflang="vi">Tiếng Việt</a><a href="../../id/reference/" lang="id" hreflang="id">Bahasa Indonesia</a></div></details>
+  </nav>
+</header>
+
+<div class="manual">
+  <nav class="toc" aria-label="في هذه الصفحة">
+    <ul>
+      <li><a href="#آلية-العمل">آلية العمل</a></li>
+      <li><a href="#التثبيت">التثبيت</a></li>
+      <li><a href="#الاستخدام">الاستخدام</a></li>
+      <li><a href="#الترقية-من-4x">الترقية من 4.x</a></li>
+      <li><a href="#أمثلة">أمثلة</a></li>
+    </ul>
+  </nav>
+  <main id="main">
+    <h1>التوثيق</h1>
+<h2 id="آلية-العمل">آلية العمل</h2>
+<p>تنفّذ هذه المكتبة الخطوات التالية:</p>
+<ul>
+<li>استبدال كل عنصر <code>&lt;input type=&quot;password&quot;&gt;</code> محدد في الإعدادات بعنصر <code>&lt;input type=&quot;text&quot;&gt;</code> جديد. لا يفيد تغيير <code>type</code> للحقل الموجود، لأن Chrome يتذكر أنه كان حقل كلمة مرور.</li>
+<li>إخفاء أحرف الحقل الجديد بخاصية CSS التالية: <code>-webkit-text-security: disc</code>. يحتوي الحقل على كلمة المرور الحقيقية، ولذلك يتولى المتصفح التعامل مع الكتابة واللصق والتراجع وأساليب الإدخال.</li>
+<li>إضافة السمة <code>autocomplete=&quot;off&quot;</code> إلى النموذج والحقول الجديدة.</li>
+<li>تعيين قيم عشوائية للسمة <code>name</code> في الحقول الجديدة لمنع Google Chrome من تذكر ما تُدخله. وتُستعاد الأسماء الحقيقية في البيانات المرسلة.</li>
+</ul>
+<p>لا يحدث ذلك إلا في المتصفحات المبنية على Chromium، مثل Chrome وEdge وChrome لنظام Android. أما في المتصفحات الأخرى، بما فيها Firefox وSafari وجميع المتصفحات على iOS، فتبقى حقول كلمات المرور المدمجة في المتصفح كما هي، وكذلك سلوك مديري كلمات المرور فيها. حقل النص المقنَّع ليس آمنًا في كل مكان: إذ يعرض Firefox كلمة المرور المحددة في قائمة السياق. تعمل دالة رد النداء (callback) و<code>init()</code> و<code>destroy()</code> في جميع المتصفحات.</p>
+<p>يتكون الكود المصدري من الأجزاء التالية:</p>
+<ul>
+<li>المكوّن <code>Main</code>: نقطة الدخول، ويتولى تهيئة المكونات الأخرى وإزالتها.</li>
+<li>المكوّن <code>PasswordField</code>: يستبدل حقل كلمة المرور، ثم يعيده إلى مكانه.</li>
+<li>المكوّن <code>listen</code>: يستعيد الأسماء عند إرسال النموذج، ويشغّل دالة رد النداء.</li>
+<li>المكوّن <code>EventAdapter</code>: يدير إضافة أحداث DOM وإزالتها.</li>
+</ul>
+<h2 id="التثبيت">التثبيت</h2>
+<h4 id="npm">NPM</h4>
+<pre dir="ltr"><code class="language-bash">npm install disableautofill
+</code></pre>
+<p>أو نزّل أحدث إصدار.</p>
+<h2 id="الاستخدام">الاستخدام</h2>
+<pre dir="ltr"><code class="language-javascript">new Disableautofill(form, options);
+</code></pre>
+<ul>
+<li>المعامل <code>form</code>: محدِّد CSS أو عنصر DOM.</li>
+<li>المعامل <code>options</code>: الخيارات.</li>
+</ul>
+<h3 id="الخيارات">الخيارات</h3>
+<div class="table"><table>
+<thead>
+<tr>
+<th>الخيار</th>
+<th>القيمة الافتراضية</th>
+<th>النوع</th>
+<th>ملاحظات</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>fields</td>
+<td>[]</td>
+<td>array</td>
+<td>محدِّدات CSS لحقول كلمات المرور في النموذج. مثال: <code>[&#39;.newpass&#39;, &#39;#newpass2&#39;]</code>. تُستبدل جميع حقول <code>type=&quot;password&quot;</code> المطابقة في النموذج، ويُتجاهل كل ما عداها.</td>
+</tr>
+<tr>
+<td>callback</td>
+<td>null</td>
+<td>function</td>
+<td>للتحقق من صحة حقول النموذج أو تنفيذ أي إجراء آخر تريده. تتلقى الدالة النموذج بالأسماء والقيم الحقيقية. أعِد <code>false</code> لإيقاف الإرسال.</td>
+</tr>
+<tr>
+<td>asterisk</td>
+<td></td>
+<td>string</td>
+<td><strong>مهمَل (deprecated).</strong> ليس له أي تأثير منذ الإصدار 5.0، باستثناء تحذير في وحدة التحكم. المتصفح هو الذي يرسم القناع.</td>
+</tr>
+</tbody></table>
+</div>
+<h3 id="إرسال-النموذج">إرسال النموذج</h3>
+<ul>
+<li>يتولى المتصفح إرسال النموذج، ولذلك يعمل كل من التحقق من القيود (constraint validation) وقيمتي <code>name</code> و<code>value</code> للزر الذي نُقر عليه و<code>event.preventDefault()</code> في مستمعي <code>submit</code> الخاصين بك كالمعتاد.</li>
+<li>تعمل دالة رد النداء قبل مستمعي <code>submit</code> الخاصين بك. ويعمل هؤلاء المستمعون حتى إذا أعادت الدالة <code>false</code>، لذا تحقق من <code>event.defaultPrevented</code> إذا كنت ترسل النموذج باستخدام JavaScript.</li>
+<li>يحتوي <code>new FormData(form)</code> دائمًا على الأسماء الحقيقية. أما الحقول نفسها، مثل <code>form.password</code>، فتحمل أسماءها الحقيقية في مستمعي <code>submit</code> على النموذج نفسه، أو في مستمعي مرحلة الصعود (bubbling) على العناصر الأعلى منه. ويعمل مستمعو مرحلة الالتقاط (capturing) على <code>document</code> أو <code>window</code> قبل استعادة الأسماء.</li>
+<li>يرسل <code>form.submit()</code> البيانات الحقيقية، لكنه لا يشغّل دالة رد النداء. استخدم <code>form.requestSubmit()</code> بدلًا منه.</li>
+</ul>
+<h3 id="الدوال-العامة">الدوال العامة</h3>
+<h4 id="destroy"><code>destroy()</code></h4>
+<p>تزيل مستمعي الأحداث الخاصين بالمكتبة وتعيد حقول كلمات المرور الأصلية إلى أماكنها بقيمها الحالية. ومنذ ذلك الحين، يعاملها Chrome مجددًا على أنها حقول كلمات مرور.</p>
+<h4 id="init"><code>init()</code></h4>
+<p>تُستدعى هذه الدالة افتراضيًا عند تهيئة السكربت. ويمكنك استدعاؤها لإعادة تهيئة السكربت بعد استدعاء الدالة <code>destroy()</code>، أو لاستبدال حقول كلمات المرور التي أُضيفت إلى النموذج لاحقًا.</p>
+<p><a id="limitations"></a></p>
+<h3 id="القيود">القيود</h3>
+<p><strong>شغّل السكربت في أبكر وقت ممكن.</strong> فحتى ذلك الحين، تحتوي الصفحة على حقل كلمة مرور حقيقي. وقد يكون Chrome ملأ اسم المستخدم بالفعل، ولا تتراجع المكتبة عن ذلك.</p>
+<p><strong>حقل كلمة المرور عنصر آخر.</strong> يأخذ الحقل الجديد السمات (باستثناء <code>type</code> و<code>name</code> و<code>value</code> و<code>list</code>) والقيمة الحالية والتركيز والتحديد. إذا كان الكود لديك قد حصل على مرجع للحقل الأصلي قبل ذلك، فسيستمر عمل ما يلي:</p>
+<ul>
+<li>قراءة قيمة <code>value</code> وكتابتها.</li>
+<li>تغيير سماته، مثل <code>disabled</code> و<code>class</code> و<code>style</code>، باستثناء <code>type</code> و<code>value</code> و<code>list</code>.</li>
+<li>مستمعو الأحداث <code>focus</code> و<code>blur</code> و<code>keydown</code> و<code>keypress</code> و<code>keyup</code> و<code>input</code> و<code>change</code> المسجَّلون عليه. وتصلهم نسخة من الحدث.</li>
+</ul>
+<p>لا يعمل أي شيء آخر، مثل <code>focus()</code> أو <code>select()</code> أو <code>setCustomValidity()</code> أو مستمعي الحدث <code>paste</code>. ابحث عن العنصر مجددًا بعد التهيئة. ولا تطابق المحدِّدات مثل <code>input[type=password]</code> الحقل الجديد. كما أن السمات التي تغيّرها على الحقل الجديد لا تنقلها <code>destroy()</code> إلى الحقل الأصلي.</p>
+<p><strong>زر «إظهار كلمة المرور»</strong> لا يمكن أن يعمل بتغيير <code>type</code>، لأن القناع يبقى. ولا توفر المكتبة زرًا كهذا.</p>
+<p><strong>النسخ والقص والسحب</strong> لإخراج كلمة المرور من الحقل عمليات محظورة، كما في حقول كلمات المرور المدمجة في المتصفح. ولا تعرض قائمة السياق في Chrome إلا أحرف القناع. وعلى Linux، يضع Chrome النص المحدد في التحديد الأساسي (primary selection، أي اللصق بزر الفأرة الأوسط)، وهو ما يفعله مع الحقول المدمجة أيضًا.</p>
+<p><strong>يعامل المتصفح كلمة المرور كنص عادي</strong>، ولذلك تُفقد بعض وسائل الحماية التي توفرها حقول كلمات المرور المدمجة في المتصفح:</p>
+<ul>
+<li>تكون كلمة المرور مكشوفة في شجرة إمكانية الوصول. فقد تقرؤها قارئات الشاشة بصوت عالٍ، ويمكن للبرامج الأخرى التي لديها وصول إلى هذه الشجرة قراءتها.</li>
+<li>إذا رد الخادم على طلب POST الخاص بالنموذج بصفحة مباشرةً، يخزّن Chrome البيانات المرسلة، بما فيها كلمة المرور، دون تشفير في ملفات الجلسة ضمن الملف الشخصي للمستخدم. اجعل الرد إعادة توجيه (مثل <code>303 See Other</code>)، أو أرسل النموذج باستخدام <code>fetch</code>. وينطبق ذلك أيضًا على 4.x.</li>
+<li>لا تستخدم أبدًا <code>method=&quot;get&quot;</code> لنموذج يحتوي على كلمة مرور.</li>
+<li>قد تتعلم لوحات المفاتيح وأساليب الإدخال على الأجهزة المحمولة ما يُكتب، كما في أي حقل نص. لم يتم التحقق من ذلك.</li>
+</ul>
+<p><strong>بعد <code>form.reset()</code></strong>، تكون كلمة المرور فارغة حتى المهمة (task) التالية إذا كانت للحقل قيمة افتراضية. والإرسال باستخدام <code>form.requestSubmit()</code> بعده مباشرةً يرسل القيمة الافتراضية، إلا إذا كان الحقل <code>required</code>: فعندئذٍ يوقفه التحقق. أما <code>new FormData(form)</code> و<code>form.submit()</code> بعده مباشرةً فيحتويان على كلمة مرور فارغة.</p>
+<p><strong>الإضافات</strong>، مثل مديري كلمات المرور من جهات خارجية، قد تتعرف على الحقل رغم ذلك.</p>
+<p><a id="migrating-from-4x"></a></p>
+<h2 id="الترقية-من-4x">الترقية من 4.x</h2>
+<ul>
+<li>في المتصفحات غير المبنية على Chromium، تبقى حقول كلمات المرور المدمجة في المتصفح، وكذلك مديرو كلمات المرور فيها.</li>
+<li>تُستبدل حقول كلمات المرور بعناصر جديدة. احصل على المراجع بعد التهيئة، واطّلع على <a href="#limitations">القيود</a>.</li>
+<li>تحتوي الحقول على كلمة المرور الحقيقية بدلًا من علامات النجمة. والكود الذي يقرأ <code>input.value</code> يحصل على كلمة المرور.</li>
+<li>ليس للخيار <code>asterisk</code> أي تأثير. احذفه.</li>
+<li>لا ينطبق <code>fields</code> إلا على الحقول التابعة للنموذج، وينطبق على جميع الحقول التي تطابق المحدِّد بدلًا من أولها فقط.</li>
+<li>يرسل المتصفح النموذج بنفسه، بدلًا من أن تستدعي المكتبة <code>form.submit()</code>. وإذا استدعى أحد مستمعي <code>submit</code> لديك <code>preventDefault()</code>، فلن يُرسل النموذج بعد الآن. كما أن حدث <code>submit</code> الذي يطلقه الكود لديك بنفسه لا يرسل النموذج، فاستخدم <code>form.requestSubmit()</code>.</li>
+<li>تعمل دالة رد النداء بشكل متزامن وقبل مستمعي <code>submit</code> الخاصين بك. وإذا أطلقت خطأً، فلن يُرسل النموذج.</li>
+<li>لم تعد <code>destroy()</code> تستبدل النموذج بنسخة تعود إلى ما قبل التهيئة. ويبقى النموذج وحقوله الأخرى وقيمها ومستمعو الأحداث لديك دون أي تغيير.</li>
+<li>أُزيلت السمة <code>data-orig-type</code> والدالة الداخلية <code>getState()</code>.</li>
+<li>أصبح ملف بناء CommonJS هو <code>dist/disableautofill.cjs</code> بدلًا من <code>dist/disableautofill.cjs.js</code>. ولا يؤثر ذلك عليك إلا إذا كنت تشير إلى الملف بمساره.</li>
+</ul>
+<h2 id="أمثلة">أمثلة</h2>
+<p>لنفترض أن لديك نموذجًا كهذا:</p>
+<pre dir="ltr"><code class="language-html">&lt;form id=&quot;testForm&quot; method=&quot;post&quot; action=&quot;/&quot;&gt;
+  &lt;div class=&quot;input-group&quot;&gt;
+    &lt;label&gt;Username&lt;/label&gt;
+    &lt;input type=&quot;text&quot; name=&quot;username&quot; /&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;input-group&quot;&gt;
+    &lt;label&gt;Password&lt;/label&gt;
+    &lt;input type=&quot;password&quot; name=&quot;password&quot; class=&quot;test-pass&quot; /&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;input-group&quot;&gt;
+    &lt;label&gt;Confirm password&lt;/label&gt;
+    &lt;input type=&quot;password&quot; name=&quot;confirm_password&quot; class=&quot;test-pass2&quot; /&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;button-section&quot;&gt;
+    &lt;button type=&quot;submit&quot;&gt;Submit&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/form&gt;
+</code></pre>
+<h3 id="في-المتصفح">في المتصفح</h3>
+<h4 id="umd">UMD</h4>
+<p>أدرج ملف JavaScript الخاص بحزمة UMD في مستند HTML باستخدام وسم <code>&lt;script&gt;</code>.</p>
+<pre dir="ltr"><code class="language-html">&lt;script src=&quot;./dist/disableautofill.js&quot;&gt;&lt;/script&gt;
+</code></pre>
+<p>ثم هيّئ السكربت في قسم <code>&lt;script&gt;</code> التالي.</p>
+<pre dir="ltr"><code class="language-javascript">const checkForm = (form) =&gt; {
+  if (
+    form.password.value === &#39;&#39; ||
+    form.confirm_password.value === &#39;&#39;
+  ) {
+    alert(&#39;Cannot leave Password field blank.&#39;);
+    form.password.focus();
+    return false;
+  }
+  if (form.username.value === &#39;&#39;) {
+    alert(&#39;Cannot leave User Id field blank.&#39;);
+    form.username.focus();
+    return false;
+  }
+  return true;
+};
+
+new Disableautofill(&#39;#testForm&#39;, {
+  &#39;fields&#39;: [
+    &#39;.test-pass&#39;,
+    &#39;.test-pass2&#39;
+  ],
+  &#39;callback&#39;: checkForm
+});
+</code></pre>
+<h4 id="وحدة-es">وحدة ES</h4>
+<p>أو يمكنك استخدام وحدة ES.</p>
+<pre dir="ltr"><code class="language-html">&lt;script type=&quot;module&quot; src=&quot;./dist/disableautofill.es.js&quot;&gt;&lt;/script&gt;
+</code></pre>
+<p>ثم هيّئ السكربت في قسم <code>&lt;script&gt;</code> اللاحق. ولأن الوحدة غير متزامنة، يجب انتظار اكتمال تحميل DOM قبل تهيئة السكربت. وإن لم تفعل، فقد تواجه الخطأ <em>Disableautofill is undefined</em>.</p>
+<pre dir="ltr"><code class="language-javascript">window.addEventListener(&#39;DOMContentLoaded&#39;, () =&gt; {
+  new Disableautofill(&#39;#testForm&#39;, {
+    &#39;fields&#39;: [
+      &#39;.test-pass&#39;,
+      &#39;.test-pass2&#39;
+    ],
+    &#39;callback&#39;: checkForm
+  });
+});
+</code></pre>
+<p>الدالة <code>checkForm</code> هي نفسها المستخدمة في مثال UMD.</p>
+<h3 id="مع-أداة-تحزيم">مع أداة تحزيم</h3>
+<pre dir="ltr"><code class="language-javascript">import Disableautofill from &#39;disableautofill&#39;;
+
+new Disableautofill(&#39;#testForm&#39;, {
+  &#39;fields&#39;: [
+    &#39;.test-pass&#39;,
+    &#39;.test-pass2&#39;
+  ],
+  &#39;callback&#39;: checkForm
+});
+</code></pre>
+<h3 id="التكامل-مع-react">التكامل مع React</h3>
+<pre dir="ltr"><code class="language-javascript">import React, { useEffect, useRef } from &#39;react&#39;;
+import Disableautofill from &#39;disableautofill&#39;;
+
+const LoginFormComponent = () =&gt; {
+  const formRef = useRef(null);
+  let mainInstance = null;
+
+  useEffect(() =&gt; {
+    if (formRef.current) {
+      mainInstance = new Disableautofill(formRef.current, {
+        fields: [&#39;.test-pass&#39;, &#39;.test-pass2&#39;],
+        callback: () =&gt; true
+      });
+    }
+
+    return () =&gt; {
+      if (mainInstance) {
+        mainInstance.destroy();
+      }
+    };
+  }, []);
+
+  return (
+    &lt;form ref={formRef}&gt;
+      &lt;div className=&quot;input-group&quot;&gt;
+        &lt;label&gt;Username&lt;/label&gt;
+        &lt;input type=&quot;text&quot; name=&quot;username&quot; /&gt;
+      &lt;/div&gt;
+      &lt;div className=&quot;input-group&quot;&gt;
+        &lt;label&gt;Password&lt;/label&gt;
+        &lt;input type=&quot;password&quot; name=&quot;password&quot; className=&quot;test-pass&quot; /&gt;
+      &lt;/div&gt;
+      &lt;div className=&quot;input-group&quot;&gt;
+        &lt;label&gt;Confirm password&lt;/label&gt;
+        &lt;input type=&quot;password&quot; name=&quot;confirm_password&quot; className=&quot;test-pass2&quot; /&gt;
+      &lt;/div&gt;
+      &lt;div className=&quot;button-section&quot;&gt;
+        &lt;button type=&quot;submit&quot;&gt;Submit&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/form&gt;
+  );
+};
+
+export default LoginFormComponent;
+</code></pre>
+<p>يعمل هذا مع React 18 و19، بما في ذلك <code>StrictMode</code>. لا يعلم React بوجود الحقل الجديد، لذا راعِ القواعد التالية:</p>
+<ul>
+<li><strong>لا تتحكم في حقل كلمة المرور عبر <code>value</code> و<code>onChange</code>.</strong> لا تُستدعى <code>onChange</code>، كما أن التصيير (render) التالي يعيد الحقل إلى الحالة القديمة. اتركه غير متحكَّم فيه (uncontrolled)، واقرأ كلمة المرور من <code>new FormData(form)</code> عند الإرسال أو من ref (<code>ref.current.value</code>). إذا احتجت إلى كلمة المرور أثناء الكتابة، فاستمع إلى الحدث على النموذج: <code>&lt;form onInput={(e) =&gt; e.target.matches(&#39;.test-pass&#39;) &amp;&amp; setPassword(e.target.value)}&gt;</code>. ولا تُستدعى كذلك خصائص الأحداث الأخرى على حقل كلمة المرور، مثل <code>onBlur</code>.</li>
+<li><strong>ضع حقل كلمة المرور في عنصر حاوٍ خاص به</strong>، مثل <code>.input-group</code> أعلاه. وإلا فسيُطلق React خطأً عند إزالة الحقل، أو عند إدراج عنصر (مثل رسالة خطأ) قبله مباشرةً. ضع الشرط على العنصر الحاوي: <code>{visible &amp;&amp; &lt;div&gt;&lt;input type=&quot;password&quot; /&gt;&lt;/div&gt;}</code>.</li>
+<li>تُطبَّق الخصائص مثل <code>className</code> و<code>style</code> و<code>disabled</code> كالمعتاد.</li>
+</ul>
+<p>هذا مثال بسيط على React. يمكنك تعديل الكود ليناسب احتياجاتك.</p>
+<h3 id="التكامل-مع-vue">التكامل مع Vue</h3>
+<pre dir="ltr"><code class="language-javascript">import { onMounted, onUnmounted, ref, createApp } from &#39;vue&#39;;
+import Disableautofill from &#39;disableautofill&#39;;
+
+const App = {
+  setup() {
+    const formRef = ref(null);
+    let mainInstance = null;
+
+    onMounted(() =&gt; {
+      if (formRef.value) {
+        mainInstance = new Disableautofill(formRef.value, {
+          fields: [&#39;.test-pass&#39;, &#39;.test-pass2&#39;],
+          callback: () =&gt; true
+        });
+      }
+    });
+
+    onUnmounted(() =&gt; {
+      if (mainInstance) {
+        mainInstance.destroy();
+      }
+    });
+
+    return { formRef };
+  },
+  template: `
+    &lt;form ref=&quot;formRef&quot;&gt;
+      &lt;div class=&quot;input-group&quot;&gt;
+        &lt;label for=&quot;username&quot;&gt;Username&lt;/label&gt;
+        &lt;input id=&quot;username&quot; type=&quot;text&quot; name=&quot;username&quot; /&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;input-group&quot;&gt;
+        &lt;label for=&quot;password&quot;&gt;Password&lt;/label&gt;
+        &lt;input id=&quot;password&quot; type=&quot;password&quot; name=&quot;password&quot; class=&quot;test-pass&quot; /&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;input-group&quot;&gt;
+        &lt;label for=&quot;confirmPassword&quot;&gt;Confirm Password&lt;/label&gt;
+        &lt;input id=&quot;confirmPassword&quot; type=&quot;password&quot; name=&quot;confirm_password&quot; class=&quot;test-pass2&quot; /&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;button-section&quot;&gt;
+        &lt;button type=&quot;submit&quot;&gt;Submit&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/form&gt;
+  `
+};
+</code></pre>
+<p>يعمل هذا مع Vue 3، بما في ذلك <code>v-model</code> و<code>:class</code> و<code>:disabled</code> والأحداث المذكورة في <a href="#limitations">القيود</a>. لا تضع <code>v-if</code> على حقل كلمة المرور نفسه، لأن Vue لا يستطيع إزالة الحقل الجديد. ضعه على عنصر حاوٍ بدلًا من ذلك.</p>
+<p>هذا مثال بسيط على Vue 3. يمكنك تعديل الكود ليناسب احتياجاتك.</p>
+<hr>
+
+  </main>
+</div>
+
+<footer>
+  <p>مكتبة disableautofill.js متاحة بموجب رخصة MIT.</p>
+</footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

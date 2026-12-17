@@ -6,6 +6,8 @@
 
 [English](../README.md) | [繁體中文](README.zh-tw.md) | [简体中文](README.zh-cn.md) | [日本語](README.ja.md) | 한국어 | [Français](README.fr.md) | [Deutsch](README.de.md) | [Español](README.es.md) | [Português](README.pt.md) | [Italiano](README.it.md) | [Русский](README.ru.md) | [Türkçe](README.tr.md) | [العربية](README.ar.md) | [Tiếng Việt](README.vi.md) | [Bahasa Indonesia](README.id.md)
 
+**[데모 사용해 보기](https://terrylinooo.github.io/disableautofill.js/ko/#demo)** | **[문서](https://terrylinooo.github.io/disableautofill.js/ko/reference/)**
+
 Google Chrome의 자동 입력과 자동 완성 기능을 비활성화하는 가장 쉬운 방법입니다.
 
 버전 5에는 호환성이 깨지는 변경 사항이 있습니다. [4.x에서 마이그레이션](#migrating-from-4x)을 참고하세요.

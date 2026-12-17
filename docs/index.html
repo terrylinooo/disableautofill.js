@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>disableautofill.js: stop Chrome from autofilling passwords</title>
+  <meta name="description" content="A small JavaScript library that disables Google Chrome autofill and autocomplete for password fields. Try the live demo and read the docs.">
+  <meta name="theme-color" content="#ffd02b">
+  <link rel="canonical" href="https://terrylinooo.github.io/disableautofill.js/">
+  <link rel="alternate" hreflang="en" href="https://terrylinooo.github.io/disableautofill.js/">
+  <link rel="alternate" hreflang="zh-Hant-TW" href="https://terrylinooo.github.io/disableautofill.js/zh-tw/">
+  <link rel="alternate" hreflang="zh-Hans-CN" href="https://terrylinooo.github.io/disableautofill.js/zh-cn/">
+  <link rel="alternate" hreflang="ja" href="https://terrylinooo.github.io/disableautofill.js/ja/">
+  <link rel="alternate" hreflang="ko" href="https://terrylinooo.github.io/disableautofill.js/ko/">
+  <link rel="alternate" hreflang="fr" href="https://terrylinooo.github.io/disableautofill.js/fr/">
+  <link rel="alternate" hreflang="de" href="https://terrylinooo.github.io/disableautofill.js/de/">
+  <link rel="alternate" hreflang="es" href="https://terrylinooo.github.io/disableautofill.js/es/">
+  <link rel="alternate" hreflang="pt" href="https://terrylinooo.github.io/disableautofill.js/pt/">
+  <link rel="alternate" hreflang="it" href="https://terrylinooo.github.io/disableautofill.js/it/">
+  <link rel="alternate" hreflang="ru" href="https://terrylinooo.github.io/disableautofill.js/ru/">
+  <link rel="alternate" hreflang="tr" href="https://terrylinooo.github.io/disableautofill.js/tr/">
+  <link rel="alternate" hreflang="ar" href="https://terrylinooo.github.io/disableautofill.js/ar/">
+  <link rel="alternate" hreflang="vi" href="https://terrylinooo.github.io/disableautofill.js/vi/">
+  <link rel="alternate" hreflang="id" href="https://terrylinooo.github.io/disableautofill.js/id/">
+  <link rel="alternate" hreflang="x-default" href="https://terrylinooo.github.io/disableautofill.js/">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="disableautofill.js: stop Chrome from autofilling passwords">
+  <meta property="og:description" content="A small JavaScript library that disables Google Chrome autofill and autocomplete for password fields. Try the live demo and read the docs.">
+  <meta property="og:url" content="https://terrylinooo.github.io/disableautofill.js/">
+  <link rel="preload" href="assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/site.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"disableautofill.js","url":"https://terrylinooo.github.io/disableautofill.js/","inLanguage":"en","codeRepository":"https://github.com/terrylinooo/disableautofill.js","programmingLanguage":"JavaScript","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Terry Lin","url":"https://terryl.in"}}</script>
+</head>
+<body class="home">
+<a class="skip" href="#main">Skip to the content</a>
+<header>
+  <a class="logo" dir="ltr" href="./">disableautofill.js</a>
+  <nav>
+    <a href="reference/">Docs</a>
+    <a href="https://github.com/terrylinooo/disableautofill.js">GitHub</a>
+    <details class="languages"><summary aria-label="Language: English">English</summary><div><a href="./" lang="en" hreflang="en" aria-current="true">English</a><a href="zh-tw/" lang="zh-Hant-TW" hreflang="zh-Hant-TW">繁體中文</a><a href="zh-cn/" lang="zh-Hans-CN" hreflang="zh-Hans-CN">简体中文</a><a href="ja/" lang="ja" hreflang="ja">日本語</a><a href="ko/" lang="ko" hreflang="ko">한국어</a><a href="fr/" lang="fr" hreflang="fr">Français</a><a href="de/" lang="de" hreflang="de">Deutsch</a><a href="es/" lang="es" hreflang="es">Español</a><a href="pt/" lang="pt" hreflang="pt">Português</a><a href="it/" lang="it" hreflang="it">Italiano</a><a href="ru/" lang="ru" hreflang="ru">Русский</a><a href="tr/" lang="tr" hreflang="tr">Türkçe</a><a href="ar/" lang="ar" hreflang="ar">العربية</a><a href="vi/" lang="vi" hreflang="vi">Tiếng Việt</a><a href="id/" lang="id" hreflang="id">Bahasa Indonesia</a></div></details>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="words">
+      <h1>Stop Chrome from autofilling your password fields</h1>
+      <p>A 2.6 KB JavaScript library without dependencies. It works with plain HTML, React and Vue.</p>
+      <div class="install" dir="ltr"><code>npm install disableautofill</code><button type="button" data-copied="Copied">Copy</button></div>
+    </div>
+    <div class="picture" aria-hidden="true">
+      <div class="form">
+        <small>Password</small>
+        <div class="field"><s></s></div>
+        <ul><li>terry@home <em>••••••••</em></li><li>terry@work <em>••••••••</em></li><li>terry@shop <em>••••••••</em></li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="demo" id="demo">
+    <div class="try">
+      <h2>See what happens to the field</h2>
+      <p>Turn the library on and off, and type something. Nothing you type leaves this page.</p>
+      <div class="switch">
+        <label><input type="radio" name="library" value="on" checked><span>On</span></label>
+        <label><input type="radio" name="library" value="off"><span>Off</span></label>
+      </div>
+      <form id="login" method="post" action="#demo">
+        <label>Username <input type="text" name="username" autocomplete="username"></label>
+        <label>Password <input type="password" name="password" class="pass" autocomplete="current-password"></label>
+        <button type="submit">Submit</button>
+      </form>
+    </div>
+    <div class="result">
+      <h3>The field in the page</h3>
+      <pre dir="ltr" id="field"></pre>
+      <p id="other" hidden>This browser isn’t based on Chromium, so the library leaves the field as it is.</p>
+      <h3>The data the form sends</h3>
+      <pre dir="ltr" id="sent" hidden aria-live="polite"></pre>
+      <p id="empty">Submit the form to see it.</p>
+    </div>
+  </section>
+
+  <section class="how">
+    <article>
+      <div class="sign" dir="ltr" aria-hidden="true"><del>type="password"</del><ins>type="text"</ins></div>
+      <h2>It replaces the field</h2>
+      <p>Chrome remembers a password field, even after its type has changed. So the library puts a new text field in its place.</p>
+    </article>
+    <article>
+      <div class="sign dots" dir="ltr" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <h2>The browser hides the characters</h2>
+      <p>CSS draws the mask. The field holds the real password, so typing, pasting and undo work as usual.</p>
+    </article>
+    <article>
+      <div class="sign" dir="ltr" aria-hidden="true"><del>name="x3148…"</del><ins>name="password"</ins></div>
+      <h2>The real names come back</h2>
+      <p>The field has a random name while it is on the page. Your server still gets the names you wrote.</p>
+    </article>
+  </section>
+
+  <section class="limits">
+    <h2>Know the trade-offs</h2>
+    <div>
+      <p>For the browser, the password is now ordinary text. Screen readers may read it aloud, and a “show password” button can’t work by changing the type.</p>
+      <p><a class="go" href="reference/#limitations">Read all limitations</a></p>
+    </div>
+  </section>
+
+  <section class="about" aria-label="About the author">
+    <p>disableautofill.js is developed by <a href="https://terryl.in">Terry Lin</a>. Thanks to CoLocal for sponsoring the development of this script. It is released under the <strong>MIT license</strong>, allowing for free and open use.</p>
+    <p>The author also builds PCDIY, a collection of <a href="https://pcdiy.com/en">free online tools</a> that run in the browser. You can compress video, convert HEIC to JPG, remove image backgrounds, format JSON and run Python code. Files are processed on your own device, with no uploads and no sign-up.</p>
+  </section>
+</main>
+
+<footer>
+  <p>disableautofill.js is released under the MIT license.</p>
+</footer>
+<script src="lib/disableautofill.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

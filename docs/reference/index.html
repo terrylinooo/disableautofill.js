@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>disableautofill.js docs: options, methods and examples</title>
+  <meta name="description" content="How to install disableautofill.js, its options, methods and limitations, with examples for plain HTML, React and Vue.">
+  <meta name="theme-color" content="#ffd02b">
+  <link rel="canonical" href="https://terrylinooo.github.io/disableautofill.js/reference/">
+  <link rel="alternate" hreflang="en" href="https://terrylinooo.github.io/disableautofill.js/reference/">
+  <link rel="alternate" hreflang="zh-Hant-TW" href="https://terrylinooo.github.io/disableautofill.js/zh-tw/reference/">
+  <link rel="alternate" hreflang="zh-Hans-CN" href="https://terrylinooo.github.io/disableautofill.js/zh-cn/reference/">
+  <link rel="alternate" hreflang="ja" href="https://terrylinooo.github.io/disableautofill.js/ja/reference/">
+  <link rel="alternate" hreflang="ko" href="https://terrylinooo.github.io/disableautofill.js/ko/reference/">
+  <link rel="alternate" hreflang="fr" href="https://terrylinooo.github.io/disableautofill.js/fr/reference/">
+  <link rel="alternate" hreflang="de" href="https://terrylinooo.github.io/disableautofill.js/de/reference/">
+  <link rel="alternate" hreflang="es" href="https://terrylinooo.github.io/disableautofill.js/es/reference/">
+  <link rel="alternate" hreflang="pt" href="https://terrylinooo.github.io/disableautofill.js/pt/reference/">
+  <link rel="alternate" hreflang="it" href="https://terrylinooo.github.io/disableautofill.js/it/reference/">
+  <link rel="alternate" hreflang="ru" href="https://terrylinooo.github.io/disableautofill.js/ru/reference/">
+  <link rel="alternate" hreflang="tr" href="https://terrylinooo.github.io/disableautofill.js/tr/reference/">
+  <link rel="alternate" hreflang="ar" href="https://terrylinooo.github.io/disableautofill.js/ar/reference/">
+  <link rel="alternate" hreflang="vi" href="https://terrylinooo.github.io/disableautofill.js/vi/reference/">
+  <link rel="alternate" hreflang="id" href="https://terrylinooo.github.io/disableautofill.js/id/reference/">
+  <link rel="alternate" hreflang="x-default" href="https://terrylinooo.github.io/disableautofill.js/reference/">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="disableautofill.js docs: options, methods and examples">
+  <meta property="og:description" content="How to install disableautofill.js, its options, methods and limitations, with examples for plain HTML, React and Vue.">
+  <meta property="og:url" content="https://terrylinooo.github.io/disableautofill.js/reference/">
+  <link rel="preload" href="../assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="reference">
+<a class="skip" href="#main">Skip to the content</a>
+<header>
+  <a class="logo" dir="ltr" href="../">disableautofill.js</a>
+  <nav>
+    <a href="../#demo">Try the demo</a>
+    <a href="https://github.com/terrylinooo/disableautofill.js">GitHub</a>
+    <details class="languages"><summary aria-label="Language: English">English</summary><div><a href="../reference/" lang="en" hreflang="en" aria-current="true">English</a><a href="../zh-tw/reference/" lang="zh-Hant-TW" hreflang="zh-Hant-TW">繁體中文</a><a href="../zh-cn/reference/" lang="zh-Hans-CN" hreflang="zh-Hans-CN">简体中文</a><a href="../ja/reference/" lang="ja" hreflang="ja">日本語</a><a href="../ko/reference/" lang="ko" hreflang="ko">한국어</a><a href="../fr/reference/" lang="fr" hreflang="fr">Français</a><a href="../de/reference/" lang="de" hreflang="de">Deutsch</a><a href="../es/reference/" lang="es" hreflang="es">Español</a><a href="../pt/reference/" lang="pt" hreflang="pt">Português</a><a href="../it/reference/" lang="it" hreflang="it">Italiano</a><a href="../ru/reference/" lang="ru" hreflang="ru">Русский</a><a href="../tr/reference/" lang="tr" hreflang="tr">Türkçe</a><a href="../ar/reference/" lang="ar" hreflang="ar">العربية</a><a href="../vi/reference/" lang="vi" hreflang="vi">Tiếng Việt</a><a href="../id/reference/" lang="id" hreflang="id">Bahasa Indonesia</a></div></details>
+  </nav>
+</header>
+
+<div class="manual">
+  <nav class="toc" aria-label="On this page">
+    <ul>
+      <li><a href="#concepts">Concepts</a></li>
+      <li><a href="#install">Install</a></li>
+      <li><a href="#usage">Usage</a></li>
+      <li><a href="#migrating-from-4x">Migrating from 4.x</a></li>
+      <li><a href="#examples">Examples</a></li>
+    </ul>
+  </nav>
+  <main id="main">
+    <h1>Docs</h1>
+<h2 id="concepts">Concepts</h2>
+<p>This library does the following steps:</p>
+<ul>
+<li>Replace each configured <code>&lt;input type=&quot;password&quot;&gt;</code> with a new <code>&lt;input type=&quot;text&quot;&gt;</code>. Changing the <code>type</code> of the existing input doesn&#39;t work, because Chrome remembers that it was once a password input.</li>
+<li>Hide the characters of the new input with the CSS property <code>-webkit-text-security: disc</code>. The input holds the real password, so typing, pasting, undo and input methods are handled by the browser.</li>
+<li>Add an attribute <code>autocomplete=&quot;off&quot;</code> on the form and the new inputs.</li>
+<li>Randomize the attribute <code>name</code> of the new inputs in order to prevent Google Chrome from remembering what you fill. The real names are restored for the submitted data.</li>
+</ul>
+<p>This only happens in browsers based on Chromium, such as Chrome, Edge and Chrome for Android. In other browsers, including Firefox, Safari and every browser on iOS, the native password inputs stay as they are, and so does the behavior of their password managers. A masked text input isn&#39;t safe everywhere: Firefox shows the selected password in its context menu. The callback, <code>init()</code> and <code>destroy()</code> work in all browsers.</p>
+<p>The source code consists of these parts:</p>
+<ul>
+<li><code>Main</code>: Acts as the entry point, responsible for initializing and destroying the other components.</li>
+<li><code>PasswordField</code>: Replaces a password input, and puts it back.</li>
+<li><code>listen</code>: Restores the names when the form is submitted, and runs the callback.</li>
+<li><code>EventAdapter</code>: Manages the addition and removal of DOM events.</li>
+</ul>
+<h2 id="install">Install</h2>
+<h4 id="npm">NPM</h4>
+<pre dir="ltr"><code class="language-bash">npm install disableautofill
+</code></pre>
+<p>or download the latest release.</p>
+<h2 id="usage">Usage</h2>
+<pre dir="ltr"><code class="language-javascript">new Disableautofill(form, options);
+</code></pre>
+<ul>
+<li><code>form</code> CSS selector or DOM element.</li>
+<li><code>options</code> The options.</li>
+</ul>
+<h3 id="options">Options</h3>
+<div class="table"><table>
+<thead>
+<tr>
+<th>option</th>
+<th>default</th>
+<th>type</th>
+<th>note</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>fields</td>
+<td>[]</td>
+<td>array</td>
+<td>The CSS selectors of the password inputs in the form. For example: <code>[&#39;.newpass&#39;, &#39;#newpass2&#39;]</code>. All matching <code>type=&quot;password&quot;</code> inputs of the form are replaced, anything else is ignored.</td>
+</tr>
+<tr>
+<td>callback</td>
+<td>null</td>
+<td>function</td>
+<td>To validate form fields or something you can do. It receives the form, with the real names and values. Return <code>false</code> to stop the submission.</td>
+</tr>
+<tr>
+<td>asterisk</td>
+<td></td>
+<td>string</td>
+<td><strong>Deprecated.</strong> It has no effect since 5.0, except for a warning in the console. The browser draws the mask.</td>
+</tr>
+</tbody></table>
+</div>
+<h3 id="submission">Submission</h3>
+<ul>
+<li>The form is submitted by the browser, so constraint validation, the <code>name</code> and <code>value</code> of the clicked button, and <code>event.preventDefault()</code> in your own <code>submit</code> listeners work as usual.</li>
+<li>The callback runs before your own <code>submit</code> listeners. They still run if it returns <code>false</code>, so check <code>event.defaultPrevented</code> if you send the form with JavaScript.</li>
+<li><code>new FormData(form)</code> always contains the real names. The inputs themselves, such as <code>form.password</code>, have their real names in <code>submit</code> listeners on the form itself, or in bubbling ones on its ancestors. Capturing listeners on <code>document</code> or <code>window</code> run before the names are restored.</li>
+<li><code>form.submit()</code> sends the real data, but doesn&#39;t run the callback. Use <code>form.requestSubmit()</code> instead.</li>
+</ul>
+<h3 id="public-methods">Public Methods</h3>
+<h4 id="destroy"><code>destroy()</code></h4>
+<p>Removes the event listeners of the library and puts the original password inputs back, with their current values. From then on, Chrome treats them as password fields again.</p>
+<h4 id="init"><code>init()</code></h4>
+<p>This method is called by default when you initialize the script. You can call this method to re-initialize the script after calling the <code>destroy()</code> method, or to replace password inputs that were added to the form later.</p>
+<p><a id="limitations"></a></p>
+<h3>Limitations</h3>
+<p><strong>Run the script as early as possible.</strong> Until then, the page contains a real password field. Chrome may already have filled in the username, which isn&#39;t undone.</p>
+<p><strong>The password input is another element.</strong> The new input takes over the attributes (except <code>type</code>, <code>name</code>, <code>value</code> and <code>list</code>), the current value, the focus and the selection. If your code got hold of the original input before, this keeps working:</p>
+<ul>
+<li>Reading and writing its <code>value</code>.</li>
+<li>Changing its attributes, such as <code>disabled</code>, <code>class</code> and <code>style</code>, except for <code>type</code>, <code>value</code> and <code>list</code>.</li>
+<li>Its <code>focus</code>, <code>blur</code>, <code>keydown</code>, <code>keypress</code>, <code>keyup</code>, <code>input</code> and <code>change</code> listeners. They receive a copy of the event.</li>
+</ul>
+<p>Anything else doesn&#39;t, such as <code>focus()</code>, <code>select()</code>, <code>setCustomValidity()</code>, or listeners for <code>paste</code>. Look the element up again after the initialization. Selectors like <code>input[type=password]</code> don&#39;t match the new input. Attributes that you change on the new input aren&#39;t carried over by <code>destroy()</code>.</p>
+<p><strong>A &quot;show password&quot; button</strong> can&#39;t work by changing the <code>type</code>, because the mask stays. The library doesn&#39;t provide one.</p>
+<p><strong>Copying, cutting and dragging</strong> the password out of the input is blocked, as in native password inputs. The context menu of Chrome only shows the mask characters. On Linux, Chrome puts selected text into the primary selection (middle-click paste), which it does for native password inputs too.</p>
+<p><strong>The browser treats the password as ordinary text</strong>, so some protections of native password inputs are lost:</p>
+<ul>
+<li>The password is exposed in the accessibility tree. Screen readers may read it aloud, and other software with access to that tree can read it.</li>
+<li>If the server answers the POST request of the form directly with a page, Chrome stores the submitted data, including the password, unencrypted in the session files of the user&#39;s profile. Answer with a redirect (such as <code>303 See Other</code>), or submit the form with <code>fetch</code>. This also applies to 4.x.</li>
+<li>Never use <code>method=&quot;get&quot;</code> for a form with a password.</li>
+<li>Mobile keyboards and input methods may learn what is typed, as in any text input. This hasn&#39;t been verified.</li>
+</ul>
+<p><strong>After <code>form.reset()</code></strong>, the password is empty until the next task, if the input has a default value. A submission with <code>form.requestSubmit()</code> right after it sends the default value, unless the input is <code>required</code>: then the validation stops it. <code>new FormData(form)</code> and <code>form.submit()</code> right after it contain an empty password.</p>
+<p><strong>Extensions</strong> such as third-party password managers may still recognize the field.</p>
+<p><a id="migrating-from-4x"></a></p>
+<h2>Migrating from 4.x</h2>
+<ul>
+<li>In browsers that aren&#39;t based on Chromium, the native password inputs are kept, and so are their password managers.</li>
+<li>The password inputs are replaced by new elements. Look up references after the initialization, and check the <a href="#limitations">limitations</a>.</li>
+<li>The inputs contain the real password instead of asterisks. Code that reads <code>input.value</code> gets the password.</li>
+<li>The <code>asterisk</code> option has no effect. Remove it.</li>
+<li><code>fields</code> only applies to inputs that belong to the form, and to all of them that match a selector instead of the first one.</li>
+<li>The browser submits the form itself, instead of the library calling <code>form.submit()</code>. If one of your <code>submit</code> listeners calls <code>preventDefault()</code>, the form is no longer submitted. A <code>submit</code> event that your code dispatches by itself doesn&#39;t submit the form either, use <code>form.requestSubmit()</code>.</li>
+<li>The callback runs synchronously and before your own <code>submit</code> listeners. If it throws an error, the form isn&#39;t submitted.</li>
+<li><code>destroy()</code> no longer replaces the form with a copy from before the initialization. The form, its other inputs, their values and your event listeners are left alone.</li>
+<li>The attribute <code>data-orig-type</code> and the internal <code>getState()</code> method are gone.</li>
+<li>The CommonJS build is now <code>dist/disableautofill.cjs</code> instead of <code>dist/disableautofill.cjs.js</code>. This only matters if you refer to the file by its path.</li>
+</ul>
+<h2 id="examples">Examples</h2>
+<p>Assume that you have a form like this:</p>
+<pre dir="ltr"><code class="language-html">&lt;form id=&quot;testForm&quot; method=&quot;post&quot; action=&quot;/&quot;&gt;
+  &lt;div class=&quot;input-group&quot;&gt;
+    &lt;label&gt;Username&lt;/label&gt;
+    &lt;input type=&quot;text&quot; name=&quot;username&quot; /&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;input-group&quot;&gt;
+    &lt;label&gt;Password&lt;/label&gt;
+    &lt;input type=&quot;password&quot; name=&quot;password&quot; class=&quot;test-pass&quot; /&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;input-group&quot;&gt;
+    &lt;label&gt;Confirm password&lt;/label&gt;
+    &lt;input type=&quot;password&quot; name=&quot;confirm_password&quot; class=&quot;test-pass2&quot; /&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;button-section&quot;&gt;
+    &lt;button type=&quot;submit&quot;&gt;Submit&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/form&gt;
+</code></pre>
+<h3 id="in-the-browser">In the Browser</h3>
+<h4 id="umd">UMD</h4>
+<p>Include the UMD package&#39;s JavaScript file in your HTML document using a <code>&lt;script&gt;</code> tag.</p>
+<pre dir="ltr"><code class="language-html">&lt;script src=&quot;./dist/disableautofill.js&quot;&gt;&lt;/script&gt;
+</code></pre>
+<p>And then, initialize the script in the next <code>&lt;script&gt;</code> section.</p>
+<pre dir="ltr"><code class="language-javascript">const checkForm = (form) =&gt; {
+  if (
+    form.password.value === &#39;&#39; ||
+    form.confirm_password.value === &#39;&#39;
+  ) {
+    alert(&#39;Cannot leave Password field blank.&#39;);
+    form.password.focus();
+    return false;
+  }
+  if (form.username.value === &#39;&#39;) {
+    alert(&#39;Cannot leave User Id field blank.&#39;);
+    form.username.focus();
+    return false;
+  }
+  return true;
+};
+
+new Disableautofill(&#39;#testForm&#39;, {
+  &#39;fields&#39;: [
+    &#39;.test-pass&#39;,
+    &#39;.test-pass2&#39;
+  ],
+  &#39;callback&#39;: checkForm
+});
+</code></pre>
+<h4 id="es-module">ES module</h4>
+<p>Or, you can use ES module.</p>
+<pre dir="ltr"><code class="language-html">&lt;script type=&quot;module&quot; src=&quot;./dist/disableautofill.es.js&quot;&gt;&lt;/script&gt;
+</code></pre>
+<p>Then, initialize the script in the subsequent <code>&lt;script&gt;</code> section. Since the module is asynchronous, it&#39;s necessary to wait for the DOM to fully load before initializing the script. If you don&#39;t, you might encounter a <em>Disableautofill is undefined</em> error.</p>
+<pre dir="ltr"><code class="language-javascript">window.addEventListener(&#39;DOMContentLoaded&#39;, () =&gt; {
+  new Disableautofill(&#39;#testForm&#39;, {
+    &#39;fields&#39;: [
+      &#39;.test-pass&#39;,
+      &#39;.test-pass2&#39;
+    ],
+    &#39;callback&#39;: checkForm
+  });
+});
+</code></pre>
+<p>The <code>checkForm</code> function is the same as in the UMD example.</p>
+<h3 id="with-a-bundler">With a Bundler</h3>
+<pre dir="ltr"><code class="language-javascript">import Disableautofill from &#39;disableautofill&#39;;
+
+new Disableautofill(&#39;#testForm&#39;, {
+  &#39;fields&#39;: [
+    &#39;.test-pass&#39;,
+    &#39;.test-pass2&#39;
+  ],
+  &#39;callback&#39;: checkForm
+});
+</code></pre>
+<h3 id="integrate-with-react">Integrate with React</h3>
+<pre dir="ltr"><code class="language-javascript">import React, { useEffect, useRef } from &#39;react&#39;;
+import Disableautofill from &#39;disableautofill&#39;;
+
+const LoginFormComponent = () =&gt; {
+  const formRef = useRef(null);
+  let mainInstance = null;
+
+  useEffect(() =&gt; {
+    if (formRef.current) {
+      mainInstance = new Disableautofill(formRef.current, {
+        fields: [&#39;.test-pass&#39;, &#39;.test-pass2&#39;],
+        callback: () =&gt; true
+      });
+    }
+
+    return () =&gt; {
+      if (mainInstance) {
+        mainInstance.destroy();
+      }
+    };
+  }, []);
+
+  return (
+    &lt;form ref={formRef}&gt;
+      &lt;div className=&quot;input-group&quot;&gt;
+        &lt;label&gt;Username&lt;/label&gt;
+        &lt;input type=&quot;text&quot; name=&quot;username&quot; /&gt;
+      &lt;/div&gt;
+      &lt;div className=&quot;input-group&quot;&gt;
+        &lt;label&gt;Password&lt;/label&gt;
+        &lt;input type=&quot;password&quot; name=&quot;password&quot; className=&quot;test-pass&quot; /&gt;
+      &lt;/div&gt;
+      &lt;div className=&quot;input-group&quot;&gt;
+        &lt;label&gt;Confirm password&lt;/label&gt;
+        &lt;input type=&quot;password&quot; name=&quot;confirm_password&quot; className=&quot;test-pass2&quot; /&gt;
+      &lt;/div&gt;
+      &lt;div className=&quot;button-section&quot;&gt;
+        &lt;button type=&quot;submit&quot;&gt;Submit&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/form&gt;
+  );
+};
+
+export default LoginFormComponent;
+</code></pre>
+<p>This works with React 18 and 19, including <code>StrictMode</code>. React doesn&#39;t know about the new input, so keep these rules in mind:</p>
+<ul>
+<li><strong>Don&#39;t control the password input by <code>value</code> and <code>onChange</code>.</strong> <code>onChange</code> isn&#39;t called, and the next render resets the input to the old state. Leave it uncontrolled, and read the password from <code>new FormData(form)</code> when submitting or from a ref (<code>ref.current.value</code>). If you need the password while typing, listen on the form: <code>&lt;form onInput={(e) =&gt; e.target.matches(&#39;.test-pass&#39;) &amp;&amp; setPassword(e.target.value)}&gt;</code>. Other event props on the password input, such as <code>onBlur</code>, aren&#39;t called either.</li>
+<li><strong>Give the password input a wrapper element of its own</strong>, like <code>.input-group</code> above. Otherwise, React throws an error when it removes the input, or when it inserts an element (such as an error message) right before it. Put the condition on the wrapper: <code>{visible &amp;&amp; &lt;div&gt;&lt;input type=&quot;password&quot; /&gt;&lt;/div&gt;}</code>.</li>
+<li>Props such as <code>className</code>, <code>style</code> and <code>disabled</code> are applied as usual.</li>
+</ul>
+<p>This is the simple example of React. You may modify the code to fit your needs.</p>
+<h3 id="integrate-with-vue">Integrate with Vue</h3>
+<pre dir="ltr"><code class="language-javascript">import { onMounted, onUnmounted, ref, createApp } from &#39;vue&#39;;
+import Disableautofill from &#39;disableautofill&#39;;
+
+const App = {
+  setup() {
+    const formRef = ref(null);
+    let mainInstance = null;
+
+    onMounted(() =&gt; {
+      if (formRef.value) {
+        mainInstance = new Disableautofill(formRef.value, {
+          fields: [&#39;.test-pass&#39;, &#39;.test-pass2&#39;],
+          callback: () =&gt; true
+        });
+      }
+    });
+
+    onUnmounted(() =&gt; {
+      if (mainInstance) {
+        mainInstance.destroy();
+      }
+    });
+
+    return { formRef };
+  },
+  template: `
+    &lt;form ref=&quot;formRef&quot;&gt;
+      &lt;div class=&quot;input-group&quot;&gt;
+        &lt;label for=&quot;username&quot;&gt;Username&lt;/label&gt;
+        &lt;input id=&quot;username&quot; type=&quot;text&quot; name=&quot;username&quot; /&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;input-group&quot;&gt;
+        &lt;label for=&quot;password&quot;&gt;Password&lt;/label&gt;
+        &lt;input id=&quot;password&quot; type=&quot;password&quot; name=&quot;password&quot; class=&quot;test-pass&quot; /&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;input-group&quot;&gt;
+        &lt;label for=&quot;confirmPassword&quot;&gt;Confirm Password&lt;/label&gt;
+        &lt;input id=&quot;confirmPassword&quot; type=&quot;password&quot; name=&quot;confirm_password&quot; class=&quot;test-pass2&quot; /&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;button-section&quot;&gt;
+        &lt;button type=&quot;submit&quot;&gt;Submit&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/form&gt;
+  `
+};
+</code></pre>
+<p>This works with Vue 3, including <code>v-model</code>, <code>:class</code>, <code>:disabled</code> and the events listed in the <a href="#limitations">limitations</a>. Don&#39;t put <code>v-if</code> on the password input itself, because Vue can&#39;t remove the new input. Put it on a wrapper element instead.</p>
+<p>This is the simple example of Vue 3. You may modify the code to fit your needs.</p>
+<hr>
+
+  </main>
+</div>
+
+<footer>
+  <p>disableautofill.js is released under the MIT license.</p>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

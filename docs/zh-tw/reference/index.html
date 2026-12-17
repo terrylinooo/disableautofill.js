@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="zh-Hant-TW" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>disableautofill.js 文件：選項、方法與範例</title>
+  <meta name="description" content="disableautofill.js 的安裝方式、選項、方法與限制，並附純 HTML、React 和 Vue 的範例。">
+  <meta name="theme-color" content="#ffd02b">
+  <link rel="canonical" href="https://terrylinooo.github.io/disableautofill.js/zh-tw/reference/">
+  <link rel="alternate" hreflang="en" href="https://terrylinooo.github.io/disableautofill.js/reference/">
+  <link rel="alternate" hreflang="zh-Hant-TW" href="https://terrylinooo.github.io/disableautofill.js/zh-tw/reference/">
+  <link rel="alternate" hreflang="zh-Hans-CN" href="https://terrylinooo.github.io/disableautofill.js/zh-cn/reference/">
+  <link rel="alternate" hreflang="ja" href="https://terrylinooo.github.io/disableautofill.js/ja/reference/">
+  <link rel="alternate" hreflang="ko" href="https://terrylinooo.github.io/disableautofill.js/ko/reference/">
+  <link rel="alternate" hreflang="fr" href="https://terrylinooo.github.io/disableautofill.js/fr/reference/">
+  <link rel="alternate" hreflang="de" href="https://terrylinooo.github.io/disableautofill.js/de/reference/">
+  <link rel="alternate" hreflang="es" href="https://terrylinooo.github.io/disableautofill.js/es/reference/">
+  <link rel="alternate" hreflang="pt" href="https://terrylinooo.github.io/disableautofill.js/pt/reference/">
+  <link rel="alternate" hreflang="it" href="https://terrylinooo.github.io/disableautofill.js/it/reference/">
+  <link rel="alternate" hreflang="ru" href="https://terrylinooo.github.io/disableautofill.js/ru/reference/">
+  <link rel="alternate" hreflang="tr" href="https://terrylinooo.github.io/disableautofill.js/tr/reference/">
+  <link rel="alternate" hreflang="ar" href="https://terrylinooo.github.io/disableautofill.js/ar/reference/">
+  <link rel="alternate" hreflang="vi" href="https://terrylinooo.github.io/disableautofill.js/vi/reference/">
+  <link rel="alternate" hreflang="id" href="https://terrylinooo.github.io/disableautofill.js/id/reference/">
+  <link rel="alternate" hreflang="x-default" href="https://terrylinooo.github.io/disableautofill.js/reference/">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="disableautofill.js 文件：選項、方法與範例">
+  <meta property="og:description" content="disableautofill.js 的安裝方式、選項、方法與限制，並附純 HTML、React 和 Vue 的範例。">
+  <meta property="og:url" content="https://terrylinooo.github.io/disableautofill.js/zh-tw/reference/">
+  <link rel="preload" href="../../assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body class="reference">
+<a class="skip" href="#main">跳到主要內容</a>
+<header>
+  <a class="logo" dir="ltr" href="../">disableautofill.js</a>
+  <nav>
+    <a href="../#demo">試用示範</a>
+    <a href="https://github.com/terrylinooo/disableautofill.js">GitHub</a>
+    <details class="languages"><summary aria-label="語言: 繁體中文">繁體中文</summary><div><a href="../../reference/" lang="en" hreflang="en">English</a><a href="../../zh-tw/reference/" lang="zh-Hant-TW" hreflang="zh-Hant-TW" aria-current="true">繁體中文</a><a href="../../zh-cn/reference/" lang="zh-Hans-CN" hreflang="zh-Hans-CN">简体中文</a><a href="../../ja/reference/" lang="ja" hreflang="ja">日本語</a><a href="../../ko/reference/" lang="ko" hreflang="ko">한국어</a><a href="../../fr/reference/" lang="fr" hreflang="fr">Français</a><a href="../../de/reference/" lang="de" hreflang="de">Deutsch</a><a href="../../es/reference/" lang="es" hreflang="es">Español</a><a href="../../pt/reference/" lang="pt" hreflang="pt">Português</a><a href="../../it/reference/" lang="it" hreflang="it">Italiano</a><a href="../../ru/reference/" lang="ru" hreflang="ru">Русский</a><a href="../../tr/reference/" lang="tr" hreflang="tr">Türkçe</a><a href="../../ar/reference/" lang="ar" hreflang="ar">العربية</a><a href="../../vi/reference/" lang="vi" hreflang="vi">Tiếng Việt</a><a href="../../id/reference/" lang="id" hreflang="id">Bahasa Indonesia</a></div></details>
+  </nav>
+</header>
+
+<div class="manual">
+  <nav class="toc" aria-label="本頁內容">
+    <ul>
+      <li><a href="#運作原理">運作原理</a></li>
+      <li><a href="#安裝">安裝</a></li>
+      <li><a href="#使用方式">使用方式</a></li>
+      <li><a href="#從-4x-升級">從 4.x 升級</a></li>
+      <li><a href="#範例">範例</a></li>
+    </ul>
+  </nav>
+  <main id="main">
+    <h1>文件</h1>
+<h2 id="運作原理">運作原理</h2>
+<p>這個函式庫會執行以下步驟：</p>
+<ul>
+<li>把每個指定的 <code>&lt;input type=&quot;password&quot;&gt;</code> 換成新的 <code>&lt;input type=&quot;text&quot;&gt;</code>。直接修改原輸入框的 <code>type</code> 沒有用，因為 Chrome 會記得它曾經是密碼輸入框。</li>
+<li>用 CSS 屬性 <code>-webkit-text-security: disc</code> 隱藏新輸入框中的字元。輸入框裡存放的是真正的密碼，因此打字、貼上、復原和輸入法都由瀏覽器處理。</li>
+<li>在表單和新輸入框加上 <code>autocomplete=&quot;off&quot;</code> 屬性。</li>
+<li>將新輸入框的 <code>name</code> 屬性改為隨機值，避免 Google Chrome 記住你填寫的內容。送出的資料會還原為真正的名稱。</li>
+</ul>
+<p>以上步驟只會在以 Chromium 為基礎的瀏覽器中執行，例如 Chrome、Edge 和 Android 版 Chrome。在其他瀏覽器中，包括 Firefox、Safari 以及 iOS 上的所有瀏覽器，原生密碼輸入框會維持原樣，密碼管理工具的行為也不變。以文字輸入框加上遮罩的做法並非在每個瀏覽器都安全：Firefox 會在右鍵選單中顯示選取的密碼。回呼函式、<code>init()</code> 和 <code>destroy()</code> 在所有瀏覽器中都能使用。</p>
+<p>原始碼由以下幾個部分組成：</p>
+<ul>
+<li><code>Main</code>：程式進入點，負責初始化和銷毀其他元件。</li>
+<li><code>PasswordField</code>：替換密碼輸入框，並負責換回原本的輸入框。</li>
+<li><code>listen</code>：在表單送出時還原名稱，並執行回呼函式。</li>
+<li><code>EventAdapter</code>：管理 DOM 事件的新增與移除。</li>
+</ul>
+<h2 id="安裝">安裝</h2>
+<h4 id="npm">NPM</h4>
+<pre dir="ltr"><code class="language-bash">npm install disableautofill
+</code></pre>
+<p>或下載最新的發行版本。</p>
+<h2 id="使用方式">使用方式</h2>
+<pre dir="ltr"><code class="language-javascript">new Disableautofill(form, options);
+</code></pre>
+<ul>
+<li><code>form</code> CSS 選擇器或 DOM 元素。</li>
+<li><code>options</code> 選項。</li>
+</ul>
+<h3 id="選項">選項</h3>
+<div class="table"><table>
+<thead>
+<tr>
+<th>選項</th>
+<th>預設值</th>
+<th>型別</th>
+<th>說明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>fields</td>
+<td>[]</td>
+<td>array</td>
+<td>表單中密碼輸入框的 CSS 選擇器，例如：<code>[&#39;.newpass&#39;, &#39;#newpass2&#39;]</code>。表單中所有符合的 <code>type=&quot;password&quot;</code> 輸入框都會被替換，其他元素一律忽略。</td>
+</tr>
+<tr>
+<td>callback</td>
+<td>null</td>
+<td>function</td>
+<td>用來驗證表單欄位，或執行其他你需要的處理。它會收到表單，其中的名稱和值都是真正的資料。回傳 <code>false</code> 可以阻止送出。</td>
+</tr>
+<tr>
+<td>asterisk</td>
+<td></td>
+<td>string</td>
+<td><strong>已棄用。</strong> 自 5.0 起除了在主控台顯示警告之外，沒有任何作用。遮罩由瀏覽器繪製。</td>
+</tr>
+</tbody></table>
+</div>
+<h3 id="表單送出">表單送出</h3>
+<ul>
+<li>表單由瀏覽器送出，因此約束驗證（constraint validation）、所點擊按鈕的 <code>name</code> 和 <code>value</code>，以及 <code>event.preventDefault()</code>（在你自己的 <code>submit</code> 監聽器中呼叫）都能照常運作。</li>
+<li>回呼函式會在你自己的 <code>submit</code> 監聽器之前執行。即使它回傳 <code>false</code>，這些監聽器仍會執行，所以如果你用 JavaScript 送出表單資料，請檢查 <code>event.defaultPrevented</code>。</li>
+<li><code>new FormData(form)</code> 一律包含真正的名稱。至於輸入框本身（例如 <code>form.password</code>），在表單本身的 <code>submit</code> 監聽器，或其上層元素的冒泡階段監聽器中，會是真正的名稱。<code>document</code> 或 <code>window</code> 上的捕獲階段監聽器則會在名稱還原之前執行。</li>
+<li><code>form.submit()</code> 會送出真正的資料，但不會執行回呼函式。請改用 <code>form.requestSubmit()</code>。</li>
+</ul>
+<h3 id="公開方法">公開方法</h3>
+<h4 id="destroy"><code>destroy()</code></h4>
+<p>移除函式庫的事件監聽器，並換回原本的密碼輸入框，同時保留目前的值。從這時起，Chrome 會再次將它們視為密碼欄位。</p>
+<h4 id="init"><code>init()</code></h4>
+<p>初始化腳本時預設會呼叫這個方法。你可以在呼叫 <code>destroy()</code> 方法之後，用它重新初始化腳本，也可以用它替換後來才加入表單的密碼輸入框。</p>
+<p><a id="limitations"></a></p>
+<h3 id="限制">限制</h3>
+<p><strong>請盡早執行腳本。</strong> 在執行之前，頁面上存在的是真正的密碼欄位。Chrome 可能已經填入使用者名稱，而這個結果不會被復原。</p>
+<p><strong>密碼輸入框會變成另一個元素。</strong> 新輸入框會沿用原本的屬性（<code>type</code>、<code>name</code>、<code>value</code> 和 <code>list</code> 除外）、目前的值、焦點和選取範圍。如果你的程式碼先前已取得原輸入框的參照，以下操作仍然有效：</p>
+<ul>
+<li>讀取和寫入它的 <code>value</code>。</li>
+<li>修改它的屬性，例如 <code>disabled</code>、<code>class</code> 和 <code>style</code>，但 <code>type</code>、<code>value</code> 和 <code>list</code> 除外。</li>
+<li>它的 <code>focus</code>、<code>blur</code>、<code>keydown</code>、<code>keypress</code>、<code>keyup</code>、<code>input</code> 和 <code>change</code> 監聽器。它們會收到事件的副本。</li>
+</ul>
+<p>除此之外都無效，例如 <code>focus()</code>、<code>select()</code>、<code>setCustomValidity()</code>，或是 <code>paste</code> 的監聽器。請在初始化之後重新取得元素。<code>input[type=password]</code> 之類的選擇器不會選到新輸入框。你在新輸入框上修改的屬性，不會在 <code>destroy()</code> 時帶回原輸入框。</p>
+<p><strong>「顯示密碼」按鈕</strong>無法靠修改 <code>type</code> 來實現，因為遮罩會一直存在。這個函式庫不提供這種按鈕。</p>
+<p><strong>從輸入框複製、剪下和拖曳</strong>密碼都會被阻擋，和原生密碼輸入框一樣。Chrome 的右鍵選單只會顯示遮罩字元。在 Linux 上，Chrome 會將選取的文字放入主要選取區（primary selection，按滑鼠中鍵貼上），原生密碼輸入框也是如此。</p>
+<p><strong>瀏覽器會把密碼當成一般文字處理</strong>，因此會失去原生密碼輸入框的部分保護：</p>
+<ul>
+<li>密碼會暴露在無障礙樹（accessibility tree）中。螢幕報讀軟體可能會把它唸出來，其他能存取無障礙樹的軟體也能讀取它。</li>
+<li>如果伺服器直接以頁面回應表單的 POST 請求，Chrome 會將送出的資料（包括密碼）以未加密的形式儲存在使用者設定檔的工作階段檔案中。請以重新導向回應（例如 <code>303 See Other</code>），或用 <code>fetch</code> 送出表單。4.x 也有這個問題。</li>
+<li>絕對不要在含有密碼的表單使用 <code>method=&quot;get&quot;</code>。</li>
+<li>行動裝置鍵盤和輸入法可能會學習輸入的內容，和任何文字輸入框一樣。這一點尚未經過驗證。</li>
+</ul>
+<p><strong>呼叫 <code>form.reset()</code> 之後</strong>，如果輸入框有預設值，密碼在下一個 task 之前會是空的。緊接著用 <code>form.requestSubmit()</code> 送出時，會送出預設值，除非輸入框設有 <code>required</code>：這時驗證會阻止送出。緊接著執行的 <code>new FormData(form)</code> 和 <code>form.submit()</code> 則會包含空的密碼。</p>
+<p><strong>擴充功能</strong>（例如第三方密碼管理工具）仍然可能辨識出這個欄位。</p>
+<p><a id="migrating-from-4x"></a></p>
+<h2 id="從-4x-升級">從 4.x 升級</h2>
+<ul>
+<li>在不以 Chromium 為基礎的瀏覽器中，會保留原生密碼輸入框，密碼管理工具也照常運作。</li>
+<li>密碼輸入框會被新元素取代。請在初始化之後再取得元素參照，並查看<a href="#limitations">限制</a>。</li>
+<li>輸入框中存放的是真正的密碼，而不是星號。讀取 <code>input.value</code> 的程式碼會取得密碼。</li>
+<li><code>asterisk</code> 選項已沒有作用，請將它移除。</li>
+<li><code>fields</code> 只會套用到屬於該表單的輸入框，而且會套用到所有符合選擇器的輸入框，而不是只有第一個。</li>
+<li>表單由瀏覽器自行送出，不再由函式庫呼叫 <code>form.submit()</code>。如果你的任一個 <code>submit</code> 監聽器呼叫了 <code>preventDefault()</code>，表單就不會再送出。由你的程式碼自行觸發的 <code>submit</code> 事件也不會送出表單，請使用 <code>form.requestSubmit()</code>。</li>
+<li>回呼函式會同步執行，並且在你自己的 <code>submit</code> 監聽器之前執行。如果它拋出錯誤，表單就不會送出。</li>
+<li><code>destroy()</code> 不再用初始化之前的副本取代表單。表單、其他輸入框、它們的值以及你的事件監聽器都不會受到影響。</li>
+<li><code>data-orig-type</code> 屬性和內部的 <code>getState()</code> 方法已移除。</li>
+<li>CommonJS 版本的檔案現在是 <code>dist/disableautofill.cjs</code>，而不是 <code>dist/disableautofill.cjs.js</code>。只有在你以路徑引用該檔案時才會受影響。</li>
+</ul>
+<h2 id="範例">範例</h2>
+<p>假設你有一個像這樣的表單：</p>
+<pre dir="ltr"><code class="language-html">&lt;form id=&quot;testForm&quot; method=&quot;post&quot; action=&quot;/&quot;&gt;
+  &lt;div class=&quot;input-group&quot;&gt;
+    &lt;label&gt;Username&lt;/label&gt;
+    &lt;input type=&quot;text&quot; name=&quot;username&quot; /&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;input-group&quot;&gt;
+    &lt;label&gt;Password&lt;/label&gt;
+    &lt;input type=&quot;password&quot; name=&quot;password&quot; class=&quot;test-pass&quot; /&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;input-group&quot;&gt;
+    &lt;label&gt;Confirm password&lt;/label&gt;
+    &lt;input type=&quot;password&quot; name=&quot;confirm_password&quot; class=&quot;test-pass2&quot; /&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;button-section&quot;&gt;
+    &lt;button type=&quot;submit&quot;&gt;Submit&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/form&gt;
+</code></pre>
+<h3 id="在瀏覽器中使用">在瀏覽器中使用</h3>
+<h4 id="umd">UMD</h4>
+<p>在 HTML 文件中用 <code>&lt;script&gt;</code> 標籤引入 UMD 套件的 JavaScript 檔案。</p>
+<pre dir="ltr"><code class="language-html">&lt;script src=&quot;./dist/disableautofill.js&quot;&gt;&lt;/script&gt;
+</code></pre>
+<p>接著，在下一個 <code>&lt;script&gt;</code> 區塊中初始化腳本。</p>
+<pre dir="ltr"><code class="language-javascript">const checkForm = (form) =&gt; {
+  if (
+    form.password.value === &#39;&#39; ||
+    form.confirm_password.value === &#39;&#39;
+  ) {
+    alert(&#39;Cannot leave Password field blank.&#39;);
+    form.password.focus();
+    return false;
+  }
+  if (form.username.value === &#39;&#39;) {
+    alert(&#39;Cannot leave User Id field blank.&#39;);
+    form.username.focus();
+    return false;
+  }
+  return true;
+};
+
+new Disableautofill(&#39;#testForm&#39;, {
+  &#39;fields&#39;: [
+    &#39;.test-pass&#39;,
+    &#39;.test-pass2&#39;
+  ],
+  &#39;callback&#39;: checkForm
+});
+</code></pre>
+<h4 id="es-module">ES module</h4>
+<p>你也可以使用 ES module。</p>
+<pre dir="ltr"><code class="language-html">&lt;script type=&quot;module&quot; src=&quot;./dist/disableautofill.es.js&quot;&gt;&lt;/script&gt;
+</code></pre>
+<p>接著，在後面的 <code>&lt;script&gt;</code> 區塊中初始化腳本。由於模組是非同步載入的，必須等 DOM 完全載入後才能初始化腳本，否則可能會遇到 <em>Disableautofill is undefined</em> 錯誤。</p>
+<pre dir="ltr"><code class="language-javascript">window.addEventListener(&#39;DOMContentLoaded&#39;, () =&gt; {
+  new Disableautofill(&#39;#testForm&#39;, {
+    &#39;fields&#39;: [
+      &#39;.test-pass&#39;,
+      &#39;.test-pass2&#39;
+    ],
+    &#39;callback&#39;: checkForm
+  });
+});
+</code></pre>
+<p><code>checkForm</code> 函式與 UMD 範例中的相同。</p>
+<h3 id="搭配打包工具">搭配打包工具</h3>
+<pre dir="ltr"><code class="language-javascript">import Disableautofill from &#39;disableautofill&#39;;
+
+new Disableautofill(&#39;#testForm&#39;, {
+  &#39;fields&#39;: [
+    &#39;.test-pass&#39;,
+    &#39;.test-pass2&#39;
+  ],
+  &#39;callback&#39;: checkForm
+});
+</code></pre>
+<h3 id="整合-react">整合 React</h3>
+<pre dir="ltr"><code class="language-javascript">import React, { useEffect, useRef } from &#39;react&#39;;
+import Disableautofill from &#39;disableautofill&#39;;
+
+const LoginFormComponent = () =&gt; {
+  const formRef = useRef(null);
+  let mainInstance = null;
+
+  useEffect(() =&gt; {
+    if (formRef.current) {
+      mainInstance = new Disableautofill(formRef.current, {
+        fields: [&#39;.test-pass&#39;, &#39;.test-pass2&#39;],
+        callback: () =&gt; true
+      });
+    }
+
+    return () =&gt; {
+      if (mainInstance) {
+        mainInstance.destroy();
+      }
+    };
+  }, []);
+
+  return (
+    &lt;form ref={formRef}&gt;
+      &lt;div className=&quot;input-group&quot;&gt;
+        &lt;label&gt;Username&lt;/label&gt;
+        &lt;input type=&quot;text&quot; name=&quot;username&quot; /&gt;
+      &lt;/div&gt;
+      &lt;div className=&quot;input-group&quot;&gt;
+        &lt;label&gt;Password&lt;/label&gt;
+        &lt;input type=&quot;password&quot; name=&quot;password&quot; className=&quot;test-pass&quot; /&gt;
+      &lt;/div&gt;
+      &lt;div className=&quot;input-group&quot;&gt;
+        &lt;label&gt;Confirm password&lt;/label&gt;
+        &lt;input type=&quot;password&quot; name=&quot;confirm_password&quot; className=&quot;test-pass2&quot; /&gt;
+      &lt;/div&gt;
+      &lt;div className=&quot;button-section&quot;&gt;
+        &lt;button type=&quot;submit&quot;&gt;Submit&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/form&gt;
+  );
+};
+
+export default LoginFormComponent;
+</code></pre>
+<p>適用於 React 18 和 19，包括 <code>StrictMode</code>。React 並不知道新輸入框的存在，因此請記住以下規則：</p>
+<ul>
+<li><strong>不要用 <code>value</code> 和 <code>onChange</code> 控制密碼輸入框。</strong> <code>onChange</code> 不會被呼叫，而且下一次渲染會把輸入框重設為舊的 state。請讓它保持非受控（uncontrolled），並在送出時從 <code>new FormData(form)</code> 讀取密碼，或從 ref（<code>ref.current.value</code>）讀取。如果你需要在輸入過程中取得密碼，請在表單上監聽：<code>&lt;form onInput={(e) =&gt; e.target.matches(&#39;.test-pass&#39;) &amp;&amp; setPassword(e.target.value)}&gt;</code>。密碼輸入框上的其他事件 prop（例如 <code>onBlur</code>）也不會被呼叫。</li>
+<li><strong>為密碼輸入框加上專屬的外層元素</strong>，就像上面的 <code>.input-group</code>。否則，當 React 移除該輸入框，或在它正前方插入元素（例如錯誤訊息）時，會拋出錯誤。請把條件放在外層元素上：<code>{visible &amp;&amp; &lt;div&gt;&lt;input type=&quot;password&quot; /&gt;&lt;/div&gt;}</code>。</li>
+<li><code>className</code>、<code>style</code> 和 <code>disabled</code> 等 prop 會照常套用。</li>
+</ul>
+<p>這是 React 的簡單範例，你可以依照需求修改程式碼。</p>
+<h3 id="整合-vue">整合 Vue</h3>
+<pre dir="ltr"><code class="language-javascript">import { onMounted, onUnmounted, ref, createApp } from &#39;vue&#39;;
+import Disableautofill from &#39;disableautofill&#39;;
+
+const App = {
+  setup() {
+    const formRef = ref(null);
+    let mainInstance = null;
+
+    onMounted(() =&gt; {
+      if (formRef.value) {
+        mainInstance = new Disableautofill(formRef.value, {
+          fields: [&#39;.test-pass&#39;, &#39;.test-pass2&#39;],
+          callback: () =&gt; true
+        });
+      }
+    });
+
+    onUnmounted(() =&gt; {
+      if (mainInstance) {
+        mainInstance.destroy();
+      }
+    });
+
+    return { formRef };
+  },
+  template: `
+    &lt;form ref=&quot;formRef&quot;&gt;
+      &lt;div class=&quot;input-group&quot;&gt;
+        &lt;label for=&quot;username&quot;&gt;Username&lt;/label&gt;
+        &lt;input id=&quot;username&quot; type=&quot;text&quot; name=&quot;username&quot; /&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;input-group&quot;&gt;
+        &lt;label for=&quot;password&quot;&gt;Password&lt;/label&gt;
+        &lt;input id=&quot;password&quot; type=&quot;password&quot; name=&quot;password&quot; class=&quot;test-pass&quot; /&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;input-group&quot;&gt;
+        &lt;label for=&quot;confirmPassword&quot;&gt;Confirm Password&lt;/label&gt;
+        &lt;input id=&quot;confirmPassword&quot; type=&quot;password&quot; name=&quot;confirm_password&quot; class=&quot;test-pass2&quot; /&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;button-section&quot;&gt;
+        &lt;button type=&quot;submit&quot;&gt;Submit&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/form&gt;
+  `
+};
+</code></pre>
+<p>適用於 Vue 3，包括 <code>v-model</code>、<code>:class</code>、<code>:disabled</code> 以及<a href="#limitations">限制</a>中列出的事件。不要把 <code>v-if</code> 直接加在密碼輸入框上，因為 Vue 無法移除新輸入框。請改為加在外層元素上。</p>
+<p>這是 Vue 3 的簡單範例，你可以依照需求修改程式碼。</p>
+<hr>
+
+  </main>
+</div>
+
+<footer>
+  <p>disableautofill.js 以 MIT 授權條款釋出。</p>
+</footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

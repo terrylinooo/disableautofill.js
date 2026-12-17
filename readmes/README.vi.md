@@ -6,6 +6,8 @@
 
 [English](../README.md) | [繁體中文](README.zh-tw.md) | [简体中文](README.zh-cn.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | [Español](README.es.md) | [Português](README.pt.md) | [Italiano](README.it.md) | [Русский](README.ru.md) | [Türkçe](README.tr.md) | [العربية](README.ar.md) | Tiếng Việt | [Bahasa Indonesia](README.id.md)
 
+**[Thử bản demo](https://terrylinooo.github.io/disableautofill.js/vi/#demo)** | **[Tài liệu](https://terrylinooo.github.io/disableautofill.js/vi/reference/)**
+
 Giải pháp đơn giản nhất để tắt tính năng tự động điền và tự động hoàn thành của Google Chrome.
 
 Phiên bản 5 có các thay đổi không tương thích ngược, xem [Nâng cấp từ 4.x](#migrating-from-4x).

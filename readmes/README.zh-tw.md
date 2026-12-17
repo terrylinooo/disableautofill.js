@@ -6,6 +6,8 @@
 
 [English](../README.md) | 繁體中文 | [简体中文](README.zh-cn.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | [Español](README.es.md) | [Português](README.pt.md) | [Italiano](README.it.md) | [Русский](README.ru.md) | [Türkçe](README.tr.md) | [العربية](README.ar.md) | [Tiếng Việt](README.vi.md) | [Bahasa Indonesia](README.id.md)
 
+**[試用示範](https://terrylinooo.github.io/disableautofill.js/zh-tw/#demo)** | **[文件](https://terrylinooo.github.io/disableautofill.js/zh-tw/reference/)**
+
 停用 Google Chrome 自動填入與自動完成功能最簡單的方法。
 
 第 5 版包含不相容的變更，請參閱[從 4.x 升級](#migrating-from-4x)。

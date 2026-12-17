@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="{{tag}}" dir="{{dir}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{docsTitle}}</title>
+  <meta name="description" content="{{docsDescription}}">
+  <meta name="theme-color" content="#ffd02b">
+  <link rel="canonical" href="{{url}}">
+  {{alternates}}
+  <link rel="icon" href="{{root}}assets/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{docsTitle}}">
+  <meta property="og:description" content="{{docsDescription}}">
+  <meta property="og:url" content="{{url}}">
+  <link rel="preload" href="{{root}}assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{root}}assets/site.css">
+</head>
+<body class="reference">
+<a class="skip" href="#main">{{skip}}</a>
+<header>
+  <a class="logo" dir="ltr" href="../">disableautofill.js</a>
+  <nav>
+    <a href="../#demo">{{demo}}</a>
+    <a href="https://github.com/terrylinooo/disableautofill.js">GitHub</a>
+    {{languages}}
+  </nav>
+</header>
+
+<div class="manual">
+  <nav class="toc" aria-label="{{onThisPage}}">
+    <ul>
+      {{toc}}
+    </ul>
+  </nav>
+  <main id="main">
+    <h1>{{docs}}</h1>
+{{content}}
+  </main>
+</div>
+
+<footer>
+  <p>{{license}}</p>
+</footer>
+<script src="{{root}}assets/site.js"></script>
+</body>
+</html>

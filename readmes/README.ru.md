@@ -6,6 +6,8 @@
 
 [English](../README.md) | [繁體中文](README.zh-tw.md) | [简体中文](README.zh-cn.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | [Español](README.es.md) | [Português](README.pt.md) | [Italiano](README.it.md) | Русский | [Türkçe](README.tr.md) | [العربية](README.ar.md) | [Tiếng Việt](README.vi.md) | [Bahasa Indonesia](README.id.md)
 
+**[Открыть демо](https://terrylinooo.github.io/disableautofill.js/ru/#demo)** | **[Документация](https://terrylinooo.github.io/disableautofill.js/ru/reference/)**
+
 Самый простой способ отключить автозаполнение и автодополнение в Google Chrome.
 
 Версия 5 содержит несовместимые изменения, см. [Переход с версии 4.x](#migrating-from-4x).

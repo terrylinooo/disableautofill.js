@@ -6,6 +6,8 @@
 
 [English](../README.md) | [繁體中文](README.zh-tw.md) | [简体中文](README.zh-cn.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | [Español](README.es.md) | [Português](README.pt.md) | [Italiano](README.it.md) | [Русский](README.ru.md) | [Türkçe](README.tr.md) | [العربية](README.ar.md) | [Tiếng Việt](README.vi.md) | Bahasa Indonesia
 
+**[Coba demo](https://terrylinooo.github.io/disableautofill.js/id/#demo)** | **[Dokumentasi](https://terrylinooo.github.io/disableautofill.js/id/reference/)**
+
 Solusi termudah untuk menonaktifkan fitur isi otomatis dan pelengkapan otomatis Google Chrome.
 
 Versi 5 memuat perubahan yang tidak kompatibel dengan versi sebelumnya, lihat [Migrasi dari 4.x](#migrating-from-4x).

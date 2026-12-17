@@ -6,6 +6,8 @@
 
 [English](../README.md) | [繁體中文](README.zh-tw.md) | [简体中文](README.zh-cn.md) | 日本語 | [한국어](README.ko.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | [Español](README.es.md) | [Português](README.pt.md) | [Italiano](README.it.md) | [Русский](README.ru.md) | [Türkçe](README.tr.md) | [العربية](README.ar.md) | [Tiếng Việt](README.vi.md) | [Bahasa Indonesia](README.id.md)
 
+**[デモを試す](https://terrylinooo.github.io/disableautofill.js/ja/#demo)** | **[ドキュメント](https://terrylinooo.github.io/disableautofill.js/ja/reference/)**
+
 Google Chrome の自動入力とオートコンプリート機能を無効にする、最も簡単な方法です。
 
 バージョン 5 には破壊的変更が含まれます。[4.x からの移行](#migrating-from-4x)を参照してください。

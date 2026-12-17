@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="vi" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tài liệu disableautofill.js: tùy chọn, phương thức và ví dụ</title>
+  <meta name="description" content="Cách cài đặt disableautofill.js, các tùy chọn, phương thức và hạn chế, kèm ví dụ cho HTML thuần, React và Vue.">
+  <meta name="theme-color" content="#ffd02b">
+  <link rel="canonical" href="https://terrylinooo.github.io/disableautofill.js/vi/reference/">
+  <link rel="alternate" hreflang="en" href="https://terrylinooo.github.io/disableautofill.js/reference/">
+  <link rel="alternate" hreflang="zh-Hant-TW" href="https://terrylinooo.github.io/disableautofill.js/zh-tw/reference/">
+  <link rel="alternate" hreflang="zh-Hans-CN" href="https://terrylinooo.github.io/disableautofill.js/zh-cn/reference/">
+  <link rel="alternate" hreflang="ja" href="https://terrylinooo.github.io/disableautofill.js/ja/reference/">
+  <link rel="alternate" hreflang="ko" href="https://terrylinooo.github.io/disableautofill.js/ko/reference/">
+  <link rel="alternate" hreflang="fr" href="https://terrylinooo.github.io/disableautofill.js/fr/reference/">
+  <link rel="alternate" hreflang="de" href="https://terrylinooo.github.io/disableautofill.js/de/reference/">
+  <link rel="alternate" hreflang="es" href="https://terrylinooo.github.io/disableautofill.js/es/reference/">
+  <link rel="alternate" hreflang="pt" href="https://terrylinooo.github.io/disableautofill.js/pt/reference/">
+  <link rel="alternate" hreflang="it" href="https://terrylinooo.github.io/disableautofill.js/it/reference/">
+  <link rel="alternate" hreflang="ru" href="https://terrylinooo.github.io/disableautofill.js/ru/reference/">
+  <link rel="alternate" hreflang="tr" href="https://terrylinooo.github.io/disableautofill.js/tr/reference/">
+  <link rel="alternate" hreflang="ar" href="https://terrylinooo.github.io/disableautofill.js/ar/reference/">
+  <link rel="alternate" hreflang="vi" href="https://terrylinooo.github.io/disableautofill.js/vi/reference/">
+  <link rel="alternate" hreflang="id" href="https://terrylinooo.github.io/disableautofill.js/id/reference/">
+  <link rel="alternate" hreflang="x-default" href="https://terrylinooo.github.io/disableautofill.js/reference/">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Tài liệu disableautofill.js: tùy chọn, phương thức và ví dụ">
+  <meta property="og:description" content="Cách cài đặt disableautofill.js, các tùy chọn, phương thức và hạn chế, kèm ví dụ cho HTML thuần, React và Vue.">
+  <meta property="og:url" content="https://terrylinooo.github.io/disableautofill.js/vi/reference/">
+  <link rel="preload" href="../../assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body class="reference">
+<a class="skip" href="#main">Chuyển đến nội dung</a>
+<header>
+  <a class="logo" dir="ltr" href="../">disableautofill.js</a>
+  <nav>
+    <a href="../#demo">Thử bản demo</a>
+    <a href="https://github.com/terrylinooo/disableautofill.js">GitHub</a>
+    <details class="languages"><summary aria-label="Ngôn ngữ: Tiếng Việt">Tiếng Việt</summary><div><a href="../../reference/" lang="en" hreflang="en">English</a><a href="../../zh-tw/reference/" lang="zh-Hant-TW" hreflang="zh-Hant-TW">繁體中文</a><a href="../../zh-cn/reference/" lang="zh-Hans-CN" hreflang="zh-Hans-CN">简体中文</a><a href="../../ja/reference/" lang="ja" hreflang="ja">日本語</a><a href="../../ko/reference/" lang="ko" hreflang="ko">한국어</a><a href="../../fr/reference/" lang="fr" hreflang="fr">Français</a><a href="../../de/reference/" lang="de" hreflang="de">Deutsch</a><a href="../../es/reference/" lang="es" hreflang="es">Español</a><a href="../../pt/reference/" lang="pt" hreflang="pt">Português</a><a href="../../it/reference/" lang="it" hreflang="it">Italiano</a><a href="../../ru/reference/" lang="ru" hreflang="ru">Русский</a><a href="../../tr/reference/" lang="tr" hreflang="tr">Türkçe</a><a href="../../ar/reference/" lang="ar" hreflang="ar">العربية</a><a href="../../vi/reference/" lang="vi" hreflang="vi" aria-current="true">Tiếng Việt</a><a href="../../id/reference/" lang="id" hreflang="id">Bahasa Indonesia</a></div></details>
+  </nav>
+</header>
+
+<div class="manual">
+  <nav class="toc" aria-label="Trên trang này">
+    <ul>
+      <li><a href="#nguyên-lý-hoạt-động">Nguyên lý hoạt động</a></li>
+      <li><a href="#cài-đặt">Cài đặt</a></li>
+      <li><a href="#cách-dùng">Cách dùng</a></li>
+      <li><a href="#nâng-cấp-từ-4x">Nâng cấp từ 4.x</a></li>
+      <li><a href="#ví-dụ">Ví dụ</a></li>
+    </ul>
+  </nav>
+  <main id="main">
+    <h1>Tài liệu</h1>
+<h2 id="nguyên-lý-hoạt-động">Nguyên lý hoạt động</h2>
+<p>Thư viện này thực hiện các bước sau:</p>
+<ul>
+<li>Thay mỗi <code>&lt;input type=&quot;password&quot;&gt;</code> được cấu hình bằng một <code>&lt;input type=&quot;text&quot;&gt;</code> mới. Đổi <code>type</code> của input hiện có không có tác dụng, vì Chrome vẫn nhớ rằng nó từng là input mật khẩu.</li>
+<li>Ẩn các ký tự của input mới bằng thuộc tính CSS <code>-webkit-text-security: disc</code>. Input chứa mật khẩu thật, nên việc gõ, dán, hoàn tác và bộ gõ đều do trình duyệt xử lý.</li>
+<li>Thêm thuộc tính <code>autocomplete=&quot;off&quot;</code> vào form và các input mới.</li>
+<li>Đặt giá trị ngẫu nhiên cho thuộc tính <code>name</code> của các input mới để Google Chrome không ghi nhớ nội dung bạn điền. Tên thật được khôi phục trong dữ liệu gửi đi.</li>
+</ul>
+<p>Các bước này chỉ diễn ra trên những trình duyệt dựa trên Chromium, chẳng hạn như Chrome, Edge và Chrome cho Android. Trên các trình duyệt khác, bao gồm Firefox, Safari và mọi trình duyệt trên iOS, các input mật khẩu gốc của trình duyệt được giữ nguyên, và hoạt động của trình quản lý mật khẩu cũng vậy. Input văn bản được che ký tự không phải ở đâu cũng an toàn: Firefox hiển thị mật khẩu đang được chọn trong menu ngữ cảnh. Callback, <code>init()</code> và <code>destroy()</code> hoạt động trên mọi trình duyệt.</p>
+<p>Mã nguồn gồm các phần sau:</p>
+<ul>
+<li><code>Main</code>: Đóng vai trò điểm vào, chịu trách nhiệm khởi tạo và hủy các thành phần khác.</li>
+<li><code>PasswordField</code>: Thay thế input mật khẩu và đưa nó trở lại.</li>
+<li><code>listen</code>: Khôi phục tên khi form được gửi và chạy callback.</li>
+<li><code>EventAdapter</code>: Quản lý việc thêm và gỡ các sự kiện DOM.</li>
+</ul>
+<h2 id="cài-đặt">Cài đặt</h2>
+<h4 id="npm">NPM</h4>
+<pre dir="ltr"><code class="language-bash">npm install disableautofill
+</code></pre>
+<p>hoặc tải bản phát hành mới nhất.</p>
+<h2 id="cách-dùng">Cách dùng</h2>
+<pre dir="ltr"><code class="language-javascript">new Disableautofill(form, options);
+</code></pre>
+<ul>
+<li><code>form</code> Bộ chọn CSS hoặc phần tử DOM.</li>
+<li><code>options</code> Các tùy chọn.</li>
+</ul>
+<h3 id="tùy-chọn">Tùy chọn</h3>
+<div class="table"><table>
+<thead>
+<tr>
+<th>tùy chọn</th>
+<th>mặc định</th>
+<th>kiểu</th>
+<th>ghi chú</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>fields</td>
+<td>[]</td>
+<td>array</td>
+<td>Các bộ chọn CSS của những input mật khẩu trong form. Ví dụ: <code>[&#39;.newpass&#39;, &#39;#newpass2&#39;]</code>. Mọi input <code>type=&quot;password&quot;</code> khớp trong form đều được thay thế, những phần tử khác bị bỏ qua.</td>
+</tr>
+<tr>
+<td>callback</td>
+<td>null</td>
+<td>function</td>
+<td>Dùng để kiểm tra các trường của form hoặc làm việc khác tùy ý. Hàm này nhận form với tên và giá trị thật. Trả về <code>false</code> để dừng việc gửi form.</td>
+</tr>
+<tr>
+<td>asterisk</td>
+<td></td>
+<td>string</td>
+<td><strong>Không còn được khuyến nghị (deprecated).</strong> Không có tác dụng kể từ 5.0, ngoại trừ một cảnh báo trong console. Trình duyệt tự vẽ ký tự che.</td>
+</tr>
+</tbody></table>
+</div>
+<h3 id="gửi-form">Gửi form</h3>
+<ul>
+<li>Form do trình duyệt gửi, nên việc kiểm tra ràng buộc (constraint validation), <code>name</code> và <code>value</code> của nút được nhấp, cũng như <code>event.preventDefault()</code> trong các listener <code>submit</code> của bạn vẫn hoạt động như bình thường.</li>
+<li>Callback chạy trước các listener <code>submit</code> của bạn. Các listener này vẫn chạy khi callback trả về <code>false</code>, vì vậy hãy kiểm tra <code>event.defaultPrevented</code> nếu bạn gửi form bằng JavaScript.</li>
+<li><code>new FormData(form)</code> luôn chứa tên thật. Bản thân các input, chẳng hạn như <code>form.password</code>, mang tên thật trong các listener <code>submit</code> gắn trên chính form, hoặc trong các listener ở pha nổi bọt (bubbling) gắn trên phần tử tổ tiên của form. Các listener ở pha bắt (capturing) trên <code>document</code> hoặc <code>window</code> chạy trước khi tên được khôi phục.</li>
+<li><code>form.submit()</code> gửi dữ liệu thật nhưng không chạy callback. Hãy dùng <code>form.requestSubmit()</code> thay thế.</li>
+</ul>
+<h3 id="các-phương-thức-công-khai">Các phương thức công khai</h3>
+<h4 id="destroy"><code>destroy()</code></h4>
+<p>Gỡ các event listener của thư viện và đưa các input mật khẩu ban đầu trở lại, kèm theo giá trị hiện tại. Kể từ lúc đó, Chrome lại xem chúng là trường mật khẩu.</p>
+<h4 id="init"><code>init()</code></h4>
+<p>Phương thức này mặc định được gọi khi bạn khởi tạo script. Bạn có thể gọi phương thức này để khởi tạo lại script sau khi gọi phương thức <code>destroy()</code>, hoặc để thay thế các input mật khẩu được thêm vào form sau đó.</p>
+<p><a id="limitations"></a></p>
+<h3 id="hạn-chế">Hạn chế</h3>
+<p><strong>Hãy chạy script càng sớm càng tốt.</strong> Trước thời điểm đó, trang vẫn chứa một trường mật khẩu thật. Chrome có thể đã điền sẵn tên người dùng, và việc này không được hoàn tác.</p>
+<p><strong>Input mật khẩu là một phần tử khác.</strong> Input mới tiếp nhận các thuộc tính (trừ <code>type</code>, <code>name</code>, <code>value</code> và <code>list</code>), giá trị hiện tại, trạng thái focus và vùng chọn. Nếu trước đó mã của bạn đã giữ tham chiếu đến input ban đầu, những điều sau vẫn hoạt động:</p>
+<ul>
+<li>Đọc và ghi <code>value</code> của nó.</li>
+<li>Thay đổi các thuộc tính của nó, chẳng hạn như <code>disabled</code>, <code>class</code> và <code>style</code>, ngoại trừ <code>type</code>, <code>value</code> và <code>list</code>.</li>
+<li>Các listener <code>focus</code>, <code>blur</code>, <code>keydown</code>, <code>keypress</code>, <code>keyup</code>, <code>input</code> và <code>change</code> của nó. Chúng nhận một bản sao của sự kiện.</li>
+</ul>
+<p>Mọi thứ khác đều không hoạt động, chẳng hạn như <code>focus()</code>, <code>select()</code>, <code>setCustomValidity()</code> hay các listener cho <code>paste</code>. Hãy truy vấn lại phần tử sau khi khởi tạo. Các bộ chọn như <code>input[type=password]</code> không khớp với input mới. Những thuộc tính bạn thay đổi trên input mới không được <code>destroy()</code> chuyển sang input ban đầu.</p>
+<p><strong>Nút &quot;hiện mật khẩu&quot;</strong> không thể hoạt động bằng cách đổi <code>type</code>, vì lớp che vẫn còn. Thư viện không cung cấp nút này.</p>
+<p><strong>Việc sao chép, cắt và kéo</strong> mật khẩu ra khỏi input bị chặn, giống như với input mật khẩu gốc của trình duyệt. Menu ngữ cảnh của Chrome chỉ hiển thị các ký tự che. Trên Linux, Chrome đưa văn bản được chọn vào vùng chọn chính (primary selection, dán bằng nút chuột giữa), và với input mật khẩu gốc Chrome cũng làm như vậy.</p>
+<p><strong>Trình duyệt xem mật khẩu như văn bản thông thường</strong>, nên một số cơ chế bảo vệ của input mật khẩu gốc không còn nữa:</p>
+<ul>
+<li>Mật khẩu bị lộ trong cây trợ năng (accessibility tree). Trình đọc màn hình có thể đọc to mật khẩu, và phần mềm khác có quyền truy cập cây này có thể đọc được nó.</li>
+<li>Nếu máy chủ phản hồi trực tiếp yêu cầu POST của form bằng một trang, Chrome sẽ lưu dữ liệu đã gửi, bao gồm cả mật khẩu, ở dạng không mã hóa trong các tệp phiên thuộc hồ sơ của người dùng. Hãy phản hồi bằng một chuyển hướng (chẳng hạn như <code>303 See Other</code>), hoặc gửi form bằng <code>fetch</code>. Điều này cũng áp dụng cho 4.x.</li>
+<li>Tuyệt đối không dùng <code>method=&quot;get&quot;</code> cho form có mật khẩu.</li>
+<li>Bàn phím di động và bộ gõ có thể học nội dung được gõ, như với mọi input văn bản. Điều này chưa được kiểm chứng.</li>
+</ul>
+<p><strong>Sau <code>form.reset()</code></strong>, mật khẩu sẽ trống cho đến tác vụ (task) tiếp theo nếu input có giá trị mặc định. Nếu gửi form bằng <code>form.requestSubmit()</code> ngay sau đó, giá trị mặc định sẽ được gửi đi, trừ khi input là <code>required</code>: khi đó bước kiểm tra sẽ chặn việc gửi. <code>new FormData(form)</code> và <code>form.submit()</code> ngay sau đó chứa mật khẩu trống.</p>
+<p><strong>Các tiện ích mở rộng</strong> như trình quản lý mật khẩu của bên thứ ba vẫn có thể nhận ra trường này.</p>
+<p><a id="migrating-from-4x"></a></p>
+<h2 id="nâng-cấp-từ-4x">Nâng cấp từ 4.x</h2>
+<ul>
+<li>Trên các trình duyệt không dựa trên Chromium, các input mật khẩu gốc của trình duyệt được giữ lại, và trình quản lý mật khẩu của chúng cũng vậy.</li>
+<li>Các input mật khẩu được thay bằng phần tử mới. Hãy lấy tham chiếu sau khi khởi tạo và xem phần <a href="#limitations">hạn chế</a>.</li>
+<li>Các input chứa mật khẩu thật thay vì dấu sao. Mã đọc <code>input.value</code> sẽ nhận được mật khẩu.</li>
+<li>Tùy chọn <code>asterisk</code> không có tác dụng. Hãy xóa nó.</li>
+<li><code>fields</code> chỉ áp dụng cho các input thuộc form, và áp dụng cho tất cả input khớp với bộ chọn thay vì chỉ input đầu tiên.</li>
+<li>Trình duyệt tự gửi form, thay vì thư viện gọi <code>form.submit()</code>. Nếu một trong các listener <code>submit</code> của bạn gọi <code>preventDefault()</code>, form sẽ không còn được gửi nữa. Sự kiện <code>submit</code> do mã của bạn tự kích hoạt (dispatch) cũng không gửi form, hãy dùng <code>form.requestSubmit()</code>.</li>
+<li>Callback chạy đồng bộ và chạy trước các listener <code>submit</code> của bạn. Nếu callback ném ra lỗi, form sẽ không được gửi.</li>
+<li><code>destroy()</code> không còn thay form bằng một bản sao từ trước khi khởi tạo. Form, các input khác của form, giá trị của chúng và các event listener của bạn được giữ nguyên.</li>
+<li>Thuộc tính <code>data-orig-type</code> và phương thức nội bộ <code>getState()</code> không còn nữa.</li>
+<li>Bản build CommonJS nay là <code>dist/disableautofill.cjs</code> thay vì <code>dist/disableautofill.cjs.js</code>. Điều này chỉ ảnh hưởng nếu bạn tham chiếu đến tệp bằng đường dẫn.</li>
+</ul>
+<h2 id="ví-dụ">Ví dụ</h2>
+<p>Giả sử bạn có một form như sau:</p>
+<pre dir="ltr"><code class="language-html">&lt;form id=&quot;testForm&quot; method=&quot;post&quot; action=&quot;/&quot;&gt;
+  &lt;div class=&quot;input-group&quot;&gt;
+    &lt;label&gt;Username&lt;/label&gt;
+    &lt;input type=&quot;text&quot; name=&quot;username&quot; /&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;input-group&quot;&gt;
+    &lt;label&gt;Password&lt;/label&gt;
+    &lt;input type=&quot;password&quot; name=&quot;password&quot; class=&quot;test-pass&quot; /&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;input-group&quot;&gt;
+    &lt;label&gt;Confirm password&lt;/label&gt;
+    &lt;input type=&quot;password&quot; name=&quot;confirm_password&quot; class=&quot;test-pass2&quot; /&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;button-section&quot;&gt;
+    &lt;button type=&quot;submit&quot;&gt;Submit&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/form&gt;
+</code></pre>
+<h3 id="trong-trình-duyệt">Trong trình duyệt</h3>
+<h4 id="umd">UMD</h4>
+<p>Nhúng tệp JavaScript của gói UMD vào tài liệu HTML bằng thẻ <code>&lt;script&gt;</code>.</p>
+<pre dir="ltr"><code class="language-html">&lt;script src=&quot;./dist/disableautofill.js&quot;&gt;&lt;/script&gt;
+</code></pre>
+<p>Sau đó, khởi tạo script trong phần <code>&lt;script&gt;</code> kế tiếp.</p>
+<pre dir="ltr"><code class="language-javascript">const checkForm = (form) =&gt; {
+  if (
+    form.password.value === &#39;&#39; ||
+    form.confirm_password.value === &#39;&#39;
+  ) {
+    alert(&#39;Cannot leave Password field blank.&#39;);
+    form.password.focus();
+    return false;
+  }
+  if (form.username.value === &#39;&#39;) {
+    alert(&#39;Cannot leave User Id field blank.&#39;);
+    form.username.focus();
+    return false;
+  }
+  return true;
+};
+
+new Disableautofill(&#39;#testForm&#39;, {
+  &#39;fields&#39;: [
+    &#39;.test-pass&#39;,
+    &#39;.test-pass2&#39;
+  ],
+  &#39;callback&#39;: checkForm
+});
+</code></pre>
+<h4 id="es-module">ES module</h4>
+<p>Hoặc bạn có thể dùng ES module.</p>
+<pre dir="ltr"><code class="language-html">&lt;script type=&quot;module&quot; src=&quot;./dist/disableautofill.es.js&quot;&gt;&lt;/script&gt;
+</code></pre>
+<p>Sau đó, khởi tạo script trong phần <code>&lt;script&gt;</code> tiếp theo. Vì module chạy bất đồng bộ, cần đợi DOM tải xong hoàn toàn rồi mới khởi tạo script. Nếu không, bạn có thể gặp lỗi <em>Disableautofill is undefined</em>.</p>
+<pre dir="ltr"><code class="language-javascript">window.addEventListener(&#39;DOMContentLoaded&#39;, () =&gt; {
+  new Disableautofill(&#39;#testForm&#39;, {
+    &#39;fields&#39;: [
+      &#39;.test-pass&#39;,
+      &#39;.test-pass2&#39;
+    ],
+    &#39;callback&#39;: checkForm
+  });
+});
+</code></pre>
+<p>Hàm <code>checkForm</code> giống như trong ví dụ UMD.</p>
+<h3 id="với-bundler">Với bundler</h3>
+<pre dir="ltr"><code class="language-javascript">import Disableautofill from &#39;disableautofill&#39;;
+
+new Disableautofill(&#39;#testForm&#39;, {
+  &#39;fields&#39;: [
+    &#39;.test-pass&#39;,
+    &#39;.test-pass2&#39;
+  ],
+  &#39;callback&#39;: checkForm
+});
+</code></pre>
+<h3 id="tích-hợp-với-react">Tích hợp với React</h3>
+<pre dir="ltr"><code class="language-javascript">import React, { useEffect, useRef } from &#39;react&#39;;
+import Disableautofill from &#39;disableautofill&#39;;
+
+const LoginFormComponent = () =&gt; {
+  const formRef = useRef(null);
+  let mainInstance = null;
+
+  useEffect(() =&gt; {
+    if (formRef.current) {
+      mainInstance = new Disableautofill(formRef.current, {
+        fields: [&#39;.test-pass&#39;, &#39;.test-pass2&#39;],
+        callback: () =&gt; true
+      });
+    }
+
+    return () =&gt; {
+      if (mainInstance) {
+        mainInstance.destroy();
+      }
+    };
+  }, []);
+
+  return (
+    &lt;form ref={formRef}&gt;
+      &lt;div className=&quot;input-group&quot;&gt;
+        &lt;label&gt;Username&lt;/label&gt;
+        &lt;input type=&quot;text&quot; name=&quot;username&quot; /&gt;
+      &lt;/div&gt;
+      &lt;div className=&quot;input-group&quot;&gt;
+        &lt;label&gt;Password&lt;/label&gt;
+        &lt;input type=&quot;password&quot; name=&quot;password&quot; className=&quot;test-pass&quot; /&gt;
+      &lt;/div&gt;
+      &lt;div className=&quot;input-group&quot;&gt;
+        &lt;label&gt;Confirm password&lt;/label&gt;
+        &lt;input type=&quot;password&quot; name=&quot;confirm_password&quot; className=&quot;test-pass2&quot; /&gt;
+      &lt;/div&gt;
+      &lt;div className=&quot;button-section&quot;&gt;
+        &lt;button type=&quot;submit&quot;&gt;Submit&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/form&gt;
+  );
+};
+
+export default LoginFormComponent;
+</code></pre>
+<p>Cách này hoạt động với React 18 và 19, kể cả <code>StrictMode</code>. React không biết đến input mới, vì vậy hãy lưu ý các quy tắc sau:</p>
+<ul>
+<li><strong>Không kiểm soát input mật khẩu bằng <code>value</code> và <code>onChange</code>.</strong> <code>onChange</code> không được gọi, và lần render kế tiếp sẽ đặt input về state cũ. Hãy để input ở dạng không kiểm soát (uncontrolled), và đọc mật khẩu từ <code>new FormData(form)</code> khi gửi hoặc từ một ref (<code>ref.current.value</code>). Nếu cần mật khẩu trong lúc người dùng đang gõ, hãy lắng nghe trên form: <code>&lt;form onInput={(e) =&gt; e.target.matches(&#39;.test-pass&#39;) &amp;&amp; setPassword(e.target.value)}&gt;</code>. Các prop sự kiện khác trên input mật khẩu, chẳng hạn như <code>onBlur</code>, cũng không được gọi.</li>
+<li><strong>Đặt input mật khẩu trong một phần tử bọc riêng</strong>, như <code>.input-group</code> ở trên. Nếu không, React sẽ ném ra lỗi khi gỡ input, hoặc khi chèn một phần tử (chẳng hạn như thông báo lỗi) ngay trước nó. Hãy đặt điều kiện trên phần tử bọc: <code>{visible &amp;&amp; &lt;div&gt;&lt;input type=&quot;password&quot; /&gt;&lt;/div&gt;}</code>.</li>
+<li>Các prop như <code>className</code>, <code>style</code> và <code>disabled</code> được áp dụng như bình thường.</li>
+</ul>
+<p>Đây là ví dụ đơn giản với React. Bạn có thể sửa mã cho phù hợp với nhu cầu của mình.</p>
+<h3 id="tích-hợp-với-vue">Tích hợp với Vue</h3>
+<pre dir="ltr"><code class="language-javascript">import { onMounted, onUnmounted, ref, createApp } from &#39;vue&#39;;
+import Disableautofill from &#39;disableautofill&#39;;
+
+const App = {
+  setup() {
+    const formRef = ref(null);
+    let mainInstance = null;
+
+    onMounted(() =&gt; {
+      if (formRef.value) {
+        mainInstance = new Disableautofill(formRef.value, {
+          fields: [&#39;.test-pass&#39;, &#39;.test-pass2&#39;],
+          callback: () =&gt; true
+        });
+      }
+    });
+
+    onUnmounted(() =&gt; {
+      if (mainInstance) {
+        mainInstance.destroy();
+      }
+    });
+
+    return { formRef };
+  },
+  template: `
+    &lt;form ref=&quot;formRef&quot;&gt;
+      &lt;div class=&quot;input-group&quot;&gt;
+        &lt;label for=&quot;username&quot;&gt;Username&lt;/label&gt;
+        &lt;input id=&quot;username&quot; type=&quot;text&quot; name=&quot;username&quot; /&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;input-group&quot;&gt;
+        &lt;label for=&quot;password&quot;&gt;Password&lt;/label&gt;
+        &lt;input id=&quot;password&quot; type=&quot;password&quot; name=&quot;password&quot; class=&quot;test-pass&quot; /&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;input-group&quot;&gt;
+        &lt;label for=&quot;confirmPassword&quot;&gt;Confirm Password&lt;/label&gt;
+        &lt;input id=&quot;confirmPassword&quot; type=&quot;password&quot; name=&quot;confirm_password&quot; class=&quot;test-pass2&quot; /&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;button-section&quot;&gt;
+        &lt;button type=&quot;submit&quot;&gt;Submit&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/form&gt;
+  `
+};
+</code></pre>
+<p>Cách này hoạt động với Vue 3, bao gồm <code>v-model</code>, <code>:class</code>, <code>:disabled</code> và các sự kiện được liệt kê trong phần <a href="#limitations">hạn chế</a>. Không đặt <code>v-if</code> trên chính input mật khẩu, vì Vue không thể gỡ input mới. Thay vào đó, hãy đặt nó trên một phần tử bọc.</p>
+<p>Đây là ví dụ đơn giản với Vue 3. Bạn có thể sửa mã cho phù hợp với nhu cầu của mình.</p>
+<hr>
+
+  </main>
+</div>
+
+<footer>
+  <p>disableautofill.js được phát hành theo giấy phép MIT.</p>
+</footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
